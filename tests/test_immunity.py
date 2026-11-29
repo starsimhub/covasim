@@ -456,6 +456,44 @@ def test_nabs():
     return sim2
 
 
+def test_exp_decay():
+    sc.heading('Testing exp_decay waning kernel...')
+
+    # Without delay: starts at init_val on day 0 and halves after half_life days
+    kin = cv.immunity.exp_decay(length=100, init_val=1.0, half_life=50.0)
+    assert len(kin) == 100
+    traj = np.cumsum(kin)
+    assert np.isclose(traj[0], 1.0)
+    assert np.isclose(traj[50], 0.5)
+    assert np.all(kin[1:] < 0)
+
+    # With linear growth delay: rises linearly to init_val over delay steps, then decays exponentially
+    kin_d = cv.immunity.exp_decay(length=100, init_val=0.8, half_life=50.0, delay=10)
+    assert len(kin_d) == 100
+    assert np.allclose(kin_d[:10], 0.08)
+    traj_d = np.cumsum(kin_d)
+    assert np.isclose(traj_d[9], 0.8)
+    assert np.isclose(traj_d[59], 0.4)
+
+    # Edge cases: delay=0, length <= delay, and no decay (half_life=nan)
+    assert np.allclose(cv.immunity.exp_decay(length=20, init_val=1.0, half_life=50.0, delay=0), kin[:20])
+    kin_short = cv.immunity.exp_decay(length=5, init_val=0.8, half_life=50.0, delay=10)
+    assert len(kin_short) == 5
+    assert np.allclose(kin_short, 0.08)
+    kin_flat = cv.immunity.exp_decay(length=20, init_val=1.0, half_life=np.nan)
+    assert np.allclose(np.cumsum(kin_flat), 1.0)
+
+    # End-to-end sim using form='exp_decay' confers positive NAbs and protection
+    sim = cv.Sim(
+        base_pars,
+        n_days=30,
+        nab_decay=dict(form='exp_decay', init_val=1.0, half_life=50.0),
+    ).run()
+    assert sim.results['pop_nabs'].max() > 0
+    assert sim.results['pop_protection'].max() > 0
+    return sim
+
+
 #%% Run as a script
 if __name__ == '__main__':
 

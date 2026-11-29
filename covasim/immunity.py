@@ -265,17 +265,17 @@ def nab_decay(length, decay_rate1, decay_time1, decay_rate2):
 
 def exp_decay(length, init_val, half_life, delay=None):
     """Simple exponential NAb decay with an optional linear-growth ``delay``."""
-    length = length + 1
     decay_rate = np.log(2) / half_life if not np.isnan(half_life) else 0.0
-    if delay is not None:
-        t = np.arange(length - delay, dtype=int)
-        growth = linear_growth(delay, init_val/delay)
-        decay = init_val * np.exp(-decay_rate * t)
-        result = np.concatenate([growth, decay], axis=None)
-    else:
-        t = np.arange(length, dtype=int)
-        result = init_val * np.exp(-decay_rate * t)
-    return np.diff(result)
+    if delay is not None and delay > 0:
+        growth = linear_growth(min(delay, length), init_val / delay)
+        if length <= delay:
+            return growth
+        t = np.arange(length - delay + 1, dtype=int)
+        decay = np.diff(init_val * np.exp(-decay_rate * t))
+        return np.concatenate([growth, decay], axis=None)
+    t = np.arange(length, dtype=int)
+    levels = init_val * np.exp(-decay_rate * t)
+    return np.diff(np.concatenate([[0.0], levels]))
 
 
 def linear_decay(length, init_val, slope):
