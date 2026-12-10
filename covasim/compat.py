@@ -768,19 +768,19 @@ class V3People:
 
     def true(self, key):
         """ v3: the UIDs of people for whom this state is true """
-        return self[key].true()
+        return self[key].uids
 
     def false(self, key):
         """ v3: the UIDs of people for whom this state is false """
-        return self[key].false()
+        return (~self[key]).uids
 
     def defined(self, key):
         """ v3: the UIDs of people for whom this state is not NaN """
-        return self[key].notnan.true()
+        return self[key].notnan.uids
 
     def undefined(self, key):
         """ v3: the UIDs of people for whom this state is NaN """
-        return self[key].isnan.true()
+        return self[key].isnan.uids
 
     def count(self, key):
         """ v3: the number of people for whom this state is true """

@@ -404,7 +404,7 @@ def true(arr):
         inds = cv.true(sim.people.age > 65) # Returns the UIDs of people over 65
     """
     if isinstance(arr, ss.Arr): # A Starsim array: return UIDs, which correspond to v3 indices
-        return arr.true()
+        return arr.uids
     return arr.nonzero()[0]
 
 
@@ -421,7 +421,7 @@ def false(arr):
         inds = cv.false(np.array([1,0,0,1,1,0,1]))
     """
     if isinstance(arr, ss.Arr):
-        return arr.false()
+        return (~arr).uids
     return np.logical_not(arr).nonzero()[0]
 
 
@@ -438,7 +438,7 @@ def defined(arr):
         inds = cv.defined(np.array([1,np.nan,0,np.nan,1,0,1]))
     """
     if isinstance(arr, ss.Arr):
-        return arr.notnan.true()
+        return arr.notnan.uids
     return (~np.isnan(arr)).nonzero()[0]
 
 
@@ -455,7 +455,7 @@ def undefined(arr):
         inds = cv.undefined(np.array([1,np.nan,0,np.nan,1,0,1]))
     """
     if isinstance(arr, ss.Arr):
-        return arr.isnan.true()
+        return arr.isnan.uids
     return np.isnan(arr).nonzero()[0]
 
 
