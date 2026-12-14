@@ -334,6 +334,25 @@ class COVID(ss.AgentDisease):
         """Agents who transmit: infected and past the latent period (I, not merely E)."""
         return self.infected & (self.ti_infectious <= self.ti)
 
+    @property
+    def viral_load(self):
+        """
+        Each agent's viral load today, relative to an average of about 1 over the infectious period: high at first, then low (see the
+        `viral_dist` parameter), and 0 for agents who aren't infectious. It depends only on the time since
+        becoming infectious; see `viral_shedding` to include the differences between people.
+        """
+        load = np.where(self.ti < self.ti_vl_switch, self._vl_high, self._vl_low)
+        return self.rel_trans.asnew(load * self.infectious)
+
+    @property
+    def viral_shedding(self):
+        """
+        Each agent's viral load today multiplied by their own transmissibility (`rel_trans_base`, from the `beta_dist`
+        parameter). It does not include `asymp_factor`, which changes how much agents without symptoms
+        transmit, not how much virus they have; `rel_trans` does include it.
+        """
+        return self.viral_load * self.rel_trans_base
+
     # Prognoses ----------------------------------------------------------------
 
     def init_prognoses(self):
@@ -840,10 +859,8 @@ class COVID(ss.AgentDisease):
         # rel_trans = beta_dist draw x viral_load(t) x asymp_factor (as in v3's compute_trans_sus()).
         inf = self.infectious.uids
         if len(inf):
-            early = ti < self.ti_vl_switch[inf]           # high viral-load phase (front-loaded)
-            vl = np.where(early, self._vl_high, self._vl_low)
             f_asymp = np.where(self.symptomatic[inf], 1.0, self.pars.asymp_factor)
-            self.rel_trans[inf] = self.rel_trans_base[inf] * vl * f_asymp # Isolation and quarantine are applied per layer in infect()
+            self.rel_trans[inf] = self.viral_shedding[inf] * f_asymp # Isolation and quarantine are applied per layer in infect()
         return
 
     def step(self):

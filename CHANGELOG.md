@@ -24,6 +24,8 @@ Covasim now runs on Starsim 4 (it previously required Starsim 3.7). The Covasim 
 - `cv.options.set('defaults')` no longer fails (the thousands separator `sep` is Covasim's own).
 - The number of contacts (`contacts`) can be a Starsim distribution instead of a number, for all layers or per layer, e.g. `cv.Sim(contacts=dict(c=ss.nbinom(mean=20, n=0.5)))` for overdispersed contacts with a mean of 20 and a dispersion of 0.5; a number is still the mean of a Poisson distribution. `sim['contacts']` gives the distribution for such a layer, rather than None. Previously, this failed with an error from the random number generator.
 - New parameter `clustered`: `cv.Sim(pop_type='hybrid', clustered=True)` makes schools and workplaces clusters, whose members all know each other, rather than random networks. The mean number of contacts is the same. The default is `False`, which matches v3; with `True`, epidemics grow more slowly, and contact tracing averts more infections.
+- `sim.people.viral_load` and `sim.people.viral_shedding` give each person's current viral load, without and with the differences in transmissibility between people (`beta_dist`); both are zero for people who aren't infectious. To record them over time, use an analyzer. (Thanks to [Maryam Ahmadi](https://github.com/mariaelf97) for suggesting this.)
+- *GitHub info*: PR [446](https://github.com/starsimhub/covasim/pull/446)
 
 
 ### Version 4.0.2 (2026-11-01)

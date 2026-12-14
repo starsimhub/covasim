@@ -83,6 +83,14 @@ def test_transmission(do_plot=False):
     s3 = cv.Sim(pars, n_days=1, beta_dist=dict(dist='uniform', par1=0.9, par2=1.1)).init()
     assert s3.diseases.covid.rel_trans_base.min() >= 0.9 # Any v3 distribution can be used for beta_dist
 
+    # Only infectious people have a viral load; it averages about 1, and doesn't depend on asymp_factor (unlike transmission)
+    s5 = cv.Sim(pars, asymp_factor=0.5).run()
+    ppl = s5.people
+    asymp = ppl.infectious & ~ppl.symptomatic
+    assert np.all((ppl.viral_load > 0) == ppl.infectious)
+    assert np.isclose(ppl.viral_load[ppl.infectious].mean(), 1, atol=0.2)
+    assert np.allclose(ppl.rel_trans[asymp], 0.5*ppl.viral_shedding[asymp])
+
     # With testing, people who are reinfected can be diagnosed again
     tp = cv.test_prob(symp_prob=1.0, asymp_prob=1.0, test_delay=0)
     s4 = cv.Sim(pars, pop_size=2000, pop_infected=1000, n_days=90, beta=0.03, use_waning=True, interventions=tp,
