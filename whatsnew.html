@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href=".//assets/favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-68d4ea9405300e6485a57578094e674d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ffb828db5fcd80aebe58acec825209e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-68d4ea9405300e6485a57578094e674d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="./assets/covasim-logo-light.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -364,17 +372,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="https://github.com/starsimhub/covasim" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
     <a href="mailto:info@covasim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://covasim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whatsnew.html"><strong>What’s new</strong></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./whatsnew.html"><strong>What’s new</strong></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -382,7 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -394,12 +403,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./tutorials/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><b>Tutorials</b></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><b>Tutorials</b></span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: <b>Tutorials</b>">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorials/tut_intro.html" class="sidebar-item-text sidebar-link">
@@ -540,15 +549,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#whats-new" id="toc-whats-new" class="nav-link active" data-scroll-target="#whats-new">What’s new</a>
   <ul>
   <li><a href="#coming-soon" id="toc-coming-soon" class="nav-link" data-scroll-target="#coming-soon">Coming soon</a></li>
-  <li><a href="#latest-versions-4.0.x" id="toc-latest-versions-4.0.x" class="nav-link" data-scroll-target="#latest-versions-4.0.x">Latest versions (4.0.x)</a>
+  <li><a href="#latest-versions-4.x" id="toc-latest-versions-4.x" class="nav-link" data-scroll-target="#latest-versions-4.x">Latest versions (4.x)</a>
   <ul>
+  <li><a href="#version-4.1.0-2026-12-14" id="toc-version-4.1.0-2026-12-14" class="nav-link" data-scroll-target="#version-4.1.0-2026-12-14">Version 4.1.0 (2026-12-14)</a></li>
   <li><a href="#version-4.0.2-2026-11-01" id="toc-version-4.0.2-2026-11-01" class="nav-link" data-scroll-target="#version-4.0.2-2026-11-01">Version 4.0.2 (2026-11-01)</a></li>
   <li><a href="#version-4.0.1-2026-10-16" id="toc-version-4.0.1-2026-10-16" class="nav-link" data-scroll-target="#version-4.0.1-2026-10-16">Version 4.0.1 (2026-10-16)</a></li>
   <li><a href="#version-4.0.0-2026-10-04" id="toc-version-4.0.0-2026-10-04" class="nav-link" data-scroll-target="#version-4.0.0-2026-10-04">Version 4.0.0 (2026-10-04)</a>
@@ -753,7 +763,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/covasim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -766,8 +776,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="coming-soon">Coming soon</h2>
 <p>There are no further major releases planned. If there is a specific bugfix or feature you would like to see, please <a href="https://github.com/starsimhub/covasim/issues/new/choose">create an issue</a>.</p>
 </section>
-<section id="latest-versions-4.0.x" class="level2">
-<h2 class="anchored" data-anchor-id="latest-versions-4.0.x">Latest versions (4.0.x)</h2>
+<section id="latest-versions-4.x" class="level2">
+<h2 class="anchored" data-anchor-id="latest-versions-4.x">Latest versions (4.x)</h2>
+<section id="version-4.1.0-2026-12-14" class="level3">
+<h3 class="anchored" data-anchor-id="version-4.1.0-2026-12-14">Version 4.1.0 (2026-12-14)</h3>
+<p>Covasim now runs on Starsim 4 (it previously required Starsim 3.7). The Covasim API is unchanged, apart from the points below. Results are statistically the same as the previous Covasim release, but random numbers have changed. Runs are 1.5–2x faster.</p>
+<ul>
+<li><em>Regression information</em>: time point 0 of the results is the start of the sim, before the first day’s step, and the results at index <code>d</code> are those at the start of day <code>d</code> (the end of day <code>d-1</code>); there is one step fewer than there are time points, so a sim of <code>n_days</code> days takes <code>n_days</code> steps (v4.0 took <code>n_days + 1</code>). Days given to interventions and variants (e.g.&nbsp;<code>cv.change_beta(days=30, ...)</code>, <code>cv.variant(days=10)</code>, <code>start_day=</code>) are the step that starts on that day, as before; the people’s dates (e.g.&nbsp;<code>people.date_diagnosed</code>) and the transmission log are dated by the step, as the results are, so an event on day <code>d</code> is dated <code>d+1</code>. Days given to analyzers (e.g.&nbsp;<code>cv.snapshot('2020-04-04')</code>) are the time point, so a snapshot matches the results on its day.</li>
+<li>In custom interventions, <code>self.today</code> is the day the step starts on (<code>self.ti - 1</code>), for comparing with days; a function intervention can compare dates, e.g.&nbsp;<code>if sim.now == '2020-04-01':</code>. Custom analyzers’ <code>self.today</code> is <code>self.ti</code>.</li>
+<li><code>sim.run()</code> on a sim that has finished runs it again from the start, rather than raising an error.</li>
+<li><em>Regression information</em>: <code>sim.compute_fit()</code> returns the <a href="./api/analysis.html#covasim.analysis.Fit" title="0"><code>cv.Fit</code></a> without storing it as <code>sim.fit</code>, which is now Starsim’s <code>sim.fit()</code> (calibration); use <code>fit = sim.compute_fit()</code>. <a href="./api/analysis.html#covasim.analysis.Calibration" title="0"><code>cv.Calibration</code></a> keeps the fits of the sims before and after calibration as <code>calib.before_fit</code> and <code>calib.after_fit</code>.</li>
+<li><a href="./api/run.html#covasim.run.MultiSim" title="0"><code>cv.MultiSim</code></a> is <a href="https://docs.starsim.org/api/run.html#starsim.run.MultiSim" title="0"><code>ss.MultiSim</code></a> with Covasim’s options for each run (<code>noise</code>, <code>noisepar</code>, <code>keep_people</code>), and <a href="./api/run.html#covasim.run.single_run" title="0"><code>cv.single_run()</code></a> and <a href="./api/run.html#covasim.run.multi_run" title="0"><code>cv.multi_run()</code></a> are built on it. <code>msim.results</code> has every result with a run axis first until <code>reduce()</code>, <code>mean()</code>, <code>median()</code>, or <code>combine()</code> replaces it with the results of that sim (<code>msim.reset()</code> undoes it).</li>
+<li><a href="./api/analysis.html#covasim.analysis.Calibration" title="0"><code>cv.Calibration</code></a> uses <code>sim.fit()</code>: the parameters to calibrate are given bounds (<code>ss.par</code>) and fitted with Optuna. <code>par_samplers</code>, <code>reseed</code>, <code>name</code>, <code>db_name</code>, <code>keep_db</code> and <code>die</code> are removed (use <code>storage=</code> to keep the trials in a file), and <code>calib.df</code> has a column <code>objective</code> (the mismatch). Parameters set by <code>custom_fn</code> are held by a <a href="./api/analysis.html#covasim.analysis.custom_pars" title="0"><code>cv.custom_pars</code></a> connector.</li>
+<li><code>sim.initialize(reset=True)</code>, and <a href="./api/run.html#covasim.run.Scenarios" title="0"><code>cv.Scenarios</code></a> and <a href="./api/analysis.html#covasim.analysis.Calibration" title="0"><code>cv.Calibration</code></a> given an initialized sim, make the sim again from what it was made with (<code>sim.new()</code>), keeping the parameters changed since, rather than from a copy saved when it was initialized.</li>
+<li><code>verbose=-1</code> (or <code>'brief'</code>) is removed; use <code>verbose=0</code>, and <code>sim.brief()</code> for a one-line summary.</li>
+<li>The results by variant no longer count the seed infections at time point 0 twice (once in <code>new_infections_by_variant</code> and once more in <code>cum_infections_by_variant</code>), so they add up to the totals.</li>
+<li><code>cv.options.set('defaults')</code> no longer fails (the thousands separator <code>sep</code> is Covasim’s own).</li>
+<li>The number of contacts (<code>contacts</code>) can be a Starsim distribution instead of a number, for all layers or per layer, e.g.&nbsp;<code>cv.Sim(contacts=dict(c=ss.nbinom(mean=20, n=0.5)))</code> for overdispersed contacts with a mean of 20 and a dispersion of 0.5; a number is still the mean of a Poisson distribution. <code>sim['contacts']</code> gives the distribution for such a layer, rather than None. Previously, this failed with an error from the random number generator.</li>
+<li>New parameter <code>clustered</code>: <code>cv.Sim(pop_type='hybrid', clustered=True)</code> makes schools and workplaces clusters, whose members all know each other, rather than random networks. The mean number of contacts is the same. The default is <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a>, which matches v3; with <a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a>, epidemics grow more slowly, and contact tracing averts more infections.</li>
+<li><code>sim.people.viral_load</code> and <code>sim.people.viral_shedding</code> give each person’s current viral load, without and with the differences in transmissibility between people (<code>beta_dist</code>); both are zero for people who aren’t infectious. To record them over time, use an analyzer. (Thanks to <a href="https://github.com/mariaelf97">Maryam Ahmadi</a> for suggesting this.)</li>
+<li><em>Regression information</em>: a vaccine’s own <code>nab_eff</code>, if given, is now used to convert its <code>target_eff</code> to antibody levels, rather than the sim’s <code>nab_eff</code>.</li>
+<li><em>Regression information</em>: antibody waning with <code>form='exp_decay'</code> (not the default) now starts from <code>init_val</code>. Previously, people had no antibodies at all without a <code>delay</code>, and a late, sudden rise with one.</li>
+<li>The weight of each contact in a layer is now <code>weight</code> rather than <code>beta</code>, so custom layers that update their contacts need <code>self.edges.weight = ...</code>; <code>cv.Layer(beta=...)</code> still works.</li>
+<li>The <code>precision</code> option (<code>cv.options.set(precision=64)</code>) is removed, since Starsim no longer has it.</li>
+<li><em>GitHub info</em>: PRs <a href="https://github.com/starsimhub/covasim/pull/446">446</a>, <a href="https://github.com/starsimhub/covasim/pull/462">462</a>, <a href="https://github.com/starsimhub/covasim/pull/472">472</a>, <a href="https://github.com/starsimhub/covasim/pull/476">476</a></li>
+</ul>
+</section>
 <section id="version-4.0.2-2026-11-01" class="level3">
 <h3 class="anchored" data-anchor-id="version-4.0.2-2026-11-01">Version 4.0.2 (2026-11-01)</h3>
 <ul>
@@ -836,7 +870,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>Results by variant now have time as the first axis, i.e.&nbsp;shape <code>(npts, n_variants)</code> rather than <code>(n_variants, npts)</code>. They are now included in <code>sim.to_df()</code>, <code>msim.reduce()</code> etc.</li>
 <li>Results that are not time series have moved from <code>sim.results</code> to the sim: <code>sim.gen_time</code>, <code>sim.transtree</code> and <code>sim.agehist</code>. Likewise, <code>daily_age_stats.results</code> is now <code>daily_age_stats.age_results</code>.</li>
-<li>The transmission log is always recorded, so <code>sim.make_transtree()</code> works after any run. It is stored as an <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.InfectionLog" title="0"><code>ss.InfectionLog</code></a> in <code>sim.diseases.covid.infection_log</code>; <code>sim.people.infection_log</code> returns it in the v3 format.</li>
+<li>The transmission log is always recorded, so <code>sim.make_transtree()</code> works after any run. It is stored as an <code>ss.InfectionLog</code> in <code>sim.diseases.covid.infection_log</code>; <code>sim.people.infection_log</code> returns it in the v3 format.</li>
 <li><a href="./api/analysis.html#covasim.analysis.snapshot" title="0"><code>cv.snapshot()</code></a> stores <a href="./api/analysis.html#covasim.analysis.PeopleSnapshot" title="0"><code>cv.PeopleSnapshot</code></a> objects rather than copies of the people.</li>
 <li>Plot titles use shorter result labels (e.g.&nbsp;“New infections” rather than “Number of new infections”).</li>
 <li><a href="./api/analysis.html#covasim.analysis.PeopleSnapshot" title="0"><code>cv.PeopleSnapshot</code></a> does not include <code>known_dead</code>, <code>date_known_dead</code>, <code>date_known_contact</code>, <code>n_infections</code> or the durations (<code>dur_*</code>).</li>
@@ -2274,15 +2308,50 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -2361,7 +2430,8 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2370,8 +2440,69 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2385,6 +2516,7 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2547,44 +2679,54 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2683,7 +2825,10 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./tutorials/tut_advanced.html" class="pagination-link" aria-label="T11 - Advanced features">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">T11 - Advanced features</span>
@@ -2702,7 +2847,7 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for Covasim v4.0.2 (2026-11-01).<br>© 2020–2026, Bill &amp; Melinda Gates Foundation. All rights reserved.</p>
+<p>Docs built for Covasim v4.1.0 (2026-12-14).<br>© 2020–2026, Bill &amp; Melinda Gates Foundation. All rights reserved.</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/covasim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

@@ -1,8 +1,16 @@
 {
   "project": "covasim",
   "version": "0.0.9999",
-  "count": 267,
+  "count": 274,
   "items": [
+    {
+      "name": "covasim.analysis.Analyzer.today",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/analysis.html#covasim.analysis.Analyzer.today",
+      "dispname": "-"
+    },
     {
       "name": "covasim.analysis.Analyzer",
       "domain": "py",
@@ -28,11 +36,19 @@
       "dispname": "-"
     },
     {
-      "name": "covasim.analysis.Calibration.parse_study",
+      "name": "covasim.analysis.Calibration.make_sim",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/analysis.html#covasim.analysis.Calibration.parse_study",
+      "uri": "api/analysis.html#covasim.analysis.Calibration.make_sim",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.analysis.Calibration.mismatch",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/analysis.html#covasim.analysis.Calibration.mismatch",
       "dispname": "-"
     },
     {
@@ -100,19 +116,19 @@
       "dispname": "-"
     },
     {
-      "name": "covasim.analysis.Calibration.run_trial",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/analysis.html#covasim.analysis.Calibration.run_trial",
-      "dispname": "-"
-    },
-    {
       "name": "covasim.analysis.Calibration.summarize",
       "domain": "py",
       "role": "function",
       "priority": "1",
       "uri": "api/analysis.html#covasim.analysis.Calibration.summarize",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.analysis.Calibration.trials",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/analysis.html#covasim.analysis.Calibration.trials",
       "dispname": "-"
     },
     {
@@ -377,6 +393,14 @@
       "role": "class",
       "priority": "1",
       "uri": "api/analysis.html#covasim.analysis.age_histogram",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.analysis.custom_pars",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/analysis.html#covasim.analysis.custom_pars",
       "dispname": "-"
     },
     {
@@ -1364,22 +1388,6 @@
       "dispname": "-"
     },
     {
-      "name": "covasim.requirements.check_requirements",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/requirements.html#covasim.requirements.check_requirements",
-      "dispname": "-"
-    },
-    {
-      "name": "covasim.requirements",
-      "domain": "py",
-      "role": "module",
-      "priority": "1",
-      "uri": "api/requirements.html#covasim.requirements",
-      "dispname": "-"
-    },
-    {
       "name": "covasim.run.MultiSim.combine",
       "domain": "py",
       "role": "function",
@@ -1396,19 +1404,43 @@
       "dispname": "-"
     },
     {
-      "name": "covasim.run.MultiSim.init_sims",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/run.html#covasim.run.MultiSim.init_sims",
-      "dispname": "-"
-    },
-    {
       "name": "covasim.run.MultiSim.load",
       "domain": "py",
       "role": "function",
       "priority": "1",
       "uri": "api/run.html#covasim.run.MultiSim.load",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.run.MultiSim.make_run",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.make_run",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.run.MultiSim.mean",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.mean",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.run.MultiSim.median",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.median",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.run.MultiSim.merge",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.merge",
       "dispname": "-"
     },
     {
@@ -1444,6 +1476,14 @@
       "dispname": "-"
     },
     {
+      "name": "covasim.run.MultiSim.reset",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.reset",
+      "dispname": "-"
+    },
+    {
       "name": "covasim.run.MultiSim.run",
       "domain": "py",
       "role": "function",
@@ -1457,6 +1497,14 @@
       "role": "function",
       "priority": "1",
       "uri": "api/run.html#covasim.run.MultiSim.save",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.run.MultiSim.summary",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.summary",
       "dispname": "-"
     },
     {
@@ -1876,6 +1924,14 @@
       "dispname": "-"
     },
     {
+      "name": "covasim.sim.Sim.new",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/sim.html#covasim.sim.Sim.new",
+      "dispname": "-"
+    },
+    {
       "name": "covasim.sim.Sim.plot",
       "domain": "py",
       "role": "function",
@@ -2140,6 +2196,14 @@
       "dispname": "-"
     },
     {
+      "name": "covasim.Analyzer.today",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/analysis.html#covasim.analysis.Analyzer.today",
+      "dispname": "-"
+    },
+    {
       "name": "covasim.Analyzer",
       "domain": "py",
       "role": "class",
@@ -2164,11 +2228,19 @@
       "dispname": "-"
     },
     {
-      "name": "covasim.Calibration.parse_study",
+      "name": "covasim.Calibration.make_sim",
       "domain": "py",
       "role": "function",
       "priority": "1",
-      "uri": "api/analysis.html#covasim.analysis.Calibration.parse_study",
+      "uri": "api/analysis.html#covasim.analysis.Calibration.make_sim",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.Calibration.mismatch",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/analysis.html#covasim.analysis.Calibration.mismatch",
       "dispname": "-"
     },
     {
@@ -2236,19 +2308,19 @@
       "dispname": "-"
     },
     {
-      "name": "covasim.Calibration.run_trial",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/analysis.html#covasim.analysis.Calibration.run_trial",
-      "dispname": "-"
-    },
-    {
       "name": "covasim.Calibration.summarize",
       "domain": "py",
       "role": "function",
       "priority": "1",
       "uri": "api/analysis.html#covasim.analysis.Calibration.summarize",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.Calibration.trials",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/analysis.html#covasim.analysis.Calibration.trials",
       "dispname": "-"
     },
     {
@@ -2513,6 +2585,14 @@
       "role": "class",
       "priority": "1",
       "uri": "api/analysis.html#covasim.analysis.age_histogram",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.custom_pars",
+      "domain": "py",
+      "role": "class",
+      "priority": "1",
+      "uri": "api/analysis.html#covasim.analysis.custom_pars",
       "dispname": "-"
     },
     {
@@ -3388,19 +3468,43 @@
       "dispname": "-"
     },
     {
-      "name": "covasim.MultiSim.init_sims",
-      "domain": "py",
-      "role": "function",
-      "priority": "1",
-      "uri": "api/run.html#covasim.run.MultiSim.init_sims",
-      "dispname": "-"
-    },
-    {
       "name": "covasim.MultiSim.load",
       "domain": "py",
       "role": "function",
       "priority": "1",
       "uri": "api/run.html#covasim.run.MultiSim.load",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.MultiSim.make_run",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.make_run",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.MultiSim.mean",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.mean",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.MultiSim.median",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.median",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.MultiSim.merge",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.merge",
       "dispname": "-"
     },
     {
@@ -3436,6 +3540,14 @@
       "dispname": "-"
     },
     {
+      "name": "covasim.MultiSim.reset",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.reset",
+      "dispname": "-"
+    },
+    {
       "name": "covasim.MultiSim.run",
       "domain": "py",
       "role": "function",
@@ -3449,6 +3561,14 @@
       "role": "function",
       "priority": "1",
       "uri": "api/run.html#covasim.run.MultiSim.save",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.MultiSim.summary",
+      "domain": "py",
+      "role": "attribute",
+      "priority": "1",
+      "uri": "api/run.html#covasim.run.MultiSim.summary",
       "dispname": "-"
     },
     {
@@ -3849,6 +3969,14 @@
       "role": "function",
       "priority": "1",
       "uri": "api/sim.html#covasim.sim.Sim.make_transtree",
+      "dispname": "-"
+    },
+    {
+      "name": "covasim.Sim.new",
+      "domain": "py",
+      "role": "function",
+      "priority": "1",
+      "uri": "api/sim.html#covasim.sim.Sim.new",
       "dispname": "-"
     },
     {

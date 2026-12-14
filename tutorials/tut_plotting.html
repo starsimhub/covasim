@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-68d4ea9405300e6485a57578094e674d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ffb828db5fcd80aebe58acec825209e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-68d4ea9405300e6485a57578094e674d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../assets/covasim-logo-light.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -364,17 +372,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="https://github.com/starsimhub/covasim" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
     <a href="mailto:info@covasim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://covasim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><b>Tutorials</b></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_plotting.html">T2 - Plotting, printing, and saving</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><b>Tutorials</b></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_plotting.html">T2 - Plotting, printing, and saving</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -382,7 +391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -394,12 +403,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><b>Tutorials</b></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><b>Tutorials</b></span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: <b>Tutorials</b>">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tut_intro.html" class="sidebar-item-text sidebar-link">
@@ -540,7 +549,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -553,10 +562,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/covasim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><b>Tutorials</b></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_plotting.html">T2 - Plotting, printing, and saving</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><b>Tutorials</b></a></li><li class="breadcrumb-item"><a href="../tutorials/tut_plotting.html">T2 - Plotting, printing, and saving</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">T2 - Plotting, printing, and saving</h1>
 </div>
@@ -589,10 +598,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim()</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Covasim 4.0.2 (2026-11-01) — © 2020-2026 by IDM</code></pre>
+<pre><code>Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM</code></pre>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>Sim(n=20000; 2020.03.01—2020.04.30; networks=a; diseases=covid; connectors=crossimmunity)</code></pre>
+<pre><code>Sim(n=20000; 2020-03-01—2020-04-30; networks=a; diseases=covid; connectors=crossimmunity)</code></pre>
 </div>
 </div>
 </section>
@@ -602,7 +611,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cbe48bff" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sim.brief()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Sim(&lt;no label&gt;; 2020-03-01 to 2020-04-30; pop: 20000 random; epi: 11873⚙, 21☠)</code></pre>
+<pre><code>Sim(&lt;no label&gt;; 2020-03-01 to 2020-04-30; pop: 20000 random; epi: 11182⚙, 13☠)</code></pre>
 </div>
 </div>
 <p>You can get more detail with <code>summarize()</code>:</p>
@@ -610,49 +619,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sim.summarize()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>sc.objdict(
-    a_n_edges           = 199694.0,
-    n_alive             = 19979.0,
-    n_female            = 10020.0,
-    new_deaths          = 3.0,
-    new_emigrants       = 0.0,
-    cum_deaths          = 21.0,
+    a_n_edges           = 199841.0,
     pop_scale           = 1.0,
-    n_susceptible       = 12605.0,
-    n_infected          = 7374.0,
-    n_preinfectious     = 2602.0,
-    n_symptomatic       = 2983.0,
-    n_severe            = 257.0,
-    n_critical          = 58.0,
-    n_recovered         = 3945.0,
-    n_dead              = 3.0,
-    n_naive             = 8660.0,
+    n_susceptible       = 13384.0,
+    n_infected          = 6603.0,
+    n_preinfectious     = 2479.0,
+    n_symptomatic       = 2524.0,
+    n_severe            = 237.0,
+    n_critical          = 67.0,
+    n_recovered         = 3583.0,
+    n_dead              = 0.0,
+    n_naive             = 9801.0,
     n_tested            = 0.0,
     n_diagnosed         = 0.0,
     n_known_contact     = 0.0,
     n_quarantined       = 0.0,
     n_isolated          = 0.0,
     n_vaccinated        = 0.0,
-    prevalence          = 0.36908754191901494,
-    new_infections      = 520.0,
-    cum_infections      = 11873.0,
-    n_infectious        = 4772.0,
-    new_infectious      = 553.0,
-    new_symptomatic     = 390.0,
-    new_severe          = 22.0,
-    new_critical        = 11.0,
-    new_recoveries      = 379.0,
-    cum_infectious      = 9271.0,
-    cum_symptomatic     = 5913.0,
-    cum_severe          = 322.0,
-    cum_critical        = 89.0,
-    cum_recoveries      = 4478.0,
+    prevalence          = 0.3303647370791014,
+    n_infectious        = 4124.0,
+    new_infections      = 568.0,
+    new_infectious      = 554.0,
+    new_symptomatic     = 367.0,
+    new_severe          = 25.0,
+    new_critical        = 6.0,
+    new_recoveries      = 342.0,
+    new_deaths          = 0.0,
+    cum_infections      = 11182.0,
+    cum_infectious      = 8689.0,
+    cum_symptomatic     = 5463.0,
+    cum_severe          = 323.0,
+    cum_critical        = 93.0,
+    cum_recoveries      = 4340.0,
+    cum_deaths          = 13.0,
     new_known_deaths    = 0.0,
     cum_known_deaths    = 0.0,
     n_known_dead        = 0.0,
-    n_removed           = 21.0,
-    new_reinfections    = 62.0,
-    cum_reinfections    = 533.0,
-    n_exposed           = 7374.0,
+    n_removed           = 13.0,
+    new_reinfections    = 52.0,
+    cum_reinfections    = 467.0,
+    n_exposed           = 6603.0,
     n_imports           = 0.0,
     new_tests           = 0.0,
     cum_tests           = 0.0,
@@ -667,14 +673,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     new_isolated        = 0.0,
     cum_isolated        = 0.0,
     test_yield          = 0.0,
-    r_eff               = 1.058728828217512,
-    incidence           = 0.041253470844902815,
+    r_eff               = 1.3455285586845132,
+    incidence           = 0.042438732815301854,
     rel_test_yield      = 0.0,
     frac_vaccinated     = 0.0,
-    doubling_time       = 13.897517771712964,
-    pop_nabs            = 2.137901544570923,
-    pop_protection      = 0.16149389743804932,
-    pop_symp_protection = 0.06619777530431747,
+    doubling_time       = 12.781005556064162,
+    pop_nabs            = 1.9418500661849976,
+    pop_protection      = 0.14713186025619507,
+    pop_symp_protection = 0.06000576913356781,
+    n_alive             = 19987.0,
+    n_female            = 9973.0,
+    new_emigrants       = 0.0,
     t                   = 60,
 )</code></pre>
 </div>
@@ -683,110 +692,177 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="8160d931" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sim.disp()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;covasim.sim.Sim at 0x73856f27f230&gt;
-[&lt;class 'covasim.sim.Sim'&gt;, &lt;class 'covasim.compat.V3Sim'&gt;, &lt;class 'starsim.sim.Sim'&gt;, &lt;class 'starsim.modules.Base'&gt;]
+<pre><code>&lt;covasim.sim.Sim at 0x73329369f8c0&gt;
+[&lt;class 'covasim.sim.Sim'&gt;, &lt;class 'covasim.compat.V3Sim'&gt;, &lt;class 'starsim.sim.Sim'&gt;, &lt;class 'starsim.internals.modules.Base'&gt;]
 ————————————————————————————————————————————————————————————————————————
 Methods:
-  _add_network()          finalize()              make_transtree()        
-  _get_ia()               finalize_results()      plot()                  
-  _is_v3_saved()          finish_step()           plot_result()           
-  _load_location()        get_analyzer()          products()              
-  _make_contacts()        get_analyzers()         profile()               
-  _restore_orig()         get_intervention()      rescale()               
-  _v3_covid()             get_interventions()     reset_layer_pars()      
-  _v3_key_error()         get_module()            reset_time_pars()       
-  _v3_networks()          get_modules()           result_keys()           
-  add_module()            init()                  result_scale()          
-  brief()                 init_data()             run()                   
-  calibrate()             init_dists()            run_one_step()          
-  check_method_calls()    init_module_attrs()     save()                  
-  check_results_ready()   init_modules_post()     set_diagnostics()       
-  compute_fit()           init_modules_pre()      set_seed()              
-  compute_gen_time()      init_people()           shrink()                
-  compute_r_eff()         init_people_vals()      start_step()            
-  compute_summary()       init_rescale()          step()                  
-  copy()                  init_results()          summarize()             
-  cprofile()              init_time()             to_df()                 
-  date()                  initialize()            to_excel()              
-  day()                   layer_keys()            to_json()               
-  disp()                  load()                  to_yaml()               
-  export_pars()           lock_pars()             update_pars()           
-  export_results()        make_age_histogram()    
+  _add_network()          _v3_key_error()         initialize()            
+  _blank_after()          _v3_networks()          layer_keys()            
+  _check_data()           add_module()            load()                  
+  _check_finite()         advance()               lock_pars()             
+  _check_results_ready()  all_networks()          log_density()           
+  _check_until()          brief()                 make_age_histogram()    
+  _compiled_reason()      calibrate()             make_transtree()        
+  _condition_holds()      check_dt()              new()                   
+  _declared_module()      compute_fit()           optimize()              
+  _dynamic_rescaling()    compute_gen_time()      perf_profile()          
+  _get_ia()               compute_r_eff()         plot()                  
+  _has_demography()       compute_summary()       plot_result()           
+  _init_dists()           copy()                  products()              
+  _init_modules_post()    date()                  rescale()               
+  _init_modules_pre()     day()                   reset_layer_pars()      
+  _init_quietly()         describe()              restart()               
+  _init_rescale()         diagram()               result_keys()           
+  _init_time()            disp()                  result_scale()          
+  _is_v3_saved()          drop_unused_flows()     run()                   
+  _load_data()            equations()             run_one_step()          
+  _load_location()        export_pars()           save()                  
+  _make_contacts()        export_results()        sensitivity_analysis()  
+  _move_modules()         finalize()              set_diagnostics()       
+  _name_modules()         finalize_results()      set_seed()              
+  _named_modules()        finish_step()           shrink()                
+  _order_steps()          fit()                   start_step()            
+  _pars_json()            get_analyzer()          step()                  
+  _paused()               get_analyzers()         stratify()              
+  _paused_error()         get_intervention()      summarize()             
+  _restartable()          get_interventions()     to_df()                 
+  _run()                  get_module()            to_excel()              
+  _runs_whole()           get_modules()           to_json()               
+  _settings()             gradient()              to_synthetic_data()     
+  _structural()           init_data()             update_pars()           
+  _summarize_branching()  init_people()           what_modifies()         
+  _v3_covid()             init_results()          
 ————————————————————————————————————————————————————————————————————————
 Properties:
-  current_scale           modules                 scaled_pop_size         
-  datevec                 n                       ti                      
-  dt                      now                     timevec                 
-  label                   npts                    tvec                    
-  label_to_name           rescale_vec             
+  _modules_moved          dt                      rescale_vec             
+  _rescaling              label                   scaled_pop_size         
+  _steps_taken            modules                 started                 
+  _unit_name              n                       ti                      
+  branching               now                     timevec                 
+  current_scale           npts                    tvec                    
+  datevec                 pop_scale               
 ————————————————————————————————————————————————————————————————————————
-       _age_data: None
-   _bridged_keys: ['n_susceptible', 'n_infected', 'n_preinfectious',
-                  'n_symptomati [...]
- _household_size: None
-      _orig_pars: None
-       _orig_sim: b'(\xb5/\xfd`\x12\xa1%\xa7\x01\xaa\xe1\xd2\x9eM\x10\
-                  x180)\x073\x [...]
-_v3_changed_pars: []
-    _v3_contacts: {'a': 20}
- _v3_dur_applied: {'exp2inf': {'dist': 'lognormal_int', 'par1': 4.5,
-                  'par2': 1.5}, [...]
-        _v3_pars: {'location': None, 'scaled_pop': None, 'variants':
-                  [], 'dur': {' [...]
-       analyzers: ndict()
-        complete: True
-      connectors: ndict(crossimmunity=crossimmunity(pars=[immunity,
-                  disease]; stat [...]
-         created: datetime.datetime(2026, 11, 2, 3, 48, 24, 716953)
-          custom: ndict()
-            data: None
-    demographics: ndict()
-     diagnostics: None
-        diseases: ndict(
-                      covid = covid(pars=[init_prev, beta, beta_layer,
-                  rel_ [...]
-           dists: &lt;starsim.distributions.Dists at 0x73856f1a12b0&gt;
-                  [&lt;class 'starsim [...]
-     dynam_layer: {'a': 0}
-         elapsed: 0.686246395111084
-        filename: None
-        git_info: {'covasim': {'version': '4.0.2', 'branch': 'Detached
-                  head (no br [...]
-     initialized: True
-   interventions: ndict()
-            loop: Loop(n=1098, funcs=18, npts=61, index=1098)
-        metadata: sc.objdict(
-                      version     = '3.7.3',
-                      versiondate = '2026-1 [...]
-        networks: ndict(
-                      a = a:RandomNet(n_edges=199635;
-                  pars=[n_contacts, dur [...]
-            pars: SimPars(
-                      label             = '',
-                      verbose           = 0,
-                   [...]
-          people: People(n=20000; alive=19979; age=38.3±22.0)
-        pop_type: 'random'
-         results: Results(Sim)
-                  0. timevec: array(start=2020.03.01, stop=2020.04.30
-                  [...]
-   results_ready: True
-     rng_rescale: ss.choose_n(n=1, weights=None)
-         simfile: None
-   stopping_func: None
-         summary: sc.objdict(
-                      a_n_edges           = 199694.0,
-                      n_alive      [...]
-               t: Timeline(2020.03.01-2020.04.30; dt=days(1);
-                  now=2020.04.30; ti=6 [...]
-       timelimit: None
-           timer: &lt;sciris.sc_datetime.timer at 0x73856f1a0050&gt;
-                  Timings:
-                  sc.objdict [...]
-         verbose: 0
-         version: '4.0.2'
-   _v3_init_keys: ['pop_size', 'pop_type', 'pop_infected', 'n_days',
-                  'start_day',  [...]
+      _age_data: None
+   _before_init: Sim(n=20000; 2020-03-01—None; not initialized)
+  _bridged_keys: ['n_susceptible', 'n_infected', 'n_preinfectious',
+                 'n_symptomatic [...]
+   _copy_inputs: True
+   _data_source: None
+          _held: None
+_household_size: None
+       _in_init: False
+ _memory_events: {}
+  _memory_needs: {}
+     _orig_pars: None
+    _par_values: None
+         _quiet: False
+     _restarted: None
+   _stock_scale: array([1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.,
+                 1., 1., 1., 1. [...]
+        _unsaid: None
+   _v3_contacts: {'a': 20}
+_v3_dur_applied: {'exp2inf': {'dist': 'lognormal_int', 'par1': 4.5,
+                 'par2': 1.5},  [...]
+       _v3_pars: {'location': None, 'scaled_pop': None,
+                 'rescale_threshold': 0.05, [...]
+        _valued: False
+      analyzers: ndict()
+   capabilities: [sc.obj(
+                     ingredient = 'n_agents',
+                     reason     = 'n_agents  [...]
+        clipped: set()
+      clustered: False
+       complete: True
+     connectors: ndict(crossimmunity=CrossImmunity(pars=immunity,
+                 disease))
+  contact_rates: &lt;starsim.solvers.contact_rates.ContactRates object at
+                 0x73329341c [...]
+        created: datetime.datetime(2026, 12, 14, 19, 29, 18, 152574)
+         custom: ndict()
+           data: None
+       declared: []
+   demographics: ndict()
+    diagnostics: None
+       diseases: ndict(
+                     covid = COVID(38 pars, changed: init_prev,
+                 beta_layer, [...]
+          dists: &lt;starsim.internals.dists.Dists at 0x73329341cad0&gt;
+                 [&lt;class 'starsi [...]
+    dynam_layer: {'a': 0}
+        elapsed: 0.3102126140000223
+       filename: None
+       git_info: {'covasim': {'version': '4.1.0', 'branch': 'Detached
+                 head (no bra [...]
+          given: ['connectors', 'networks', 'diseases', 'solver',
+                 'n_agents', 'sta [...]
+  given_pyramid: None
+         groups: &lt;starsim.internals.dimensions.Groups at
+                 0x733292e5c7d0&gt;
+                 [&lt;class ' [...]
+    initialized: True
+  interventions: ndict()
+   joint_states: []
+        layouts: {}
+           loop: Loop(n=1036, funcs=17, npts=61, index=1036)
+       metadata: sc.obj(
+                     version     = '4.0.1',
+                     versiondate = '2026-12-12' [...]
+      modifiers: defaultdict(&lt;class 'list'&gt;, {})
+   named_people: None
+  named_unsized: False
+       networks: ndict(
+                     a = RandomNet(a; n_edges=199841; pars=memory,
+                 n_contac [...]
+          notes: ["unit='day' (from the typed values in the model)"]
+       overlaps: []
+           pars: SimPars(
+                     label            = '',
+                     verbose          = 0,
+                     [...]
+         people: People(n=20000; alive=19987; age=38.3±22.1)
+    people_from: None
+       pop_from: None
+       pop_type: 'random'
+       progress: None
+        results: Results(Sim)
+                 0. timevec: array(start=2020-03-01, stop=2020-04-30)
+                 [...]
+  results_ready: True
+    rng_rescale: ss.choose_n(n=1, weights=None)
+        simfile: None
+         solver: ss.solvers.abm(rescale={'threshold': 0.05, 'factor':
+                 1.2})
+  solver_reason: 'requested'
+        stopped: None
+  stopping_func: None
+        summary: sc.objdict(
+                     a_n_edges           = 199841.0,
+                     pop_scale     [...]
+              t: Timeline(2020-03-01-2020-04-30; dt=days(1);
+                 now=2020-04-30; ti=60 [...]
+      timelimit: None
+          timer: &lt;sciris.sc_datetime.timer at 0x733292fc2660&gt;
+                 Timings:
+                 sc.objdict( [...]
+           unit: 'day'
+      unit_base: 'day'
+    unit_source: 'the typed values in the model'
+       unitless: False
+        verbose: 0
+        version: '4.1.0'
+         _attrs: {'filename', 'rng_rescale', 'solver_reason',
+                 'given_pyramid', 'mo [...]
+     _branching: None
+ _kernels_known: False
+        _no_new: None
+  _v3_init_keys: ['pop_size', 'pop_type', 'pop_infected', 'n_days',
+                 'start_day', ' [...]
+           init: &lt;bound method Sim.init of Sim(n=20000;
+                 2020-03-01—2020-04-30; net [...]
+  starsim_names: {'n_agents': 'pop_size', 'start': 'start_day',
+                 'stop': 'end_day'}
+       v3_names: {'pop_size': 'n_agents', 'start_day': 'start',
+                 'end_day': 'stop'}
 ————————————————————————————————————————————————————————————————————————
 </code></pre>
 </div>
@@ -854,16 +930,16 @@ _v3_changed_pars: []
 <div id="bd4712dc" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>cv.get_png_metadata(<span class="st">'my-fig.png'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Covasim version: 4.0.2
+<pre><code>Covasim version: 4.1.0
 Covasim branch: Detached head (no branch)
-Covasim hash: 9454c84
-Covasim date: 2026-11-01T22:38:43-05:00
+Covasim hash: 4d01572
+Covasim date: 2026-12-14T14:22:00-05:00
 Covasim caller branch: Detached head (no branch)
-Covasim caller hash: 9454c84
-Covasim caller date: 2026-11-01T22:38:43-05:00
+Covasim caller hash: 4d01572
+Covasim caller date: 2026-12-14T14:22:00-05:00
 Covasim caller filename: /home/runner/work/covasim/covasim/covasim/misc.py
-Covasim current time: 2026-Nov-02 03:48:29
-Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
+Covasim current time: 2026-Dec-14 19:29:21
+Covasim calling file: /tmp/ipykernel_4066/1033588508.py</code></pre>
 </div>
 </div>
 </section>
@@ -950,98 +1026,59 @@ Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
 <span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Object saved to /home/runner/work/covasim/covasim/docs/tutorials/my-sim.xlsx.
-         date   t  a_n_edges  prevalence_by_variant_wild  \
-0  2020-04-01   0     200089                    0.001000   
-1  2020-04-02   1     200089                    0.001000   
-2  2020-04-03   2     200089                    0.001150   
-3  2020-04-04   3     200089                    0.001250   
-4  2020-04-05   4     200089                    0.001450   
-..        ...  ..        ...                         ...   
-57 2020-05-28  57     199832                    0.015960   
-58 2020-05-29  58     199832                    0.015509   
-59 2020-05-30  59     199832                    0.015609   
-60 2020-05-31  60     199832                    0.015460   
-61 2020-06-01  61     199811                    0.014910   
+         date   t       time  a_n_edges  susceptible  infected  preinfectious  \
+0  2020-04-01   0 2020-04-01     200101        19980        20             20   
+1  2020-04-02   1 2020-04-02     200101        19980        20             20   
+2  2020-04-03   2 2020-04-03     200101        19977        23             21   
+3  2020-04-04   3 2020-04-04     200101        19976        24             18   
+4  2020-04-05   4 2020-04-05     200101        19973        27             13   
+..        ...  ..        ...        ...          ...       ...            ...   
+57 2020-05-28  57 2020-05-28     199957        19679       314             91   
+58 2020-05-29  58 2020-05-29     199935        19680       312             94   
+59 2020-05-30  59 2020-05-30     199935        19686       306             89   
+60 2020-05-31  60 2020-05-31     199935        19696       296             87   
+61 2020-06-01  61 2020-06-01     199935        19694       298             87   
 
-    incidence_by_variant_wild  new_infections_by_variant_wild  \
-0                    0.000000                               0   
-1                    0.000000                               0   
-2                    0.000150                               3   
-3                    0.000100                               2   
-4                    0.000200                               4   
-..                        ...                             ...   
-57                   0.000813                              16   
-58                   0.000661                              13   
-59                   0.001118                              22   
-60                   0.001016                              20   
-61                   0.000762                              15   
-
-    cum_infections_by_variant_wild  new_symptomatic_by_variant_wild  \
-0                               20                                0   
-1                               20                                0   
-2                               23                                0   
-3                               25                                3   
-4                               29                                1   
-..                             ...                              ...   
-57                            1447                               12   
-58                            1460                               22   
-59                            1482                               14   
-60                            1502                               15   
-61                            1517                               14   
-
-    cum_symptomatic_by_variant_wild  new_severe_by_variant_wild  ...  \
-0                                 0                           0  ...   
-1                                 0                           0  ...   
-2                                 0                           0  ...   
-3                                 3                           0  ...   
-4                                 4                           0  ...   
-..                              ...                         ...  ...   
-57                              924                           1  ...   
-58                              946                           1  ...   
-59                              960                           0  ...   
-60                              975                           1  ...   
-61                              989                           3  ...   
-
-    cum_isolated  test_yield     r_eff  incidence  rel_test_yield  \
-0              0           0  3.099759   0.000000               0   
-1              0           0  3.381555   0.000000               0   
-2              0           0  3.391480   0.000150               0   
-3              0           0  3.254062   0.000100               0   
-4              0           0  3.082368   0.000200               0   
-..           ...         ...       ...        ...             ...   
-57             0           0  0.668589   0.000813               0   
-58             0           0  0.702417   0.000661               0   
-59             0           0  0.789437   0.001118               0   
-60             0           0  0.875258   0.001016               0   
-61             0           0  0.674594   0.000762               0   
+    symptomatic  severe  critical  ...  incidence  rel_test_yield  \
+0             0       0         0  ...   0.000000               0   
+1             0       0         0  ...   0.000150               0   
+2             0       0         0  ...   0.000050               0   
+3             3       0         0  ...   0.000150               0   
+4             4       0         0  ...   0.000401               0   
+..          ...     ...       ...  ...        ...             ...   
+57          168      33        12  ...   0.001016               0   
+58          161      31        11  ...   0.000711               0   
+59          160      31        11  ...   0.000813               0   
+60          149      33        11  ...   0.001168               0   
+61          145      32        11  ...   0.000660               0   
 
     frac_vaccinated  doubling_time  pop_nabs  pop_protection  \
-0                 0            NaN  0.000336        0.000000   
-1                 0            NaN  0.000673        0.000000   
-2                 0            NaN  0.001053        0.000000   
-3                 0       9.318851  0.001438        0.000000   
-4                 0       5.596463  0.001916        0.000000   
+0                 0            NaN  0.000000        0.000000   
+1                 0            NaN  0.000629        0.000000   
+2                 0            NaN  0.001262        0.000000   
+3                 0       6.929056  0.001911        0.000000   
+4                 0       4.952775  0.002582        0.000000   
 ..              ...            ...       ...             ...   
-57                0      30.000000  0.340383        0.043758   
-58                0      30.000000  0.344928        0.044575   
-59                0      30.000000  0.349236        0.045283   
-60                0      30.000000  0.353284        0.046032   
-61                0      30.000000  0.356701        0.047024   
+57                0      30.000000  0.339490        0.041504   
+58                0      30.000000  0.343745        0.042238   
+59                0      30.000000  0.347851        0.043004   
+60                0      30.000000  0.351691        0.043982   
+61                0      30.000000  0.355854        0.044783   
 
-    pop_symp_protection  
-0              0.000000  
-1              0.000000  
-2              0.000000  
-3              0.000000  
-4              0.000000  
-..                  ...  
-57             0.018229  
-58             0.018590  
-59             0.018914  
-60             0.019270  
-61             0.019668  
+    pop_symp_protection  n_alive  n_female  new_emigrants  
+0              0.000000    20000      9981              0  
+1              0.000000    20000      9981              0  
+2              0.000000    20000      9981              0  
+3              0.000000    20000      9981              0  
+4              0.000000    20000      9981              0  
+..                  ...      ...       ...            ...  
+57             0.017036    19993      9978              0  
+58             0.017377    19992      9977              0  
+59             0.017704    19992      9977              0  
+60             0.018130    19992      9977              0  
+61             0.018446    19992      9977              0  
 
-[62 rows x 79 columns]</code></pre>
+[62 rows x 98 columns]</code></pre>
 </div>
 </div>
 
@@ -1053,15 +1090,50 @@ Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1140,7 +1212,8 @@ Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1149,8 +1222,69 @@ Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1164,6 +1298,7 @@ Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1326,44 +1461,54 @@ Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1462,7 +1607,10 @@ Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../tutorials/tut_intro.html" class="pagination-link" aria-label="T1 - Getting started">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">T1 - Getting started</span>
@@ -1481,7 +1629,7 @@ Covasim calling file: /tmp/ipykernel_4458/1033588508.py</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for Covasim v4.0.2 (2026-11-01).<br>© 2020–2026, Bill &amp; Melinda Gates Foundation. All rights reserved.</p>
+<p>Docs built for Covasim v4.1.0 (2026-12-14).<br>© 2020–2026, Bill &amp; Melinda Gates Foundation. All rights reserved.</p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/covasim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
