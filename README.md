@@ -35,7 +35,7 @@ If you've written a paper or report using Covasim, we'd love to know about it! P
 
 ## Requirements
 
-Python 3.9-3.13 (64-bit).
+Python 3.12 or later (64-bit).
 
 We also recommend, but do not require, installing Covasim in a virtual environment. For more information, see documentation for e.g. [Anaconda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
 

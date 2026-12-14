@@ -25,7 +25,7 @@ def check_88(sim):
     people_who_are_88_with_covid = cv.true(people_who_are_88 * people_exposed) # Multiplication is the same as logical "and"
     n = len(people_who_are_88_with_covid) # Count how many people there are
     if n:
-        print(f'Oh no! {n} people aged 88 have covid on timestep {sim.t} {"🤯"*n}')
+        print(f'Oh no! {n} people aged 88 have covid on timestep {sim.ti} {"🤯"*n}')
     return
 
 sim = cv.Sim(n_days=120, analyzers=check_88, verbose=0)

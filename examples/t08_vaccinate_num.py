@@ -26,7 +26,7 @@ pfizer = cv.vaccinate_num(vaccine='pfizer', sequence=prioritize_by_age, num_dose
 sim = cv.Sim(
     pars=pars,
     interventions=pfizer,
-    analyzers=lambda sim: n_doses.append(sim.people.doses.copy())
+    analyzers=lambda sim: n_doses.append(sim.people.doses.raw.copy()) # .raw includes people who have died, so the length is constant
 )
 sim.run()
 

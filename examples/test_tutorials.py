@@ -6,7 +6,6 @@ Run the tutorial examples
 import os
 import covasim as cv
 import sciris as sc
-import pickle
 import test_examples as tex
 
 def test_all_tutorials():
@@ -16,10 +15,7 @@ def test_all_tutorials():
     for filename in filenames:
         if filename[1] in '0123456789': # Should have format e.g. t05_foo.py, not test_foo.py
             sc.heading(f'Running {filename}...')
-            try:
-                tex.run_example(filename)
-            except (pickle.PicklingError, NameError) as E: # Ignore these: issue with how the modules are loaded in the run_example function
-                print(f'Skipping {filename} due to known pickling error: {E}')
+            tex.run_example(filename)
         else:
             print(f'[Skipping "{filename}" since does not match pattern]')
 

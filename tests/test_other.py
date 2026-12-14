@@ -49,6 +49,8 @@ def test_base():
     print(len(r))
 
     # Day and date conversion
+    for start_day in ['2020-11-22', '20201122', sc.readdate('2020-11-22')]: # The start day can be given in different formats
+        assert str(cv.Sim(start_day=start_day)['start_day']) == '2020-11-22'
     daystr = '2020-04-04'
     sim.day(daystr)
     sim.day(sc.readdate(daystr))

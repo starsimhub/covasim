@@ -6,11 +6,11 @@ All notable changes to the codebase are documented in this file. Changes that ma
 
 There are no further major releases planned. If there is a specific bugfix or feature you would like to see, please [create an issue](https://github.com/starsimhub/covasim/issues/new/choose).
 
-## Latest versions (4.0.x)
+## Latest versions (4.x)
 
 ### Version 4.1.0 (2026-12-14)
 
-Covasim now runs on Starsim 4 (it previously required Starsim 3.7). The Covasim API is unchanged, apart from the points below; results agree with Covasim on Starsim 3 within noise (12 seeds of five scenarios), and a run is 1.5–2 times faster.
+Covasim now runs on Starsim 4 (it previously required Starsim 3.7). The Covasim API is unchanged, apart from the points below. Results are statistically the same as the previous Covasim release, but random numbers have changed. Runs are 1.5–2x faster.
 
 - *Regression information*: time point 0 of the results is the start of the sim, before the first day's step, and the results at index `d` are those at the start of day `d` (the end of day `d-1`); there is one step fewer than there are time points, so a sim of `n_days` days takes `n_days` steps (v4.0 took `n_days + 1`). Days given to interventions and variants (e.g. `cv.change_beta(days=30, ...)`, `cv.variant(days=10)`, `start_day=`) are the step that starts on that day, as before; the people's dates (e.g. `people.date_diagnosed`) and the transmission log are dated by the step, as the results are, so an event on day `d` is dated `d+1`. Days given to analyzers (e.g. `cv.snapshot('2020-04-04')`) are the time point, so a snapshot matches the results on its day.
 - In custom interventions, `self.today` is the day the step starts on (`self.ti - 1`), for comparing with days; a function intervention can compare dates, e.g. `if sim.now == '2020-04-01':`. Custom analyzers' `self.today` is `self.ti`.
@@ -25,7 +25,11 @@ Covasim now runs on Starsim 4 (it previously required Starsim 3.7). The Covasim 
 - The number of contacts (`contacts`) can be a Starsim distribution instead of a number, for all layers or per layer, e.g. `cv.Sim(contacts=dict(c=ss.nbinom(mean=20, n=0.5)))` for overdispersed contacts with a mean of 20 and a dispersion of 0.5; a number is still the mean of a Poisson distribution. `sim['contacts']` gives the distribution for such a layer, rather than None. Previously, this failed with an error from the random number generator.
 - New parameter `clustered`: `cv.Sim(pop_type='hybrid', clustered=True)` makes schools and workplaces clusters, whose members all know each other, rather than random networks. The mean number of contacts is the same. The default is `False`, which matches v3; with `True`, epidemics grow more slowly, and contact tracing averts more infections.
 - `sim.people.viral_load` and `sim.people.viral_shedding` give each person's current viral load, without and with the differences in transmissibility between people (`beta_dist`); both are zero for people who aren't infectious. To record them over time, use an analyzer. (Thanks to [Maryam Ahmadi](https://github.com/mariaelf97) for suggesting this.)
-- *GitHub info*: PR [446](https://github.com/starsimhub/covasim/pull/446)
+- *Regression information*: a vaccine's own `nab_eff`, if given, is now used to convert its `target_eff` to antibody levels, rather than the sim's `nab_eff`.
+- *Regression information*: antibody waning with `form='exp_decay'` (not the default) now starts from `init_val`. Previously, people had no antibodies at all without a `delay`, and a late, sudden rise with one.
+- The weight of each contact in a layer is now `weight` rather than `beta`, so custom layers that update their contacts need `self.edges.weight = ...`; `cv.Layer(beta=...)` still works.
+- The `precision` option (`cv.options.set(precision=64)`) is removed, since Starsim no longer has it.
+- *GitHub info*: PRs [446](https://github.com/starsimhub/covasim/pull/446), [462](https://github.com/starsimhub/covasim/pull/462), [472](https://github.com/starsimhub/covasim/pull/472), [476](https://github.com/starsimhub/covasim/pull/476)
 
 
 ### Version 4.0.2 (2026-11-01)

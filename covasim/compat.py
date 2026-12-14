@@ -34,6 +34,13 @@ def _v3_finalize(func):
     return wrapper
 
 
+def _v3_date(date):
+    """ v3: a date could be given as e.g. '20201122', which ss.date() reads as a year """
+    if isinstance(date, str) and len(date) == 8 and date.isdigit():
+        date = sc.date(date)
+    return ss.date(date)
+
+
 def _v3_step(self):
     """ The Starsim step() for a class that defines the v3 apply(self, sim) but not step() """
     return self.apply(self.sim)
@@ -229,7 +236,7 @@ class V3Sim:
         elif key == 'n_days':
             self.pars.dur = ss.days(value)
         elif key == 'start_day': # The duration (n_days) is unchanged
-            self.pars.start = ss.date(value)
+            self.pars.start = _v3_date(value)
         elif key == 'end_day':
             self.pars.dur = ss.days(sc.daydiff(self['start_day'], value))
         elif key == 'rand_seed':

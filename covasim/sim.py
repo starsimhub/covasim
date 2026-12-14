@@ -182,7 +182,7 @@ class Sim(cvc.V3Sim, ss.Sim):
         self._v3_pars['pop_scale'] = pop_scale
 
         super().__init__(pars=pars, label=label, people=people, networks=networks, diseases=diseases, connectors=connectors,
-                         n_agents=pop_size, start=ss.date(start_day), dur=ss.days(n_days), dt=ss.days(1),
+                         n_agents=pop_size, start=cvc._v3_date(start_day), dur=ss.days(n_days), dt=ss.days(1),
                          rand_seed=rand_seed, verbose=verbose)
         self.pop_type = pop_type
         self.clustered = clustered
@@ -205,6 +205,8 @@ class Sim(cvc.V3Sim, ss.Sim):
         """ As ``ss.Sim.new()``, also with the v3 names of these Starsim settings, e.g. ``sim.new(pop_size=10e3)`` """
         if kwargs.get('end_day') is not None: # As for sim['end_day'], a duration, since Covasim's sims have one
             kwargs['dur'] = ss.days(sc.daydiff(kwargs.get('start_day') or self['start_day'], kwargs.pop('end_day')))
+        if kwargs.get('start_day') is not None:
+            kwargs['start_day'] = cvc._v3_date(kwargs['start_day'])
         kwargs = {self.v3_names.get(key, key):val for key,val in kwargs.items()}
         return super().new(pars=pars, inplace=inplace, **kwargs)
 
