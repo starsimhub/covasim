@@ -12,14 +12,14 @@ def inf_thresh(self, sim, thresh=500):
     if sim.people.infectious.sum() > thresh:
         if not self.active:
             self.active = True
-            self.t_on = sim.t
+            self.t_on = sim.ti
             self.plot_days.append(self.t_on)
 
     # Does not meet threshold, deactivate
     else:
         if self.active:
             self.active = False
-            self.t_off = sim.t
+            self.t_off = sim.ti
             self.plot_days.append(self.t_off)
 
     return [self.t_on, self.t_off]

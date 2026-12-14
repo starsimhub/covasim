@@ -35,7 +35,7 @@ If you've written a paper or report using Covasim, we'd love to know about it! P
 
 ## Requirements
 
-Python 3.9-3.13 (64-bit).
+Python 3.12 or later (64-bit).
 
 We also recommend, but do not require, installing Covasim in a virtual environment. For more information, see documentation for e.g. [Anaconda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
 
@@ -101,7 +101,6 @@ The model consists of two core classes: the `Person` class (which contains infor
 The structure of the `covasim` folder is as follows, roughly in the order in which the modules are imported, building from most fundamental to most complex:
 
 - `version.py`: Version, date, and license information.
-- `requirements.py`: A simple module to check that imports succeeded, and turn off features if they didn't.
 - `utils.py`: Functions for choosing random numbers, many based on Numba, plus other helper functions.
 - `misc.py`: Miscellaneous helper functions.
 - `settings.py`: User-customizable options for Covasim (e.g. default font size).

@@ -49,7 +49,7 @@ class variant(sc.prettyobj):
         self.label     = None  # variant key (dict label)
         self.p         = None  # the 5 per-variant parameters
         self.choose_imports = ss.choose_n() # Who to infect on each introduction day
-        self.round_imports = ss.constant(v=0, round='stochastic') # Round the number of imports up or down, with rescaling
+        self.round_imports = ss.constant(value=0, round='random') # Round the number of imports up or down, with rescaling
         self.parse(variant=variant, label=label)
         self.initialized = False
         return
@@ -108,8 +108,8 @@ class variant(sc.prettyobj):
 
     def apply(self, covid):
         """On a matched introduction day, seed ``n_imports`` susceptibles with this variant."""
-        ti = int(covid.ti)
-        if ti not in self.days:
+        day = covid.today
+        if day not in self.days:
             return
         susc = covid.susceptible.uids
         if not len(susc):
@@ -118,10 +118,10 @@ class variant(sc.prettyobj):
         n = self.n_imports
         if self.rescale:
             factor = covid.sim.current_scale
-            self.round_imports.set(v=self.n_imports / factor)
+            self.round_imports.set(value=self.n_imports / factor)
             n = int(self.round_imports.rvs(1)[0])
             if (n == 0) and (self.n_imports > 0) and covid.sim.pars.verbose: # As in v3, print a message rather than raising a warning
-                print(f'Warning: {self.n_imports} imported infections of {self.label} were specified on day {ti}, but given the rescale factor of {factor:n}, no agents were infected. Increase the number of imports or use more agents.')
+                print(f'Warning: {self.n_imports} imported infections of {self.label} were specified on day {day}, but given the rescale factor of {factor:n}, no agents were infected. Increase the number of imports or use more agents.')
         if n <= 0:
             return
         self.choose_imports.set(n=n)
@@ -265,17 +265,17 @@ def nab_decay(length, decay_rate1, decay_time1, decay_rate2):
 
 def exp_decay(length, init_val, half_life, delay=None):
     """Simple exponential NAb decay with an optional linear-growth ``delay``."""
-    length = length + 1
     decay_rate = np.log(2) / half_life if not np.isnan(half_life) else 0.0
-    if delay is not None:
-        t = np.arange(length - delay, dtype=int)
-        growth = linear_growth(delay, init_val/delay)
-        decay = init_val * np.exp(-decay_rate * t)
-        result = np.concatenate([growth, decay], axis=None)
-    else:
-        t = np.arange(length, dtype=int)
-        result = init_val * np.exp(-decay_rate * t)
-    return np.diff(result)
+    if delay is not None and delay > 0:
+        growth = linear_growth(min(delay, length), init_val / delay)
+        if length <= delay:
+            return growth
+        t = np.arange(length - delay + 1, dtype=int)
+        decay = np.diff(init_val * np.exp(-decay_rate * t))
+        return np.concatenate([growth, decay], axis=None)
+    t = np.arange(length, dtype=int)
+    levels = init_val * np.exp(-decay_rate * t)
+    return np.diff(np.concatenate([[0.0], levels]))
 
 
 def linear_decay(length, init_val, slope):

@@ -6,7 +6,7 @@ import covasim as cv
 
 # Custom intervention -- see Tutorial 5
 def protect_elderly(sim):
-    if sim.t == sim.day('2020-04-01'):
+    if sim.now == '2020-04-01':
         elderly = sim.people.age>70
         sim.people.rel_sus[elderly] = 0.0
 

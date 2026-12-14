@@ -10,7 +10,7 @@ class store_seir(cv.Analyzer):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs) # This is necessary to initialize the class properly
-        self.t = []
+        self.tvec = []
         self.S = []
         self.E = []
         self.I = []
@@ -19,7 +19,7 @@ class store_seir(cv.Analyzer):
 
     def apply(self, sim):
         ppl = sim.people # Shorthand
-        self.t.append(sim.t)
+        self.tvec.append(sim.ti)
         self.S.append(ppl.susceptible.sum())
         self.E.append(ppl.exposed.sum() - ppl.infectious.sum())
         self.I.append(ppl.infectious.sum())
@@ -28,10 +28,10 @@ class store_seir(cv.Analyzer):
 
     def plot(self):
         pl.figure()
-        pl.plot(self.t, self.S, label='S')
-        pl.plot(self.t, self.E, label='E')
-        pl.plot(self.t, self.I, label='I')
-        pl.plot(self.t, self.R, label='R')
+        pl.plot(self.tvec, self.S, label='S')
+        pl.plot(self.tvec, self.E, label='E')
+        pl.plot(self.tvec, self.I, label='I')
+        pl.plot(self.tvec, self.R, label='R')
         pl.legend()
         pl.xlabel('Day')
         pl.ylabel('People')

@@ -63,6 +63,11 @@ def test_transmission(do_plot=False):
     assert s0.summary['cum_infections'] == pars['pop_infected']
     assert s0.summary['cum_infections'] < s1.summary['cum_infections'] < s2.summary['cum_infections']
 
+    # The v3 results match the Starsim result, except that cum_infections also includes the initial infections
+    res = s2.diseases.covid.results
+    assert np.array_equal(s2.results['new_infections'], res.infection)
+    assert s2.summary['cum_infections'] == res.infection.cum[-1] + pars['pop_infected']
+
     # People aren't infectious as soon as they are exposed
     ppl = s1.people
     assert np.all(ppl.date_infectious[ppl.infectious] > ppl.date_exposed[ppl.infectious])
@@ -77,6 +82,14 @@ def test_transmission(do_plot=False):
     assert rel_trans.std() > 0.5
     s3 = cv.Sim(pars, n_days=1, beta_dist=dict(dist='uniform', par1=0.9, par2=1.1)).init()
     assert s3.diseases.covid.rel_trans_base.min() >= 0.9 # Any v3 distribution can be used for beta_dist
+
+    # Only infectious people have a viral load; it averages about 1, and doesn't depend on asymp_factor (unlike transmission)
+    s5 = cv.Sim(pars, asymp_factor=0.5).run()
+    ppl = s5.people
+    asymp = ppl.infectious & ~ppl.symptomatic
+    assert np.all((ppl.viral_load > 0) == ppl.infectious)
+    assert np.isclose(ppl.viral_load[ppl.infectious].mean(), 1, atol=0.2)
+    assert np.allclose(ppl.rel_trans[asymp], 0.5*ppl.viral_shedding[asymp])
 
     # With testing, people who are reinfected can be diagnosed again
     tp = cv.test_prob(symp_prob=1.0, asymp_prob=1.0, test_delay=0)

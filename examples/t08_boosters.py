@@ -14,14 +14,14 @@ pars = dict(
 
 # Define a function to specify the number of doses
 def num_doses(sim):
-    if sim.t < 50:
-        return sim.t*10
+    if sim.ti < 50:
+        return sim.ti*10
     else:
         return 500
 
 # Define the number of boosters
 def num_boosters(sim):
-    if sim.t < 50: # None over the first 50 days
+    if sim.ti < 50: # None over the first 50 days
         return 0
     else:
         return 50 # Then 100/day thereafter
@@ -49,7 +49,7 @@ sim_booster = cv.Sim(
     pars          = pars,
     interventions = [pfizer, booster],
     label         = 'With booster',
-    analyzers     = lambda sim: n_doses_boosters.append(sim.people.doses.copy())
+    analyzers     = lambda sim: n_doses_boosters.append(sim.people.doses.raw.copy()) # .raw includes people who have died, so the length is constant
 )
 sim_booster.run()
 

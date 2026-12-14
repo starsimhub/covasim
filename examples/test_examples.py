@@ -4,24 +4,24 @@
 Run the non-tutorial examples using pytest
 '''
 
-import pylab as pl
+import os
+import sys
+import subprocess
 import sciris as sc
 from pathlib import Path
-import importlib.util as iu
 
-pl.switch_backend('agg') # To avoid graphs from appearing -- if you want them, run the examples directly
 examples_dir = Path(sc.thisdir(__file__))
 
 def run_example(name):
     '''
-    Execute an example py script as __main__
+    Execute an example py script in its own process
 
     Args:
         name (str): the filename
     '''
-    spec = iu.spec_from_file_location("__main__", examples_dir.joinpath(name))
-    module = iu.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    env = {**os.environ, 'MPLBACKEND':'agg'} # To avoid graphs from appearing -- if you want them, run the examples directly
+    subprocess.run([sys.executable, name], cwd=examples_dir, env=env, check=True)
+    return
 
 
 def test_run_scenarios():

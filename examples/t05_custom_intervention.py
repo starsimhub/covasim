@@ -27,14 +27,14 @@ class protect_elderly(cv.Intervention):
         return
 
     def apply(self, sim):
-        self.exposed[sim.t] = sim.people.exposed[self.elderly].sum()
+        self.exposed[sim.ti] = sim.people.exposed[self.elderly].sum()
 
         # Start the intervention
-        if sim.t == self.start_day:
+        if self.today == self.start_day:
             sim.people.rel_sus[self.elderly] = self.rel_sus
 
         # End the intervention
-        elif sim.t == self.end_day:
+        elif self.today == self.end_day:
             sim.people.rel_sus[self.elderly] = 1.0
 
         return

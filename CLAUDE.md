@@ -71,4 +71,4 @@ These are deliberate and differ from typical Python practice — follow them:
 - Clear scientific logic wins over "clean" code style.
 - Style is enforced by pylint (`tests/check_style`, config in `tests/pylintrc`); base is Google's style guide with documented exceptions in `style_guide.md`.
 
-Python 3.9–3.13. Update `covasim/version.py` and `CHANGELOG.md` together when bumping versions.
+Python 3.12 or later. Update `covasim/version.py` and `CHANGELOG.md` together when bumping versions.
