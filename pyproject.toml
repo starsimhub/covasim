@@ -9,7 +9,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
-    {name = "Cliff Kerr", email = "info@covasim.org"},
+    {name = "Cliff Kerr"},
     {name = "Robyn Stuart"},
     {name = "Romesh Abeysuriya"},
     {name = "Dina Mistry"},
@@ -17,6 +17,7 @@ authors = [
     {name = "Lauren George"},
     {name = "Daniel Klein"},
 ]
+maintainers = [{ name = "Covasim team", email = "info@covasim.org" }]
 keywords = ["COVID", "COVID-19", "coronavirus", "SARS-CoV-2", "stochastic", "agent-based model", "interventions", "epidemiology"]
 requires-python = ">=3.12"
 classifiers = [
