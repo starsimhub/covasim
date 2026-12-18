@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -597,33 +597,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cf3585af" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>cv.options(jupyter<span class="op">=</span><span class="va">True</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">options</span>(<span class="va">jupyter</span><span class="op">=</span><span class="va">True</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the first sim</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>orig_sim <span class="op">=</span> cv.Sim(pop_type<span class="op">=</span><span class="st">'hybrid'</span>, n_days<span class="op">=</span><span class="dv">120</span>, label<span class="op">=</span><span class="st">'Default hybrid population'</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>orig_sim.initialize() <span class="co"># Initialize the population</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>orig_sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">pop_type</span><span class="op">=</span><span class="st">'hybrid'</span>, <span class="va">n_days</span><span class="op">=</span><span class="dv">120</span>, <span class="va">label</span><span class="op">=</span><span class="st">'Default hybrid population'</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>orig_sim.<span class="fu">initialize</span>() <span class="co"># Initialize the population</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the second sim</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> orig_sim.copy()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> orig_sim.<span class="fu">copy</span>()</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the new layer, 'transport'</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>n_people <span class="op">=</span> <span class="bu">len</span>(sim.people)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>n_contacts_per_person <span class="op">=</span> <span class="fl">0.5</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>n_contacts <span class="op">=</span> <span class="bu">int</span>(n_contacts_per_person<span class="op">*</span>n_people)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>contacts_p1 <span class="op">=</span> cv.choose(max_n<span class="op">=</span>n_people, n<span class="op">=</span>n_contacts)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>contacts_p2 <span class="op">=</span> cv.choose(max_n<span class="op">=</span>n_people, n<span class="op">=</span>n_contacts)</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>beta <span class="op">=</span> np.ones(n_contacts)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> cv.Layer(p1<span class="op">=</span>contacts_p1, p2<span class="op">=</span>contacts_p2, beta<span class="op">=</span>beta) <span class="co"># Create the new layer</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>contacts_p1 <span class="op">=</span> cv.<span class="fu">choose</span>(<span class="va">max_n</span><span class="op">=</span>n_people, <span class="va">n</span><span class="op">=</span>n_contacts)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>contacts_p2 <span class="op">=</span> cv.<span class="fu">choose</span>(<span class="va">max_n</span><span class="op">=</span>n_people, <span class="va">n</span><span class="op">=</span>n_contacts)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>beta <span class="op">=</span> np.<span class="fu">ones</span>(n_contacts)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> cv.<span class="fu">Layer</span>(<span class="va">p1</span><span class="op">=</span>contacts_p1, <span class="va">p2</span><span class="op">=</span>contacts_p2, <span class="va">beta</span><span class="op">=</span>beta) <span class="co"># Create the new layer</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Add this layer in and re-initialize the sim</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>sim.people.contacts.add_layer(transport<span class="op">=</span>layer)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>sim.reset_layer_pars() <span class="co"># Automatically add layer 'transport' to the parameters using default values</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>sim.initialize() <span class="co"># Reinitialize</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>sim.people.contacts.<span class="fu">add_layer</span>(<span class="va">transport</span><span class="op">=</span>layer)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">reset_layer_pars</span>() <span class="co"># Automatically add layer 'transport' to the parameters using default values</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">initialize</span>() <span class="co"># Reinitialize</span></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>sim.label <span class="op">=</span> <span class="ss">f'Transport layer with </span><span class="sc">{</span>n_contacts_per_person<span class="sc">}</span><span class="ss"> contacts/person'</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Run and compare</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.parallel(orig_sim, sim)</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>msim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.<span class="fu">parallel</span>(orig_sim, sim)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM</code></pre>
 </div>
@@ -644,7 +644,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CustomLayer(cv.Layer):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> <span class="fu">CustomLayer</span>(cv.Layer):</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">''' Create a custom layer that updates daily based on supplied contacts '''</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, contact_data, <span class="op">**</span>kwargs):</span>
@@ -653,33 +653,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.contact_data <span class="op">=</span> contact_data</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> step(<span class="va">self</span>):</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">step</span>(<span class="va">self</span>):</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="co">''' Update the contacts '''</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        uids <span class="op">=</span> <span class="va">self</span>.sim.people.indices() <span class="co"># The people who are alive</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        uids <span class="op">=</span> <span class="va">self</span>.sim.people.<span class="fu">indices</span>() <span class="co"># The people who are alive</span></span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        n_new <span class="op">=</span> <span class="va">self</span>.contact_data[<span class="va">self</span>.ti] <span class="co"># Pull out today's contacts</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.edges.p1     <span class="op">=</span> uids[cv.choose_r(max_n<span class="op">=</span><span class="bu">len</span>(uids), n<span class="op">=</span>n_new)] <span class="co"># Choose with replacement</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.edges.p2     <span class="op">=</span> uids[cv.choose_r(max_n<span class="op">=</span><span class="bu">len</span>(uids), n<span class="op">=</span>n_new)] <span class="co"># Paired contact</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.edges.weight <span class="op">=</span> np.ones(n_new, dtype<span class="op">=</span>cv.default_float) <span class="co"># Per-contact transmission (just 1.0)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.edges.p1     <span class="op">=</span> uids[cv.<span class="fu">choose_r</span>(<span class="va">max_n</span><span class="op">=</span><span class="bu">len</span>(uids), <span class="va">n</span><span class="op">=</span>n_new)] <span class="co"># Choose with replacement</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.edges.p2     <span class="op">=</span> uids[cv.<span class="fu">choose_r</span>(<span class="va">max_n</span><span class="op">=</span><span class="bu">len</span>(uids), <span class="va">n</span><span class="op">=</span>n_new)] <span class="co"># Paired contact</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.edges.weight <span class="op">=</span> np.<span class="fu">ones</span>(n_new, <span class="va">dtype</span><span class="op">=</span>cv.default_float) <span class="co"># Per-contact transmission (just 1.0)</span></span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Define some simple parameters</span></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> sc.objdict(</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    pop_size <span class="op">=</span> <span class="dv">1000</span>,</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    n_days <span class="op">=</span> <span class="dv">90</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> sc.<span class="fu">objdict</span>(</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_size</span> <span class="op">=</span> <span class="dv">1000</span>,</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_days</span> <span class="op">=</span> <span class="dv">90</span>,</span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the custom layer, to use instead of the default one ('a')</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>contact_data <span class="op">=</span> np.random.randint(pars.pop_size<span class="op">*</span><span class="dv">10</span>, pars.pop_size<span class="op">*</span><span class="dv">20</span>, size<span class="op">=</span>pars.n_days<span class="op">+</span><span class="dv">1</span>) <span class="co"># Generate a number of contacts for each day</span></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> CustomLayer(contact_data, name<span class="op">=</span><span class="st">'a'</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>contact_data <span class="op">=</span> np.random.<span class="fu">randint</span>(pars.pop_size<span class="op">*</span><span class="dv">10</span>, pars.pop_size<span class="op">*</span><span class="dv">20</span>, <span class="va">size</span><span class="op">=</span>pars.n_days<span class="op">+</span><span class="dv">1</span>) <span class="co"># Generate a number of contacts for each day</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> <span class="fu">CustomLayer</span>(contact_data, <span class="va">name</span><span class="op">=</span><span class="st">'a'</span>)</span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up and run the simulation</span></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>base_sim <span class="op">=</span> cv.Sim(pars, label<span class="op">=</span><span class="st">'Default simulation'</span>)</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(pars, networks<span class="op">=</span>layer, label<span class="op">=</span><span class="st">'Dynamic layers'</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>base_sim <span class="op">=</span> cv.<span class="fu">Sim</span>(pars, <span class="va">label</span><span class="op">=</span><span class="st">'Default simulation'</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(pars, <span class="va">networks</span><span class="op">=</span>layer, <span class="va">label</span><span class="op">=</span><span class="st">'Dynamic layers'</span>)</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Run and plot</span></span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.parallel(base_sim, sim)</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>msim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.<span class="fu">parallel</span>(base_sim, sim)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -697,29 +697,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> protect_the_prime(sim):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">protect_the_prime</span>(sim):</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sim.now <span class="op">==</span> <span class="st">'2020-04-01'</span>:</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        are_prime <span class="op">=</span> sim.people.prime</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        sim.people.rel_sus[are_prime] <span class="op">=</span> <span class="fl">0.0</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    pop_type <span class="op">=</span> <span class="st">'hybrid'</span>,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    pop_infected <span class="op">=</span> <span class="dv">100</span>,</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    n_days <span class="op">=</span> <span class="dv">90</span>,</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    verbose <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_type</span> <span class="op">=</span> <span class="st">'hybrid'</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_infected</span> <span class="op">=</span> <span class="dv">100</span>,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_days</span> <span class="op">=</span> <span class="dv">90</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="va">verbose</span> <span class="op">=</span> <span class="dv">0</span>,</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Default simulation</span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>orig_sim <span class="op">=</span> cv.Sim(pars, label<span class="op">=</span><span class="st">'Default'</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>orig_sim <span class="op">=</span> cv.<span class="fu">Sim</span>(pars, <span class="va">label</span><span class="op">=</span><span class="st">'Default'</span>)</span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the simulation</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(pars, label<span class="op">=</span><span class="st">'Protect the prime'</span>, interventions<span class="op">=</span>protect_the_prime)</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>sim.initialize() <span class="co"># Initialize to create the people array</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>sim.people.prime <span class="op">=</span> np.array([i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(sim.people)) <span class="cf">if</span> sc.isprime(i)]) <span class="co"># Define whom to target, by their index</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(pars, <span class="va">label</span><span class="op">=</span><span class="st">'Protect the prime'</span>, <span class="va">interventions</span><span class="op">=</span>protect_the_prime)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">initialize</span>() <span class="co"># Initialize to create the people array</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>sim.people.prime <span class="op">=</span> np.<span class="fu">array</span>([i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(sim.people)) <span class="cf">if</span> sc.<span class="fu">isprime</span>(i)]) <span class="co"># Define whom to target, by their index</span></span>
 <span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Run and plot</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.parallel(orig_sim, sim)</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>msim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.<span class="fu">parallel</span>(orig_sim, sim)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -855,6 +855,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -871,6 +893,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

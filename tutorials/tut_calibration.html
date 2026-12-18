@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -620,16 +620,16 @@ window.Quarto = {
 <p>The Fit object is responsible for quantifying how well a given model run matches the data. Let’s consider a simple example, building on Tutorial 4:</p>
 <div id="9e849d8c" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>cv.options(jupyter<span class="op">=</span><span class="va">True</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">options</span>(<span class="va">jupyter</span><span class="op">=</span><span class="va">True</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    pop_size  <span class="op">=</span> <span class="dv">20_000</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    start_day <span class="op">=</span> <span class="st">'2020-02-01'</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    end_day   <span class="op">=</span> <span class="st">'2020-04-11'</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_size</span>  <span class="op">=</span> <span class="dv">20_000</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_day</span> <span class="op">=</span> <span class="st">'2020-02-01'</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">end_day</span>   <span class="op">=</span> <span class="st">'2020-04-11'</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(pars<span class="op">=</span>pars, datafile<span class="op">=</span><span class="st">'example_data.csv'</span>, interventions<span class="op">=</span>cv.test_num(daily_tests<span class="op">=</span><span class="st">'data'</span>))</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sim.plot(to_plot<span class="op">=</span>[<span class="st">'cum_tests'</span>, <span class="st">'cum_diagnoses'</span>, <span class="st">'cum_deaths'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">datafile</span><span class="op">=</span><span class="st">'example_data.csv'</span>, <span class="va">interventions</span><span class="op">=</span>cv.<span class="fu">test_num</span>(<span class="va">daily_tests</span><span class="op">=</span><span class="st">'data'</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>(<span class="va">to_plot</span><span class="op">=</span>[<span class="st">'cum_tests'</span>, <span class="st">'cum_diagnoses'</span>, <span class="st">'cum_deaths'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM
   Automatically adding cumulative column cum_diagnoses from new_diagnoses
@@ -646,32 +646,32 @@ window.Quarto = {
 </div>
 <p>We can see that tests match extremely well (they’re input data!), diagnoses match reasonably well, and deaths match poorly. Can the Fit object capture our intuition about this?</p>
 <div id="e70b72b0" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.compute_fit()</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fit.summarize()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.<span class="fu">compute_fit</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">summarize</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Mismatch values for:
 sc.objdict(
-    cum_deaths    = 41.30434782608695,
-    cum_tests     = 11.689423182971215,
-    cum_diagnoses = 51.501532175689476,
+    cum_deaths    = 41.73913043478261,
+    cum_tests     = 11.130748869526856,
+    cum_diagnoses = 28.89938712972421,
 )
 
 Total mismatch value:
-104.49530318474764</code></pre>
+81.76926643403368</code></pre>
 </div>
 </div>
 <p>So the results seem to match our intuition. (Note that by default the Fit object uses normalized absolute difference, but other estimates, such as mean squared error, are also possible.)</p>
 <p>What if we improve the fit? Does the mismatch reduce?</p>
 <div id="3cb4f067" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim[<span class="st">'rel_death_prob'</span>] <span class="op">=</span> <span class="dv">2</span> <span class="co"># Increase the death rate since deaths were too low</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sim.initialize(reset<span class="op">=</span><span class="va">True</span>) <span class="co"># Reinitialize the sim</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">initialize</span>(<span class="va">reset</span><span class="op">=</span><span class="va">True</span>) <span class="co"># Reinitialize the sim</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Rerun and compute fit</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.compute_fit()</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sim.<span class="fu">compute_fit</span>()</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Output</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>sim.plot(to_plot<span class="op">=</span>[<span class="st">'cum_tests'</span>, <span class="st">'cum_diagnoses'</span>, <span class="st">'cum_deaths'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>(<span class="va">to_plot</span><span class="op">=</span>[<span class="st">'cum_tests'</span>, <span class="st">'cum_diagnoses'</span>, <span class="st">'cum_deaths'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -681,8 +681,8 @@ Total mismatch value:
 </div>
 </div>
 <div id="f1d22e46" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fit.plot()</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fit.summarize()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">plot</span>()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fit.<span class="fu">summarize</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -693,13 +693,13 @@ Total mismatch value:
 <div class="cell-output cell-output-stdout">
 <pre><code>Mismatch values for:
 sc.objdict(
-    cum_deaths    = 43.47826086956522,
-    cum_tests     = 11.689423182971215,
-    cum_diagnoses = 51.501532175689476,
+    cum_deaths    = 43.91304347826087,
+    cum_tests     = 11.130748869526856,
+    cum_diagnoses = 28.917262512768133,
 )
 
 Total mismatch value:
-106.6692162282259</code></pre>
+83.96105486055586</code></pre>
 </div>
 </div>
 <p>As expected, the fit is slightly improved. By now, you may be wondering how the mistmatch is actually calculated in Covasim. It follows more or less this expression:</p>
@@ -716,28 +716,28 @@ Total mismatch value:
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> optimize</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> objective(x, n_runs<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">objective</span>(x, <span class="va">n_runs</span><span class="op">=</span><span class="dv">10</span>):</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Running sim for beta=</span><span class="sc">{</span>x[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">, rel_death_prob=</span><span class="sc">{</span>x[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">'</span>)</span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        pop_size       <span class="op">=</span> <span class="dv">20_000</span>,</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        start_day      <span class="op">=</span> <span class="st">'2020-02-01'</span>,</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        end_day        <span class="op">=</span> <span class="st">'2020-04-11'</span>,</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        beta           <span class="op">=</span> x[<span class="dv">0</span>],</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        rel_death_prob <span class="op">=</span> x[<span class="dv">1</span>],</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        verbose        <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">pop_size</span>       <span class="op">=</span> <span class="dv">20_000</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">start_day</span>      <span class="op">=</span> <span class="st">'2020-02-01'</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">end_day</span>        <span class="op">=</span> <span class="st">'2020-04-11'</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">beta</span>           <span class="op">=</span> x[<span class="dv">0</span>],</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">rel_death_prob</span> <span class="op">=</span> x[<span class="dv">1</span>],</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">verbose</span>        <span class="op">=</span> <span class="dv">0</span>,</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> cv.Sim(pars<span class="op">=</span>pars, datafile<span class="op">=</span><span class="st">'example_data.csv'</span>, interventions<span class="op">=</span>cv.test_num(daily_tests<span class="op">=</span><span class="st">'data'</span>))</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    msim <span class="op">=</span> cv.MultiSim(sim)</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    msim.run(n_runs<span class="op">=</span>n_runs)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">datafile</span><span class="op">=</span><span class="st">'example_data.csv'</span>, <span class="va">interventions</span><span class="op">=</span>cv.<span class="fu">test_num</span>(<span class="va">daily_tests</span><span class="op">=</span><span class="st">'data'</span>))</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    msim <span class="op">=</span> cv.<span class="fu">MultiSim</span>(sim)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    msim.<span class="fu">run</span>(<span class="va">n_runs</span><span class="op">=</span>n_runs)</span>
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    mismatches <span class="op">=</span> []</span>
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> sim <span class="kw">in</span> msim.sims:</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        fit <span class="op">=</span> sim.compute_fit()</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        mismatches.append(fit.mismatch)</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    mismatch <span class="op">=</span> np.mean(mismatches)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        fit <span class="op">=</span> sim.<span class="fu">compute_fit</span>()</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        mismatches.<span class="fu">append</span>(fit.mismatch)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    mismatch <span class="op">=</span> np.<span class="fu">mean</span>(mismatches)</span>
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mismatch</span>
 <span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>guess <span class="op">=</span> [<span class="fl">0.015</span>, <span class="dv">1</span>] <span class="co"># Initial guess of parameters -- beta and relative death probability</span></span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> optimize.minimize(objective, x0<span class="op">=</span>guess, method<span class="op">=</span><span class="st">'nelder-mead'</span>) <span class="co"># Run the optimization</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> optimize.<span class="fu">minimize</span>(objective, <span class="va">x0</span><span class="op">=</span>guess, <span class="va">method</span><span class="op">=</span><span class="st">'nelder-mead'</span>) <span class="co"># Run the optimization</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This should converge after roughly 3-10 minutes, although you will likely find that the improvement is minimal.</p>
 <p>What’s happening here? Trying to overcome the limitations of an algorithm that expects deterministic results simply by running more sims is fairly futile – if you run <em>N</em> sims and average them together, you’ve only reduced noise by √<em>N</em>, i.e.&nbsp;you have to average together 100 sims to reduce noise by a factor of 10, and even that might not be enough. Clearly, we need a more powerful approach.</p>
 </section>
@@ -753,27 +753,27 @@ Total mismatch value:
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Create default simulation</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> sc.objdict(</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    pop_size       <span class="op">=</span> <span class="dv">20_000</span>,</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    start_day      <span class="op">=</span> <span class="st">'2020-02-01'</span>,</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    end_day        <span class="op">=</span> <span class="st">'2020-04-11'</span>,</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    beta           <span class="op">=</span> <span class="fl">0.015</span>,</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    rel_death_prob <span class="op">=</span> <span class="fl">1.0</span>,</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    interventions  <span class="op">=</span> cv.test_num(daily_tests<span class="op">=</span><span class="st">'data'</span>),</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    verbose        <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> sc.<span class="fu">objdict</span>(</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_size</span>       <span class="op">=</span> <span class="dv">20_000</span>,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_day</span>      <span class="op">=</span> <span class="st">'2020-02-01'</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">end_day</span>        <span class="op">=</span> <span class="st">'2020-04-11'</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">beta</span>           <span class="op">=</span> <span class="fl">0.015</span>,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="va">rel_death_prob</span> <span class="op">=</span> <span class="fl">1.0</span>,</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span>  <span class="op">=</span> cv.<span class="fu">test_num</span>(<span class="va">daily_tests</span><span class="op">=</span><span class="st">'data'</span>),</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="va">verbose</span>        <span class="op">=</span> <span class="dv">0</span>,</span>
 <span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(pars<span class="op">=</span>pars, datafile<span class="op">=</span><span class="st">'example_data.csv'</span>)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">datafile</span><span class="op">=</span><span class="st">'example_data.csv'</span>)</span>
 <span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameters to calibrate -- format is best, low, high</span></span>
 <span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>calib_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    beta           <span class="op">=</span> [pars.beta, <span class="fl">0.005</span>, <span class="fl">0.20</span>],</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    rel_death_prob <span class="op">=</span> [pars.rel_death_prob, <span class="fl">0.5</span>, <span class="fl">3.0</span>],</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="va">beta</span>           <span class="op">=</span> [pars.beta, <span class="fl">0.005</span>, <span class="fl">0.20</span>],</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="va">rel_death_prob</span> <span class="op">=</span> [pars.rel_death_prob, <span class="fl">0.5</span>, <span class="fl">3.0</span>],</span>
 <span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">'__main__'</span>:</span>
 <span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Run the calibration</span></span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    calib <span class="op">=</span> sim.calibrate(calib_pars<span class="op">=</span>calib_pars, total_trials<span class="op">=</span><span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    calib <span class="op">=</span> sim.<span class="fu">calibrate</span>(<span class="va">calib_pars</span><span class="op">=</span>calib_pars, <span class="va">total_trials</span><span class="op">=</span><span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Automatically adding cumulative column cum_diagnoses from new_diagnoses
   Automatically adding cumulative column cum_tests from new_tests
@@ -785,25 +785,25 @@ Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM
 Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM
 Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM
 Converged: the best score improved by 0.0% over the last quarter of the 100 trials
-The loss of one run is 95.8 at the best values and 119.7 at the initial values
+The loss of one run is 80.16 at the best values and 98.77 at the initial values
 Calibration for 100 total trials completed.
 
 Initial parameter values:
 sc.objdict(beta=0.015, rel_death_prob=1.0)
 
 Best parameter values:
-sc.objdict(beta=0.018738727193589766, rel_death_prob=0.7021784051894563)
+sc.objdict(beta=0.017140533267820227, rel_death_prob=0.7726653584675924)
 
-Mismatch before calibration: 119.713
-Mismatch after calibration:  95.7997
-Percent improvement:         20.0%</code></pre>
+Mismatch before calibration: 98.7684
+Mismatch after calibration:  80.1573
+Percent improvement:         18.8%</code></pre>
 </div>
 </div>
 <p>So it improved the fit (see above), but let’s visualize this as a plot:</p>
 <div id="c854f5f8" class="cell" data-tags="[]" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the results</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>calib.plot_trend()</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>calib.plot_sims(to_plot<span class="op">=</span>[<span class="st">'cum_tests'</span>, <span class="st">'cum_diagnoses'</span>, <span class="st">'cum_deaths'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>calib.<span class="fu">plot_trend</span>()</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>calib.<span class="fu">plot_sims</span>(<span class="va">to_plot</span><span class="op">=</span>[<span class="st">'cum_tests'</span>, <span class="st">'cum_diagnoses'</span>, <span class="st">'cum_deaths'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -823,28 +823,28 @@ Percent improvement:         20.0%</code></pre>
 <p>Sometimes you want to calibrate a parameter that isn’t a built-in parameter – for example, part of an intervention. You can do this using the <code>custom_fn</code> keyword argument. In this example, we calibrate the test probability by modifying the <code>test_prob</code> intervention directly.</p>
 <div id="e8ab8f1c" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    verbose <span class="op">=</span> <span class="dv">0</span>,</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    start_day <span class="op">=</span> <span class="st">'2020-02-05'</span>,</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    pop_size <span class="op">=</span> <span class="dv">1000</span>,</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    pop_scale <span class="op">=</span> <span class="dv">4</span>,</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    interventions <span class="op">=</span> cv.test_prob(symp_prob<span class="op">=</span><span class="fl">0.01</span>),</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">verbose</span> <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_day</span> <span class="op">=</span> <span class="st">'2020-02-05'</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_size</span> <span class="op">=</span> <span class="dv">1000</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_scale</span> <span class="op">=</span> <span class="dv">4</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span> <span class="op">=</span> cv.<span class="fu">test_prob</span>(<span class="va">symp_prob</span><span class="op">=</span><span class="fl">0.01</span>),</span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(pars, datafile<span class="op">=</span><span class="st">'example_data.csv'</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(pars, <span class="va">datafile</span><span class="op">=</span><span class="st">'example_data.csv'</span>)</span>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>calib_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    beta      <span class="op">=</span> [<span class="fl">0.013</span>, <span class="fl">0.005</span>, <span class="fl">0.020</span>],</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    test_prob <span class="op">=</span> [<span class="fl">0.01</span>, <span class="fl">0.00</span>, <span class="fl">0.30</span>]</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">beta</span>      <span class="op">=</span> [<span class="fl">0.013</span>, <span class="fl">0.005</span>, <span class="fl">0.020</span>],</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">test_prob</span> <span class="op">=</span> [<span class="fl">0.01</span>, <span class="fl">0.00</span>, <span class="fl">0.30</span>]</span>
 <span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> set_test_prob(sim, calib_pars):</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    tp <span class="op">=</span> sim.get_intervention(cv.test_prob)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">set_test_prob</span>(sim, calib_pars):</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    tp <span class="op">=</span> sim.<span class="fu">get_intervention</span>(cv.test_prob)</span>
 <span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    tp.symp_prob <span class="op">=</span> calib_pars[<span class="st">'test_prob'</span>]</span>
 <span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sim</span>
 <span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>calib <span class="op">=</span> sim.calibrate(calib_pars<span class="op">=</span>calib_pars, custom_fn<span class="op">=</span>set_test_prob, total_trials<span class="op">=</span><span class="dv">60</span>)</span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>calib.plot_all()</span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>calib.plot_sims(to_plot<span class="op">=</span>[<span class="st">'cum_deaths'</span>, <span class="st">'cum_diagnoses'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>calib <span class="op">=</span> sim.<span class="fu">calibrate</span>(<span class="va">calib_pars</span><span class="op">=</span>calib_pars, <span class="va">custom_fn</span><span class="op">=</span>set_test_prob, <span class="va">total_trials</span><span class="op">=</span><span class="dv">60</span>)</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>calib.<span class="fu">plot_all</span>()</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>calib.<span class="fu">plot_sims</span>(<span class="va">to_plot</span><span class="op">=</span>[<span class="st">'cum_deaths'</span>, <span class="st">'cum_diagnoses'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Automatically adding cumulative column cum_diagnoses from new_diagnoses
   Automatically adding cumulative column cum_tests from new_tests
@@ -856,7 +856,7 @@ Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM
 Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/starsim/internals/fitting.py:3064: RuntimeWarning: 
+<pre><code>/opt/hostedtoolcache/Python/3.14.11/x64/lib/python3.14/site-packages/starsim/internals/fitting.py:3069: RuntimeWarning: 
 rerun, the best values score 116.8, far worse than the best trial (57.33), so fit.sim may not show the fit; try more trials (n_trials=) or more runs a point (n_runs=)
   ss.warn(f'rerun, the best values score {final:.4g}, far worse than the best trial ({trial:.4g}), so fit.sim may not show the fit; {more}')</code></pre>
 </div>
@@ -1017,6 +1017,28 @@ Percent improvement:         18.7%</code></pre>
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1033,6 +1055,9 @@ Percent improvement:         18.7%</code></pre>
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

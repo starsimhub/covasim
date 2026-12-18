@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -709,11 +709,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="covasim.interventions.BaseVaccination" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.BaseVaccination">BaseVaccination</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>interventions.BaseVaccination(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">BaseVaccination</span>(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    vaccine,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    booster<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    subtarget<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">label</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">booster</span><span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">subtarget</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Apply a vaccine to a subset of the population.</p>
@@ -725,8 +725,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <colgroup>
 <col style="width: 17%">
 <col style="width: 6%">
-<col style="width: 67%">
-<col style="width: 9%">
+<col style="width: 65%">
+<col style="width: 8%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -741,31 +741,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>vaccine (dict/str)</td>
 <td></td>
 <td>which vaccine to use; see below for dict parameters</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>label (str)</td>
 <td></td>
 <td>if vaccine is supplied as a dict, the name of the vaccine</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>booster (bool)</td>
 <td></td>
 <td>whether the vaccine is a booster, i.e.&nbsp;whether vaccinated people are eligible</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>subtarget (dict)</td>
 <td></td>
 <td>subtarget intervention to people with particular indices (see test_num() for details)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>kwargs (dict)</td>
 <td></td>
 <td>passed to Intervention()</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -815,16 +815,22 @@ sim = cv.Sim(interventions=vaccinate_over_70('pfizer'), use_waning=True).run()</
 </table>
 <section id="covasim.interventions.BaseVaccination.register_vaccine" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.BaseVaccination.register_vaccine">register_vaccine</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>interventions.BaseVaccination.register_vaccine(covid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>interventions.BaseVaccination.<span class="fu">register_vaccine</span>(covid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Populate missing dose/variant pars, back-calculate target_eff, and register in the module.</p>
 </section>
 <section id="covasim.interventions.BaseVaccination.select_people" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.BaseVaccination.select_people">select_people</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>interventions.BaseVaccination.select_people(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>interventions.BaseVaccination.<span class="fu">select_people</span>(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return the UIDs of the people to vaccinate on this timestep. Derived classes must implement this method to determine who to vaccinate.</p>
 <section id="parameters-1" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h6>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 33%">
+<col style="width: 18%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -846,7 +852,7 @@ sim = cv.Sim(interventions=vaccinate_over_70('pfizer'), use_waning=True).run()</
 </section>
 <section id="covasim.interventions.BaseVaccination.vaccinate" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.BaseVaccination.vaccinate">vaccinate</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>interventions.BaseVaccination.vaccinate(sim, vacc_inds, t<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>interventions.BaseVaccination.<span class="fu">vaccinate</span>(sim, vacc_inds, <span class="va">t</span><span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Vaccinate people.</p>
 <p>This applies the vaccine to the requested people, and returns the UIDs of the people vaccinated. These may be fewer than were requested, since anyone who is dead, or who has already had all the doses of this vaccine, is skipped.</p>
 <section id="parameters-2" class="level6 doc-section doc-section-parameters">
@@ -887,11 +893,11 @@ sim = cv.Sim(interventions=vaccinate_over_70('pfizer'), use_waning=True).run()</
 </section>
 <section id="covasim.interventions.Intervention" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.Intervention">Intervention</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>interventions.Intervention(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">Intervention</span>(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>args,</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    do_plot<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    show_label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    line_args<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">do_plot</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">show_label</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">line_args</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Base class for interventions. A custom intervention defines <code>step(self)</code> (or, as in v3, <code>apply(self, sim)</code>), which is called on each timestep, and optionally <code>init_post(self)</code> (or <code>initialize(self, sim)</code>).</p>
@@ -911,7 +917,7 @@ sim = cv.Sim(interventions=vaccinate_over_70('pfizer'), use_waning=True).run()</
 <td>label</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></td>
 <td>a label for the intervention (used for plotting, and for ease of identification)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>show_label</td>
@@ -959,14 +965,14 @@ sim = cv.Sim(interventions=halve_beta()).run()</code></pre>
 </table>
 <section id="covasim.interventions.Intervention.is_active" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.Intervention.is_active">is_active</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>interventions.Intervention.is_active(ti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>interventions.Intervention.<span class="fu">is_active</span>(ti)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Whether the intervention is active on day index <code>ti</code> (within [start_day, end_day]).</p>
 </section>
 </section>
 </section>
 <section id="covasim.interventions.change_beta" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.change_beta">change_beta</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>interventions.change_beta(days, changes, layers<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">change_beta</span>(days, changes, <span class="va">layers</span><span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The most basic intervention – change beta (transmission) by a certain amount on a given day or days. This can be used to represent physical distancing (although clip_edges() is more appropriate for overall changes in mobility, e.g.&nbsp;school or workplace closures), as well as hand-washing, masks, and other behavioral changes that affect transmission rates. Each change is relative to the original beta, not cumulative.</p>
 <section id="parameters-4" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-4">Parameters</h4>
@@ -1002,7 +1008,7 @@ sim = cv.Sim(interventions=halve_beta()).run()</code></pre>
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1013,7 +1019,7 @@ interv = cv.change_beta([14, 28], [0.7, 1], layers='s') # On day 14, reduce beta
 </section>
 <section id="covasim.interventions.clip_edges" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.clip_edges">clip_edges</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>interventions.clip_edges(days, changes, layers<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">clip_edges</span>(days, changes, <span class="va">layers</span><span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Isolate contacts by removing them from the simulation. Contacts are treated as “edges”, and this intervention works by removing them from the networks. When the intervention is over, they are restored. This intervention has quite similar effects as change_beta(), but is more appropriate for modeling the effects of mobility reductions such as school and workplace closures. The main difference is that since clip_edges() actually removes contacts, it affects the number of people who would be traced and placed in quarantine if an individual tests positive. It also alters the structure of the network – i.e., compared to a baseline case of 20 contacts and a 2% chance of infecting each, there are slightly different statistics for a beta reduction (i.e., 20 contacts and a 1% chance of infecting each) versus an edge clipping (i.e., 10 contacts and a 2% chance of infecting each).</p>
 <p>Each change is the fraction of the original edges to keep, not cumulative. For a dynamic layer (see <code>dynam_layer</code>), which is recreated on each timestep, that fraction of the edges is kept on every timestep until the next change.</p>
 <section id="parameters-5" class="level4 doc-section doc-section-parameters">
@@ -1050,7 +1056,7 @@ interv = cv.change_beta([14, 28], [0.7, 1], layers='s') # On day 14, reduce beta
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1076,21 +1082,21 @@ interv = cv.clip_edges([14, 28], [0.7, 1], layers='s') # On day 14, remove 30% o
 </table>
 <section id="covasim.interventions.clip_edges.shrink" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.clip_edges.shrink">shrink</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>interventions.clip_edges.shrink()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>interventions.clip_edges.<span class="fu">shrink</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Remove the copies of the original edges, for saving</p>
 </section>
 </section>
 </section>
 <section id="covasim.interventions.contact_tracing" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.contact_tracing">contact_tracing</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing(</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    trace_probs<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    trace_time<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    start_day<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    end_day<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    presumptive<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    quar_period<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    capacity<span class="op">=</span><span class="va">None</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">contact_tracing</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">trace_probs</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">trace_time</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_day</span><span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">end_day</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">presumptive</span><span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">quar_period</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">capacity</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Contact tracing of people who are diagnosed. When a person is diagnosed positive (by either test_num() or test_prob(); this intervention has no effect if there is not also a testing intervention active), a certain proportion of the index case’s contacts (defined by trace_probs) are contacted after a certain number of days (defined by trace_time). After they are contacted, they are placed into quarantine (with effectiveness quar_factor, a simulation parameter) for a certain period (defined by quar_period). They may also change their testing probability, if test_prob() is defined.</p>
@@ -1153,7 +1159,7 @@ interv = cv.clip_edges([14, 28], [0.7, 1], layers='s') # On day 14, remove 30% o
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1196,12 +1202,18 @@ sim = cv.Sim(interventions=[tp, ct]) # Note that without testing, contact tracin
 </table>
 <section id="covasim.interventions.contact_tracing.identify_contacts" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.contact_tracing.identify_contacts">identify_contacts</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.identify_contacts(sim, trace_inds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.<span class="fu">identify_contacts</span>(sim, trace_inds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return the contacts to notify, by trace time.</p>
 <p>In the base class, the trace time is the same for everyone in a layer, but derived classes might provide different functionality, e.g.&nbsp;sampling the trace time from a distribution.</p>
 <section id="parameters-7" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-7">Parameters</h6>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 47%">
+<col style="width: 18%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -1230,9 +1242,9 @@ sim = cv.Sim(interventions=[tp, ct]) # Note that without testing, contact tracin
 <h6 class="doc-section doc-section-returns anchored" data-anchor-id="returns">Returns</h6>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 77%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 74%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1253,20 +1265,20 @@ sim = cv.Sim(interventions=[tp, ct]) # Note that without testing, contact tracin
 </section>
 <section id="covasim.interventions.contact_tracing.init_post" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.contact_tracing.init_post">init_post</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.init_post()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.<span class="fu">init_post</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Fill in the defaults, and expand trace_probs and trace_time into dicts with a value for each layer</p>
 </section>
 <section id="covasim.interventions.contact_tracing.notify_contacts" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.contact_tracing.notify_contacts">notify_contacts</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.notify_contacts(sim, contacts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.<span class="fu">notify_contacts</span>(sim, contacts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Notify people that they have had contact with a confirmed case: set their <code>known_contact</code> flag, and schedule their quarantine to start on the day they are notified.</p>
 <section id="parameters-8" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-8">Parameters</h6>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 11%">
+<col style="width: 12%">
 <col style="width: 9%">
-<col style="width: 64%">
+<col style="width: 61%">
 <col style="width: 14%">
 </colgroup>
 <thead>
@@ -1296,19 +1308,19 @@ sim = cv.Sim(interventions=[tp, ct]) # Note that without testing, contact tracin
 </section>
 <section id="covasim.interventions.contact_tracing.select_cases" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.contact_tracing.select_cases">select_cases</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.select_cases(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.<span class="fu">select_cases</span>(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return the people to be traced on this timestep: those diagnosed today or, if presumptive, those tested today who are infected</p>
 </section>
 <section id="covasim.interventions.contact_tracing.step" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.contact_tracing.step">step</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>interventions.contact_tracing.<span class="fu">step</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Trace and notify contacts</p>
 </section>
 </section>
 </section>
 <section id="covasim.interventions.dynamic_pars" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.dynamic_pars">dynamic_pars</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>interventions.dynamic_pars(pars<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">dynamic_pars</span>(<span class="va">pars</span><span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A generic intervention that modifies a set of parameters at specified points in time.</p>
 <p>The intervention takes a single argument, pars, which is a dictionary of which parameters to change, with following structure: keys are the parameters to change, then subkeys ‘days’ and ‘vals’ are either a scalar or list of when the change(s) should take effect and what the new value should be, respectively. If a value is a dict (e.g.&nbsp;for <code>beta_layer</code>), it updates the parameter rather than replacing it.</p>
 <p>You can also pass parameters to change directly as keyword arguments.</p>
@@ -1334,7 +1346,7 @@ sim = cv.Sim(interventions=[tp, ct]) # Note that without testing, contact tracin
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>parameters to change, or else passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1365,25 +1377,25 @@ interv = cv.dynamic_pars(beta_layer=dict(days=20, vals=dict(s=0))) # Close schoo
 </table>
 <section id="covasim.interventions.dynamic_pars.init_post" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.dynamic_pars.init_post">init_post</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>interventions.dynamic_pars.init_post()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>interventions.dynamic_pars.<span class="fu">init_post</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert any dates to days</p>
 </section>
 <section id="covasim.interventions.dynamic_pars.step" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.dynamic_pars.step">step</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>interventions.dynamic_pars.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>interventions.dynamic_pars.<span class="fu">step</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Loop over the parameters, and then loop over the days, applying them if any are found</p>
 </section>
 </section>
 </section>
 <section id="covasim.interventions.historical_vaccinate_prob" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.historical_vaccinate_prob">historical_vaccinate_prob</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">historical_vaccinate_prob</span>(</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    vaccine,</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    days,</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    prob<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    subtarget<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    compliance<span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">label</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">prob</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">subtarget</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">compliance</span><span class="op">=</span><span class="fl">1.0</span>,</span>
 <span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Probability-based historical vaccination</p>
@@ -1394,7 +1406,7 @@ interv = cv.dynamic_pars(beta_layer=dict(days=20, vals=dict(s=0))) # Close schoo
 <colgroup>
 <col style="width: 13%">
 <col style="width: 4%">
-<col style="width: 75%">
+<col style="width: 74%">
 <col style="width: 6%">
 </colgroup>
 <thead>
@@ -1410,43 +1422,43 @@ interv = cv.dynamic_pars(beta_layer=dict(days=20, vals=dict(s=0))) # Close schoo
 <td>vaccine (dict/str)</td>
 <td></td>
 <td>which vaccine to use; see BaseVaccination for dict parameters</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>days (int/arr)</td>
 <td></td>
 <td>the day or array of days to apply the interventions; negative days are before the start of the sim (so -1 is the day before the start)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>label (str)</td>
 <td></td>
 <td>if vaccine is supplied as a dict, the name of the vaccine</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>prob (float)</td>
 <td></td>
 <td>probability of being vaccinated (i.e., fraction of the population); default 1 with no subtarget, or 0 with one</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>subtarget (dict)</td>
 <td></td>
 <td>subtarget intervention to people with particular indices (see test_num() for details)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>compliance (float/arr)</td>
 <td></td>
 <td>probability of a person taking each dose; a single number applies to both doses, or give two numbers for the first and second</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>kwargs (dict)</td>
 <td></td>
 <td>passed to Intervention()</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1484,34 +1496,34 @@ cv.Sim(interventions=pfizer, use_waning=True).run().plot()</code></pre>
 </table>
 <section id="covasim.interventions.historical_vaccinate_prob.filter_compliance" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.historical_vaccinate_prob.filter_compliance">filter_compliance</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob.filter_compliance(uids, dose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob.<span class="fu">filter_compliance</span>(uids, dose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Keep the people who comply with this dose (0 for the first, 1 for the second)</p>
 </section>
 <section id="covasim.interventions.historical_vaccinate_prob.schedule_second_doses" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.historical_vaccinate_prob.schedule_second_doses">schedule_second_doses</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob.schedule_second_doses(t, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob.<span class="fu">schedule_second_doses</span>(t, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Schedule the second dose for people given a first dose on day t, allowing for compliance</p>
 </section>
 <section id="covasim.interventions.historical_vaccinate_prob.select_first_doses" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.historical_vaccinate_prob.select_first_doses">select_first_doses</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob.select_first_doses(sim, t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob.<span class="fu">select_first_doses</span>(sim, t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Choose the people to give a first dose to on day t, allowing for compliance</p>
 </section>
 <section id="covasim.interventions.historical_vaccinate_prob.update_historical_nab" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.historical_vaccinate_prob.update_historical_nab">update_historical_nab</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob.update_historical_nab(covid, t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_vaccinate_prob.<span class="fu">update_historical_nab</span>(covid, t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Step the NAbs of the people vaccinated by this intervention forward a day, on day t before the start of the sim</p>
 </section>
 </section>
 </section>
 <section id="covasim.interventions.historical_wave" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.historical_wave">historical_wave</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_wave(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">historical_wave</span>(</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    days_prior,</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    prob,</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    dist<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    subtarget<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    variant<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">dist</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">subtarget</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">variant</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Imprint a historical (pre t=0) wave of infections in the population.</p>
@@ -1562,7 +1574,7 @@ cv.Sim(interventions=pfizer, use_waning=True).run().plot()</code></pre>
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1597,24 +1609,24 @@ cv.Sim(interventions=cv.historical_wave(days_prior=[300, 120], prob=[0.1, 0.3]))
 </table>
 <section id="covasim.interventions.historical_wave.per_wave" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.historical_wave.per_wave">per_wave</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_wave.per_wave(val, n_waves)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_wave.<span class="fu">per_wave</span>(val, n_waves)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A list is one value per wave; otherwise, use the same value for every wave</p>
 </section>
 <section id="covasim.interventions.historical_wave.start_step" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.historical_wave.start_step">start_step</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_wave.start_step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_wave.<span class="fu">start_step</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Infect the people in each wave, before the COVID module updates the states on the first timestep (which applies the recoveries, deaths, etc.)</p>
 </section>
 <section id="covasim.interventions.historical_wave.step" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.historical_wave.step">step</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_wave.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>interventions.historical_wave.<span class="fu">step</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>As in v3, count the infections before the start of the sim in the results on day 0</p>
 </section>
 </section>
 </section>
 <section id="covasim.interventions.sequence" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.sequence">sequence</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>interventions.sequence(days, interventions, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">sequence</span>(days, interventions, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This is an example of a meta-intervention which switches between a sequence of interventions.</p>
 <section id="parameters-12" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-12">Parameters</h4>
@@ -1644,7 +1656,7 @@ cv.Sim(interventions=cv.historical_wave(days_prior=[300, 120], prob=[0.1, 0.3]))
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1657,13 +1669,13 @@ cv.Sim(interventions=cv.historical_wave(days_prior=[300, 120], prob=[0.1, 0.3]))
 </section>
 <section id="covasim.interventions.simple_vaccine" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.simple_vaccine">simple_vaccine</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>interventions.simple_vaccine(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">simple_vaccine</span>(</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    days,</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    prob<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    rel_sus<span class="op">=</span><span class="fl">0.0</span>,</span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    rel_symp<span class="op">=</span><span class="fl">0.0</span>,</span>
-<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    subtarget<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    cumulative<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">prob</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">rel_sus</span><span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">rel_symp</span><span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">subtarget</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">cumulative</span><span class="op">=</span><span class="va">False</span>,</span>
 <span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Apply a simple vaccine to a subset of the population. Rather than conferring neutralizing antibodies, this directly changes the relative susceptibility and the probability of developing symptoms if still infected. The number of doses given to each person (indexed by UID) is stored in <code>doses</code>.</p>
@@ -1719,7 +1731,7 @@ cv.Sim(interventions=cv.historical_wave(days_prior=[300, 120], prob=[0.1, 0.3]))
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1731,19 +1743,19 @@ interv = cv.simple_vaccine(days=[10,20,30,40], prob=0.8, rel_sus=0.5, cumulative
 </section>
 <section id="covasim.interventions.test_num" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.test_num">test_num</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>interventions.test_num(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">test_num</span>(</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    daily_tests,</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    symp_test<span class="op">=</span><span class="fl">100.0</span>,</span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    quar_test<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    quar_policy<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    subtarget<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    ili_prev<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    sensitivity<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    loss_prob<span class="op">=</span><span class="fl">0.0</span>,</span>
-<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>    test_delay<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>    start_day<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>    end_day<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>    swab_delay<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">symp_test</span><span class="op">=</span><span class="fl">100.0</span>,</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">quar_test</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">quar_policy</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">subtarget</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">ili_prev</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">sensitivity</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">loss_prob</span><span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">test_delay</span><span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_day</span><span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">end_day</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">swab_delay</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Test the specified number of people per day. Useful for including historical testing data. The probability of a given person getting a test is dependent on the total number of tests, population size, and odds ratios. Compare this intervention with cv.test_prob().</p>
@@ -1752,8 +1764,8 @@ interv = cv.simple_vaccine(days=[10,20,30,40], prob=0.8, rel_sus=0.5, cumulative
 <table class="caption-top table">
 <colgroup>
 <col style="width: 8%">
-<col style="width: 2%">
-<col style="width: 84%">
+<col style="width: 3%">
+<col style="width: 83%">
 <col style="width: 4%">
 </colgroup>
 <thead>
@@ -1769,79 +1781,79 @@ interv = cv.simple_vaccine(days=[10,20,30,40], prob=0.8, rel_sus=0.5, cumulative
 <td>daily_tests (arr)</td>
 <td></td>
 <td>number of tests per day, can be int, array, or dataframe/series; if integer, use that number every day; if ‘data’ or another string, use loaded data</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>symp_test (float)</td>
 <td></td>
 <td>odds ratio of a symptomatic person testing (default: 100x more likely)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>quar_test (float)</td>
 <td></td>
 <td>probability of a person in quarantine testing (default: no more likely)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>quar_policy (str)</td>
 <td></td>
 <td>policy for testing in quarantine: options are ‘start’ (default), ‘end’, ‘both’ (start and end), ‘daily’; can also be a number or a function, see get_quar_inds()</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>subtarget (dict)</td>
 <td></td>
 <td>subtarget intervention to people with particular indices (format: {‘inds’: array of indices, or function to return indices from the sim, ‘vals’: value(s) to apply})</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>ili_prev (arr)</td>
 <td></td>
 <td>prevalence of influenza-like-illness symptoms in the population; can be float, array, or dataframe/series</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>sensitivity (float)</td>
 <td></td>
 <td>test sensitivity (default 100%, i.e.&nbsp;no false negatives)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>loss_prob (float)</td>
 <td></td>
 <td>probability of the person being lost-to-follow-up (default 0%, i.e.&nbsp;no one lost to follow-up)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>test_delay (int)</td>
 <td></td>
 <td>days for test result to be known (default 0, i.e.&nbsp;results available instantly)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>start_day (int/str)</td>
 <td></td>
 <td>day the intervention starts (default: 0, i.e.&nbsp;first day of the simulation)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>end_day (int/str)</td>
 <td></td>
 <td>day the intervention ends (default: no end)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>swab_delay (dict)</td>
 <td></td>
 <td>distribution for the delay from onset to swab, e.g.&nbsp;dict(dist=‘lognormal’, par1=10, par2=170); if this is present, it is used instead of test_delay. For ‘lognormal’, par2 is the variance, not the standard deviation (see cv.utils.get_pdf())</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>kwargs (dict)</td>
 <td></td>
 <td>passed to Intervention()</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1855,20 +1867,20 @@ interv = cv.test_num(daily_tests='swabs_per_day') # Take number of tests from lo
 </section>
 <section id="covasim.interventions.test_prob" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.test_prob">test_prob</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>interventions.test_prob(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">test_prob</span>(</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>    symp_prob,</span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    asymp_prob<span class="op">=</span><span class="fl">0.0</span>,</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    symp_quar_prob<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    asymp_quar_prob<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    quar_policy<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    subtarget<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    ili_prev<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>    sensitivity<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>    loss_prob<span class="op">=</span><span class="fl">0.0</span>,</span>
-<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>    test_delay<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>    start_day<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>    end_day<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>    swab_delay<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">asymp_prob</span><span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">symp_quar_prob</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">asymp_quar_prob</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">quar_policy</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">subtarget</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">ili_prev</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">sensitivity</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">loss_prob</span><span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">test_delay</span><span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">start_day</span><span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">end_day</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>    <span class="va">swab_delay</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Assign each person a probability of being tested for COVID based on their symptom state, quarantine state, and other states. Unlike test_num, the total number of tests is not specified, but rather is an output.</p>
@@ -1877,8 +1889,8 @@ interv = cv.test_num(daily_tests='swabs_per_day') # Take number of tests from lo
 <table class="caption-top table">
 <colgroup>
 <col style="width: 10%">
-<col style="width: 2%">
-<col style="width: 82%">
+<col style="width: 3%">
+<col style="width: 81%">
 <col style="width: 4%">
 </colgroup>
 <thead>
@@ -1894,85 +1906,85 @@ interv = cv.test_num(daily_tests='swabs_per_day') # Take number of tests from lo
 <td>symp_prob (float)</td>
 <td></td>
 <td>probability of testing a symptomatic (unquarantined) person</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>asymp_prob (float)</td>
 <td></td>
 <td>probability of testing an asymptomatic (unquarantined) person (default: 0)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>symp_quar_prob (float)</td>
 <td></td>
 <td>probability of testing a symptomatic quarantined person (default: same as symp_prob)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>asymp_quar_prob (float)</td>
 <td></td>
 <td>probability of testing an asymptomatic quarantined person (default: same as asymp_prob)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>quar_policy (str)</td>
 <td></td>
 <td>policy for testing in quarantine: options are ‘start’ (default), ‘end’, ‘both’ (start and end), ‘daily’; can also be a number or a function, see get_quar_inds()</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>subtarget (dict)</td>
 <td></td>
 <td>subtarget intervention to people with particular indices (see test_num() for details)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>ili_prev (float/arr)</td>
 <td></td>
 <td>prevalence of influenza-like-illness symptoms in the population; can be float, array, or dataframe/series</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>sensitivity (float)</td>
 <td></td>
 <td>test sensitivity (default 100%, i.e.&nbsp;no false negatives)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>loss_prob (float)</td>
 <td></td>
 <td>probability of the person being lost-to-follow-up (default 0%, i.e.&nbsp;no one lost to follow-up)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>test_delay (int)</td>
 <td></td>
 <td>days for test result to be known (default 0, i.e.&nbsp;results available instantly)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>start_day (int/str)</td>
 <td></td>
 <td>day the intervention starts (default: 0, i.e.&nbsp;first day of the simulation)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>end_day (int/str)</td>
 <td></td>
 <td>day the intervention ends (default: no end)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>swab_delay (dict)</td>
 <td></td>
 <td>distribution for the delay from onset to swab, e.g.&nbsp;dict(dist=‘lognormal’, par1=10, par2=170); if this is present, it is used instead of test_delay. For ‘lognormal’, par2 is the variance, not the standard deviation (see cv.utils.get_pdf())</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>kwargs (dict)</td>
 <td></td>
 <td>passed to Intervention()</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1983,13 +1995,13 @@ interv = cv.test_prob(symp_prob=0.1, symp_quar_prob=0.4) # Test 40% of those in 
 </section>
 <section id="covasim.interventions.vaccinate_num" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.vaccinate_num">vaccinate_num</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_num(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">vaccinate_num</span>(</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>    vaccine,</span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>    num_doses,</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>    booster<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    subtarget<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    sequence<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">booster</span><span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">subtarget</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">sequence</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">label</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This vaccine intervention allocates vaccines in a pre-computed order of distribution, at a specified rate of doses per day. Second doses are prioritized each day.</p>
@@ -2014,7 +2026,12 @@ interv = cv.test_prob(symp_prob=0.1, symp_quar_prob=0.4) # Test 40% of those in 
 <tr class="even">
 <td>num_doses</td>
 <td></td>
-<td>Specify the number of doses per day. This can take three forms - A scalar number of doses per day - A dict keyed by day/date with the number of doses e.g.&nbsp;<code>{2:10000, '2021-05-01':20000}</code>. Any dates are converted to simulation days when the sim is initialized. - A callable that takes in a <a href="../api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim</code></a> and returns a scalar number of doses. For example, <code>def doses(sim): return 100 if sim.ti &gt; 10 else 0</code> would be suitable</td>
+<td><p>Specify the number of doses per day. This can take three forms</p>
+<ul>
+<li>A scalar number of doses per day</li>
+<li>A dict keyed by day/date with the number of doses e.g.&nbsp;<code>{2:10000, '2021-05-01':20000}</code>. Any dates are converted to simulation days when the sim is initialized.</li>
+<li>A callable that takes in a <a href="../api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim</code></a> and returns a scalar number of doses. For example, <code>def doses(sim): return 100 if sim.ti &gt; 10 else 0</code> would be suitable</li>
+</ul></td>
 <td><em>required</em></td>
 </tr>
 <tr class="odd">
@@ -2032,7 +2049,12 @@ interv = cv.test_prob(symp_prob=0.1, symp_quar_prob=0.4) # Test 40% of those in 
 <tr class="odd">
 <td>sequence</td>
 <td></td>
-<td>Specify the order in which people should get vaccinated. This can be - An array of person indices in order of vaccination priority - A callable that takes in <a href="../api/people.html#covasim.people.People" title="0"><code>cv.People</code></a> and returns an ordered sequence. For example, to vaccinate people in descending age order, <code>def age_sequence(people): return np.argsort(-people.age)</code> would be suitable. - The shortcut ‘age’, which does prioritization by age (see below for implementation) If not specified, people will be randomly ordered.</td>
+<td><p>Specify the order in which people should get vaccinated. This can be</p>
+<ul>
+<li>An array of person indices in order of vaccination priority</li>
+<li>A callable that takes in <a href="../api/people.html#covasim.people.People" title="0"><code>cv.People</code></a> and returns an ordered sequence. For example, to vaccinate people in descending age order, <code>def age_sequence(people): return np.argsort(-people.age)</code> would be suitable.</li>
+<li>The shortcut ‘age’, which does prioritization by age (see below for implementation) If not specified, people will be randomly ordered.</li>
+</ul></td>
 <td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
 </tr>
 <tr class="even">
@@ -2045,7 +2067,7 @@ interv = cv.test_prob(symp_prob=0.1, symp_quar_prob=0.4) # Test 40% of those in 
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -2075,25 +2097,25 @@ cv.Sim(interventions=pfizer, use_waning=True).run().plot()</code></pre>
 </table>
 <section id="covasim.interventions.vaccinate_num.process_sequence" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.vaccinate_num.process_sequence">process_sequence</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_num.process_sequence(sequence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_num.<span class="fu">process_sequence</span>(sequence)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Handle the different types of prioritization sequence for vaccination</p>
 </section>
 <section id="covasim.interventions.vaccinate_num.select_people" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.vaccinate_num.select_people">select_people</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_num.select_people(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_num.<span class="fu">select_people</span>(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return the people due a second dose, then those next in the sequence for a first dose, up to the number of doses today</p>
 </section>
 </section>
 </section>
 <section id="covasim.interventions.vaccinate_prob" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.vaccinate_prob">vaccinate_prob</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_prob(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">vaccinate_prob</span>(</span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>    vaccine,</span>
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    days,</span>
-<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    prob<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>    subtarget<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>    booster<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">label</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">prob</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">subtarget</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">booster</span><span class="op">=</span><span class="va">False</span>,</span>
 <span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Probability-based vaccination</p>
@@ -2150,7 +2172,7 @@ cv.Sim(interventions=pfizer, use_waning=True).run().plot()</code></pre>
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Intervention()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -2184,17 +2206,17 @@ cv.Sim(interventions=pfizer, use_waning=True).run().plot()</code></pre>
 </table>
 <section id="covasim.interventions.vaccinate_prob.schedule_second_doses" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.vaccinate_prob.schedule_second_doses">schedule_second_doses</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_prob.schedule_second_doses(t, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_prob.<span class="fu">schedule_second_doses</span>(t, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Schedule the second dose for people given a first dose on day t</p>
 </section>
 <section id="covasim.interventions.vaccinate_prob.select_first_doses" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.vaccinate_prob.select_first_doses">select_first_doses</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_prob.select_first_doses(sim, t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_prob.<span class="fu">select_first_doses</span>(sim, t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Choose the people to give a first dose to on day t</p>
 </section>
 <section id="covasim.interventions.vaccinate_prob.select_people" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.interventions.vaccinate_prob.select_people">select_people</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_prob.select_people(sim, t<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate_prob.<span class="fu">select_people</span>(sim, <span class="va">t</span><span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Return the people to give a first dose to on day t (by default, today), and those due a second dose</p>
 </section>
 </section>
@@ -2226,14 +2248,14 @@ cv.Sim(interventions=pfizer, use_waning=True).run().plot()</code></pre>
 </table>
 <section id="covasim.interventions.InterventionDict" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.InterventionDict">InterventionDict</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>interventions.InterventionDict(which, pars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">InterventionDict</span>(which, pars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Generate an intervention from a dictionary. Although a function, it acts like a class, since it returns a class instance.</p>
 <p><strong>Example</strong>::</p>
 <pre><code>interv = cv.InterventionDict(which='change_beta', pars={'days': 30, 'changes': 0.5, 'layers': None})</code></pre>
 </section>
 <section id="covasim.interventions.prior_immunity" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.prior_immunity">prior_immunity</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>interventions.prior_immunity(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">prior_immunity</span>(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Wrapper function for <code>historical_wave</code> and <code>historical_vaccinate_prob</code>. If the <code>vaccine</code> keyword is present then <code>historical_vaccinate_prob</code> will be used. Otherwise <code>historical_wave</code> is used.</p>
 <p><strong>Examples</strong>::</p>
 <pre><code>pim1 = cv.prior_immunity(vaccine='pfizer', days=[-30], prob=0.7)
@@ -2241,7 +2263,7 @@ pim2 = cv.prior_immunity(120, 0.05)</code></pre>
 </section>
 <section id="covasim.interventions.vaccinate" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.interventions.vaccinate">vaccinate</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>interventions.vaccinate(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>interventions.<span class="fu">vaccinate</span>(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Wrapper function for <code>vaccinate_prob()</code> and <code>vaccinate_num()</code>. If the <code>num_doses</code> argument is used, will call <code>vaccinate_num()</code>; else, calls <code>vaccinate_prob()</code>.</p>
 <p><strong>Examples</strong>::</p>
 <pre><code>vx1 = cv.vaccinate(vaccine='pfizer', days=30, prob=0.7)
@@ -2375,6 +2397,28 @@ vx2 = cv.vaccinate(vaccine='pfizer', num_doses=100)</code></pre>
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -2391,6 +2435,9 @@ vx2 = cv.vaccinate(vaccine='pfizer', num_doses=100)</code></pre>
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -563,7 +563,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>sim</h1>
 <p><code>sim</code></p>
 <p>Defines the Sim class for Covasim on the Starsim base.</p>
-<p><code>cv.Sim(ss.Sim)</code> is a thin wrapper that assembles the Covasim modules – a <a href="../api/people.html#covasim.people.People" title="0"><code>cv.People</code></a>, one <code>cv.Network</code> per contact layer, and a <code>cv.COVID</code> disease – and forwards to <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a> with a daily timestep. Per-layer transmissibility (Covasim’s <code>beta * beta_layer</code>) is carried on the disease. <code>pop_infected</code> agents are seeded exactly at t=0.</p>
+<p><a href="../api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(ss.Sim)</code></a> is a thin wrapper that assembles the Covasim modules – a <a href="../api/people.html#covasim.people.People" title="0"><code>cv.People</code></a>, one <code>cv.Network</code> per contact layer, and a <code>cv.COVID</code> disease – and forwards to <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a> with a daily timestep. Per-layer transmissibility (Covasim’s <code>beta * beta_layer</code>) is carried on the disease. <code>pop_infected</code> agents are seeded exactly at t=0.</p>
 <p>Passing <code>people=</code> / <code>networks=</code> / <code>diseases=</code> overrides the corresponding default; with <code>diseases=</code>, the COVID parameters (e.g.&nbsp;<code>pop_infected</code>, <code>variants</code>) must be set on the disease rather than the sim.</p>
 <section id="classes" class="level2">
 <h2 class="anchored" data-anchor-id="classes">Classes</h2>
@@ -583,18 +583,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="covasim.sim.Sim" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.sim.Sim">Sim</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>sim.Sim(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    datafile<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    simfile<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    popfile<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    people<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    version<span class="op">=</span><span class="va">None</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">Sim</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">pars</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">datafile</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">label</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">simfile</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">popfile</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">people</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">version</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The Covasim simulation, on the Starsim base.</p>
-<p>Parameters can be supplied as a dict and/or as keyword arguments, using the v3 names (see <a href="../api/parameters.html#covasim.parameters.make_pars" title="0"><code>cv.make_pars()</code></a> for the full list and their defaults), e.g.&nbsp;<code>cv.Sim(pop_size=10e3, pop_type='hybrid', beta=0.02)</code>. The COVID parameters are stored on the disease module (<code>sim.diseases.covid.pars</code>) and the sim-level ones in <code>sim.pars</code>; <code>sim['key']</code> gets or sets either.</p>
+<p>Parameters can be supplied as a dict and/or as keyword arguments, using the v3 names (see <a href="../api/parameters.html#covasim.parameters.make_pars" title="0"><code>cv.make_pars()</code></a> for the full list and their defaults), e.g.&nbsp;<a href="../api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(pop_size=10e3, pop_type='hybrid', beta=0.02)</code></a>. The COVID parameters are stored on the disease module (<code>sim.diseases.covid.pars</code>) and the sim-level ones in <code>sim.pars</code>; <code>sim['key']</code> gets or sets either.</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h4>
 <table class="caption-top table">
@@ -653,7 +653,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>additional parameters; also passed to <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a> (e.g.&nbsp;<code>networks</code>, <code>diseases</code>, <code>connectors</code>)</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -764,7 +764,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="covasim.sim.Sim.brief" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.brief">brief</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.brief(output<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">brief</span>(<span class="va">output</span><span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Print (or return) a one-line summary of the sim (v3 <code>Sim.brief</code>). The symbol “⚙” is used to show infections, and “☠” is used to show deaths.</p>
 <section id="parameters-1" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h6>
@@ -790,7 +790,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="covasim.sim.Sim.calibrate" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.calibrate">calibrate</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.calibrate(calib_pars, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">calibrate</span>(calib_pars, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Automatically calibrate the simulation, returning a Calibration object. See the documentation on that class for more information.</p>
 <section id="parameters-2" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h6>
@@ -814,7 +814,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to cv.Calibration()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -822,6 +822,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="returns" class="level6 doc-section doc-section-returns">
 <h6 class="doc-section doc-section-returns anchored" data-anchor-id="returns">Returns</h6>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 31%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -846,12 +851,12 @@ calib.plot_sims()</code></pre>
 </section>
 <section id="covasim.sim.Sim.compute_fit" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.compute_fit">compute_fit</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.compute_fit(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">compute_fit</span>(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute the goodness-of-fit against <code>self.data</code> (v3 <code>Sim.compute_fit</code>); returns a <a href="../api/analysis.html#covasim.analysis.Fit" title="0"><code>cv.Fit</code></a> (not stored in the sim, whose <code>sim.fit()</code> calibrates it).</p>
 </section>
 <section id="covasim.sim.Sim.compute_gen_time" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.compute_gen_time">compute_gen_time</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.compute_gen_time()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">compute_gen_time</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Calculate the generation time (or serial interval) (v3 <code>Sim.compute_gen_time</code>). There are two ways to do this calculation. The ‘true’ interval (exposure time to exposure time) or ‘clinical’ (symptom onset to symptom onset).</p>
 <section id="returns-1" class="level6 doc-section doc-section-returns">
 <h6 class="doc-section doc-section-returns anchored" data-anchor-id="returns-1">Returns</h6>
@@ -875,7 +880,7 @@ calib.plot_sims()</code></pre>
 </section>
 <section id="covasim.sim.Sim.compute_r_eff" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.compute_r_eff">compute_r_eff</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.compute_r_eff(method<span class="op">=</span><span class="st">'daily'</span>, smoothing<span class="op">=</span><span class="dv">2</span>, window<span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">compute_r_eff</span>(<span class="va">method</span><span class="op">=</span><span class="st">'daily'</span>, <span class="va">smoothing</span><span class="op">=</span><span class="dv">2</span>, <span class="va">window</span><span class="op">=</span><span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Effective reproduction number based on number of people each person infected (v3 <code>Sim.compute_r_eff</code>).</p>
 <section id="parameters-3" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-3">Parameters</h6>
@@ -932,12 +937,12 @@ calib.plot_sims()</code></pre>
 </section>
 <section id="covasim.sim.Sim.date" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.date">date</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.date(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">date</span>(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert day index/indices to date string(s) relative to <code>start_day</code> (v3 <code>Sim.date</code>).</p>
 </section>
 <section id="covasim.sim.Sim.day" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.day">day</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.day(day, <span class="op">*</span>args)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">day</span>(day, <span class="op">*</span>args)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert date(s) to the day index/indices relative to <code>start_day</code> (v3 <code>Sim.day</code>). Numbers are treated as days and returned as integers; a list or array gives a list or array, and None gives None.</p>
 <p><strong>Example</strong>::</p>
 <pre><code>sim = cv.Sim(start_day='2020-03-01')
@@ -945,7 +950,7 @@ sim.day('2020-03-05') # Returns 4</code></pre>
 </section>
 <section id="covasim.sim.Sim.export_pars" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.export_pars">export_pars</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.export_pars(filename<span class="op">=</span><span class="va">None</span>, indent<span class="op">=</span><span class="dv">2</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">export_pars</span>(<span class="va">filename</span><span class="op">=</span><span class="va">None</span>, <span class="va">indent</span><span class="op">=</span><span class="dv">2</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Export the sim’s parameters to a JSON-compatible dict (the v3 <code>BaseSim.export_pars</code>): the v3 parameters (see <a href="../api/parameters.html#covasim.parameters.make_pars" title="0"><code>cv.make_pars()</code></a>), by their v3 names, followed by the other COVID parameters. Interventions and analyzers are converted with their <code>to_json()</code> method.</p>
 <section id="parameters-4" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-4">Parameters</h6>
@@ -975,7 +980,7 @@ sim.day('2020-03-05') # Returns 4</code></pre>
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to <a href="https://docs.sciris.org/api/sc_fileio.html#sciris.sc_fileio.savejson" title="0"><code>sc.savejson()</code></a></td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -983,22 +988,22 @@ sim.day('2020-03-05') # Returns 4</code></pre>
 </section>
 <section id="covasim.sim.Sim.finalize_results" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.finalize_results">finalize_results</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.finalize_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">finalize_results</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Scale the results, skipping the references to the COVID results, which are scaled by the module</p>
 </section>
 <section id="covasim.sim.Sim.get_analyzer" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.get_analyzer">get_analyzer</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.get_analyzer(label<span class="op">=</span><span class="va">None</span>, partial<span class="op">=</span><span class="va">False</span>, first<span class="op">=</span><span class="va">False</span>, die<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">get_analyzer</span>(<span class="va">label</span><span class="op">=</span><span class="va">None</span>, <span class="va">partial</span><span class="op">=</span><span class="va">False</span>, <span class="va">first</span><span class="op">=</span><span class="va">False</span>, <span class="va">die</span><span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Same as get_intervention(), but for analyzers (the v3 <code>Sim.get_analyzer</code>).</p>
 </section>
 <section id="covasim.sim.Sim.get_analyzers" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.get_analyzers">get_analyzers</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.get_analyzers(label<span class="op">=</span><span class="va">None</span>, partial<span class="op">=</span><span class="va">False</span>, as_inds<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">get_analyzers</span>(<span class="va">label</span><span class="op">=</span><span class="va">None</span>, <span class="va">partial</span><span class="op">=</span><span class="va">False</span>, <span class="va">as_inds</span><span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Same as get_interventions(), but for analyzers (the v3 <code>Sim.get_analyzers</code>).</p>
 </section>
 <section id="covasim.sim.Sim.get_intervention" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.get_intervention">get_intervention</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.get_intervention(label<span class="op">=</span><span class="va">None</span>, partial<span class="op">=</span><span class="va">False</span>, first<span class="op">=</span><span class="va">False</span>, die<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">get_intervention</span>(<span class="va">label</span><span class="op">=</span><span class="va">None</span>, <span class="va">partial</span><span class="op">=</span><span class="va">False</span>, <span class="va">first</span><span class="op">=</span><span class="va">False</span>, <span class="va">die</span><span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Find the matching intervention by label, index, or type (the v3 <code>Sim.get_intervention</code>). If more than one intervention matches, return the last by default. If no label is provided, return the last intervention.</p>
 <section id="parameters-5" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-5">Parameters</h6>
@@ -1042,7 +1047,7 @@ sim.day('2020-03-05') # Returns 4</code></pre>
 </section>
 <section id="covasim.sim.Sim.get_interventions" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.get_interventions">get_interventions</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.get_interventions(label<span class="op">=</span><span class="va">None</span>, partial<span class="op">=</span><span class="va">False</span>, as_inds<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">get_interventions</span>(<span class="va">label</span><span class="op">=</span><span class="va">None</span>, <span class="va">partial</span><span class="op">=</span><span class="va">False</span>, <span class="va">as_inds</span><span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Find the matching intervention(s) by label, index, or type (the v3 <code>Sim.get_interventions</code>). If None, return all interventions.</p>
 <section id="parameters-6" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-6">Parameters</h6>
@@ -1088,22 +1093,22 @@ ind = sim.get_interventions(cv.change_beta, as_inds=True) # Returns [1,2]</code>
 </section>
 <section id="covasim.sim.Sim.init" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.init">init</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.init(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">init</span>(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Create the People (with Covasim’s age distribution), then initialize as usual.</p>
 </section>
 <section id="covasim.sim.Sim.init_results" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.init_results">init_results</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.init_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">init_results</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Initialize the results, then make the COVID results available at the top level, as in v3, e.g. <code>sim.results['cum_deaths']</code> and <code>sim.results['variant']['new_infections_by_variant']</code>. These are references to the module’s results (not copies).</p>
 </section>
 <section id="covasim.sim.Sim.load" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.load">load</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.load(filename, <span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">load</span>(filename, <span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Load a saved sim from disk; the v3 <a href="../api/sim.html#covasim.sim.Sim.load" title="0"><code>cv.Sim.load</code></a> classmethod, via <a href="../api/misc.html#covasim.misc.load" title="0"><code>cv.load</code></a>.</p>
 </section>
 <section id="covasim.sim.Sim.make_age_histogram" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.make_age_histogram">make_age_histogram</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.make_age_histogram(<span class="op">*</span>args, output<span class="op">=</span><span class="va">True</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">make_age_histogram</span>(<span class="op">*</span>args, <span class="va">output</span><span class="op">=</span><span class="va">True</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Calculate the age histograms of infections, deaths, diagnoses, etc. (v3 <code>Sim.make_age_histogram</code>). See cv.age_histogram() for more information. This can be used instead of adding the age histogram as an analyzer to the sim, but it can only record the final time point.</p>
 <section id="parameters-7" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-7">Parameters</h6>
@@ -1127,13 +1132,13 @@ ind = sim.get_interventions(cv.change_beta, as_inds=True) # Returns [1,2]</code>
 <td>args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></td>
 <td>passed to cv.age_histogram()</td>
-<td><code>()</code></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to cv.age_histogram()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1141,7 +1146,7 @@ ind = sim.get_interventions(cv.change_beta, as_inds=True) # Returns [1,2]</code>
 </section>
 <section id="covasim.sim.Sim.make_transtree" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.make_transtree">make_transtree</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.make_transtree(<span class="op">*</span>args, output<span class="op">=</span><span class="va">True</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">make_transtree</span>(<span class="op">*</span>args, <span class="va">output</span><span class="op">=</span><span class="va">True</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Create a TransTree (transmission tree) object (v3 <code>Sim.make_transtree</code>). See cv.TransTree().</p>
 <section id="parameters-8" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-8">Parameters</h6>
@@ -1165,13 +1170,13 @@ ind = sim.get_interventions(cv.change_beta, as_inds=True) # Returns [1,2]</code>
 <td>args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></td>
 <td>passed to cv.TransTree()</td>
-<td><code>()</code></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to cv.TransTree()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1179,12 +1184,12 @@ ind = sim.get_interventions(cv.change_beta, as_inds=True) # Returns [1,2]</code>
 </section>
 <section id="covasim.sim.Sim.new" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.new">new</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.new(pars<span class="op">=</span><span class="va">None</span>, inplace<span class="op">=</span><span class="va">False</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">new</span>(<span class="va">pars</span><span class="op">=</span><span class="va">None</span>, <span class="va">inplace</span><span class="op">=</span><span class="va">False</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>As <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim.new" title="0"><code>ss.Sim.new()</code></a>, also with the v3 names of these Starsim settings, e.g.&nbsp;<code>sim.new(pop_size=10e3)</code></p>
 </section>
 <section id="covasim.sim.Sim.plot" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.plot">plot</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.plot(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">plot</span>(<span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Plot the results of a single simulation.</p>
 <section id="parameters-9" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-9">Parameters</h6>
@@ -1202,145 +1207,145 @@ ind = sim.get_interventions(cv.change_beta, as_inds=True) # Returns [1,2]</code>
 <td>to_plot</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Dict of results to plot; see get_default_plots() for structure</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>do_save</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
 <td>Whether or not to save the figure</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>fig_path</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></td>
 <td>Path to save the figure</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>fig_args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Dictionary of kwargs to be passed to <code>pl.figure()</code></td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>plot_args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Dictionary of kwargs to be passed to <code>pl.plot()</code></td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>scatter_args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Dictionary of kwargs to be passed to <code>pl.scatter()</code></td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>axis_args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Dictionary of kwargs to be passed to <code>pl.subplots_adjust()</code></td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>legend_args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Dictionary of kwargs to be passed to <code>pl.legend()</code>; if show_legend=False, do not show</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>date_args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Control how the x-axis (dates) are shown (see below for explanation)</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>show_args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Control which “extras” get shown: uncertainty bounds, data, interventions, ticks, the legend; additionally, “outer” will show the axes only on the outer plots</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>style_args</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Dictionary of kwargs to be passed to Matplotlib; options are dpi, font, fontsize, plus any valid key in <code>pl.rcParams</code></td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>n_cols</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#int">int</a></td>
 <td>Number of columns of subpanels to use for subplot</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>fontsize</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#int">int</a></td>
 <td>Size of the font</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>font</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></td>
 <td>Font face</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>grid</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
 <td>Whether or not to plot gridlines</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>commaticks</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
 <td>Plot y-axis with commas rather than scientific notation</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>setylim</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
 <td>Reset the y limit to start at 0</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>log_scale</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
 <td>Whether or not to plot the y-axis with a log scale; if a list, panels to show as log</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>do_show</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
 <td>Whether or not to show the figure</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>colors</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Custom color for each result, must be a dictionary with one entry per result key in to_plot</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>sep_figs</td>
 <td><a href="https://docs.python.org/3/builtins/functions.html#bool">bool</a></td>
 <td>Whether to show separate figures for different results instead of subplots</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>fig</td>
 <td><code>fig</code></td>
 <td>Handle of existing figure to plot into</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>ax</td>
 <td><code>axes</code></td>
 <td>Axes instance to plot into</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>Parsed among figure, plot, scatter, date, and other settings (will raise an error if not recognized)</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1361,6 +1366,11 @@ ind = sim.get_interventions(cv.change_beta, as_inds=True) # Returns [1,2]</code>
 <section id="returns-3" class="level6 doc-section doc-section-returns">
 <h6 class="doc-section doc-section-returns anchored" data-anchor-id="returns-3">Returns</h6>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 22%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -1389,7 +1399,7 @@ New in version 3.1.2: updated date arguments; mpl_args renamed style_args</div>
 </section>
 <section id="covasim.sim.Sim.plot_result" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.plot_result">plot_result</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.plot_result(key, <span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">plot_result</span>(key, <span class="op">*</span>args, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Simple method to plot a single result. Useful for results that aren’t standard outputs. See sim.plot() for explanation of other arguments.</p>
 <section id="parameters-10" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-10">Parameters</h6>
@@ -1415,6 +1425,11 @@ New in version 3.1.2: updated date arguments; mpl_args renamed style_args</div>
 <section id="returns-4" class="level6 doc-section doc-section-returns">
 <h6 class="doc-section doc-section-returns anchored" data-anchor-id="returns-4">Returns</h6>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 22%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -1437,7 +1452,7 @@ sim.plot_result('r_eff')</code></pre>
 </section>
 <section id="covasim.sim.Sim.save" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.save">save</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.save(filename<span class="op">=</span><span class="va">None</span>, keep_people<span class="op">=</span><span class="va">None</span>, shrink<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">save</span>(<span class="va">filename</span><span class="op">=</span><span class="va">None</span>, <span class="va">keep_people</span><span class="op">=</span><span class="va">None</span>, <span class="va">shrink</span><span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Save the sim to disk.</p>
 <p>By default the full sim is saved, including the people, so it can be rerun or continued.</p>
 <section id="parameters-11" class="level6 doc-section doc-section-parameters">
@@ -1474,7 +1489,7 @@ sim.plot_result('r_eff')</code></pre>
 <td>kwargs</td>
 <td></td>
 <td>passed through to <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim.save" title="0"><code>ss.Sim.save</code></a> / <a href="https://docs.sciris.org/api/sc_fileio.html#sciris.sc_fileio.makefilepath" title="0"><code>sc.makefilepath</code></a>.</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1482,7 +1497,7 @@ sim.plot_result('r_eff')</code></pre>
 </section>
 <section id="covasim.sim.Sim.to_excel" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.sim.Sim.to_excel">to_excel</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.to_excel(filename<span class="op">=</span><span class="va">None</span>, skip_pars<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>sim.Sim.<span class="fu">to_excel</span>(<span class="va">filename</span><span class="op">=</span><span class="va">None</span>, <span class="va">skip_pars</span><span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Export the results and parameters to an Excel workbook (the v3 <code>Sim.to_excel</code>), with a “Results” sheet (from <code>sim.to_df()</code>) and a “Parameters” sheet (from <code>sim.export_pars()</code>, flattened).</p>
 <section id="parameters-12" class="level6 doc-section doc-section-parameters">
 <h6 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-12">Parameters</h6>
@@ -1546,21 +1561,21 @@ sim.plot_result('r_eff')</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="#covasim.sim.demo">demo</a></td>
-<td>Shortcut for <code>cv.Sim().run().plot()</code> (the v3 <a href="../api/sim.html#covasim.sim.demo" title="0"><code>cv.demo</code></a>).</td>
+<td>Shortcut for <a href="../api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim().run().plot()</code></a> (the v3 <a href="../api/sim.html#covasim.sim.demo" title="0"><code>cv.demo</code></a>).</td>
 </tr>
 </tbody>
 </table>
 <section id="covasim.sim.demo" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.sim.demo">demo</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>sim.demo(</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    preset<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    to_plot<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    scens<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    run_args<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    plot_args<span class="op">=</span><span class="va">None</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">demo</span>(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">preset</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">to_plot</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">scens</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">run_args</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">plot_args</span><span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Shortcut for <code>cv.Sim().run().plot()</code> (the v3 <a href="../api/sim.html#covasim.sim.demo" title="0"><code>cv.demo</code></a>).</p>
+<p>Shortcut for <a href="../api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim().run().plot()</code></a> (the v3 <a href="../api/sim.html#covasim.sim.demo" title="0"><code>cv.demo</code></a>).</p>
 <section id="parameters-13" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-13">Parameters</h4>
 <table class="caption-top table">
@@ -1607,7 +1622,7 @@ sim.plot_result('r_eff')</code></pre>
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to Sim()</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1743,6 +1758,28 @@ sim.plot_result('r_eff')</code></pre>
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1759,6 +1796,9 @@ sim.plot_result('r_eff')</code></pre>
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

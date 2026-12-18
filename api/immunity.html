@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -545,7 +545,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>immunity</h1>
 <p><code>immunity</code></p>
 <p>Variants and immunity for Covasim on the Starsim base.</p>
-<p><a href="../api/immunity.html#covasim.immunity.variant" title="0"><code>cv.variant</code></a> adds a co-circulating variant to a sim. Since there is a single <code>cv.COVID</code> module with an internal variant axis, <a href="../api/immunity.html#covasim.immunity.variant" title="0"><code>cv.variant</code></a> is not a module: as in v3, it registers the variant’s parameters with the COVID module and seeds infections with it on the days it is introduced. <code>cv.Sim(variants=[...])</code> registers each into the module before the states are allocated. The cross-immunity matrix builder (<code>build_immunity_matrix</code>) and the neutralizing antibody (NAb) waning functions live here too, and are used by <code>cv.COVID</code> and <code>cv.CrossImmunity</code> (connectors.py). As in v3 unless noted.</p>
+<p><a href="../api/immunity.html#covasim.immunity.variant" title="0"><code>cv.variant</code></a> adds a co-circulating variant to a sim. Since there is a single <code>cv.COVID</code> module with an internal variant axis, <a href="../api/immunity.html#covasim.immunity.variant" title="0"><code>cv.variant</code></a> is not a module: as in v3, it registers the variant’s parameters with the COVID module and seeds infections with it on the days it is introduced. <a href="../api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(variants=[...])</code></a> registers each into the module before the states are allocated. The cross-immunity matrix builder (<code>build_immunity_matrix</code>) and the neutralizing antibody (NAb) waning functions live here too, and are used by <code>cv.COVID</code> and <code>cv.CrossImmunity</code> (connectors.py). As in v3 unless noted.</p>
 <section id="classes" class="level2">
 <h2 class="anchored" data-anchor-id="classes">Classes</h2>
 <table class="caption-top table">
@@ -564,7 +564,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="covasim.immunity.variant" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.immunity.variant">variant</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>immunity.variant(variant, days, label<span class="op">=</span><span class="va">None</span>, n_imports<span class="op">=</span><span class="dv">1</span>, rescale<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>immunity.<span class="fu">variant</span>(variant, days, <span class="va">label</span><span class="op">=</span><span class="va">None</span>, <span class="va">n_imports</span><span class="op">=</span><span class="dv">1</span>, <span class="va">rescale</span><span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Add a new variant to the sim.</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h4>
@@ -652,17 +652,17 @@ my_var = cv.variant(variant={'rel_beta': 2.5}, label='My variant', days=20) # A 
 </section>
 <section id="covasim.immunity.variant.initialize" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.immunity.variant.initialize">initialize</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>immunity.variant.initialize(covid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>immunity.variant.<span class="fu">initialize</span>(covid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Register this variant into the single COVID module’s variant axis (grow <code>nv</code>).</p>
 </section>
 <section id="covasim.immunity.variant.parse" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.immunity.variant.parse">parse</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>immunity.variant.parse(variant<span class="op">=</span><span class="va">None</span>, label<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>immunity.variant.<span class="fu">parse</span>(<span class="va">variant</span><span class="op">=</span><span class="va">None</span>, <span class="va">label</span><span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Unpack the variant info, given as either a predefined-name string or a pars dict.</p>
 </section>
 <section id="covasim.immunity.variant.process_days" class="level5">
 <h5 class="anchored" data-anchor-id="covasim.immunity.variant.process_days">process_days</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>immunity.variant.process_days(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>immunity.variant.<span class="fu">process_days</span>(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Convert the days (day indices or dates) to day indices, as for interventions; called by <code>cv.COVID.init_pre()</code></p>
 </section>
 </section>
@@ -686,9 +686,9 @@ my_var = cv.variant(variant={'rel_beta': 2.5}, label='My variant', days=20) # A 
 </table>
 <section id="covasim.immunity.build_immunity_matrix" class="level3">
 <h3 class="anchored" data-anchor-id="covasim.immunity.build_immunity_matrix">build_immunity_matrix</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>immunity.build_immunity_matrix(variant_map, override<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>immunity.<span class="fu">build_immunity_matrix</span>(variant_map, <span class="va">override</span><span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Build the asymmetric <code>nv x nv</code> cross-immunity matrix (v3 <code>init_immunity</code>).</p>
-<p><code>matrix[target, source]</code> is the protection a prior <code>source</code> infection confers against a <code>target</code> challenge (diagonal 1.0 = full homologous protection). Start from <code>np.ones((nv,nv))</code> and overwrite known pairs from <code>get_cross_immunity()</code> (a dict-of-dicts keyed by variant label).</p>
+<p><code>matrix[target, source]</code> is the protection a prior <code>source</code> infection confers against a <code>target</code> challenge (diagonal 1.0 = full homologous protection). Start from <a href="https://numpy.org/doc/stable/reference/generated/numpy.ones.html#np.ones" title="1"><code>np.ones((nv,nv))</code></a> and overwrite known pairs from <code>get_cross_immunity()</code> (a dict-of-dicts keyed by variant label).</p>
 <section id="parameters-1" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h4>
 <table class="caption-top table">
@@ -719,6 +719,11 @@ my_var = cv.variant(variant={'rel_beta': 2.5}, label='My variant', days=20) # A 
 <section id="returns" class="level4 doc-section doc-section-returns">
 <h4 class="doc-section doc-section-returns anchored" data-anchor-id="returns">Returns</h4>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 44%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Name</th>
@@ -864,6 +869,28 @@ my_var = cv.variant(variant={'rel_beta': 2.5}, label='My variant', days=20) # A 
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -880,6 +907,9 @@ my_var = cv.variant(variant={'rel_beta': 2.5}, label='My variant', days=20) # A 
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

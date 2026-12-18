@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -80,14 +80,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -595,10 +595,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="writing-for-the-right-audience">Writing for the right audience</h3>
 <p>The audience for Covasim is <em>scientists</em>, not software developers. Assume that the average Covasim user dislikes coding and wants something that <em>just works</em>. Implications of this include:</p>
 <ul>
-<li>Commands should be short, simple, and obvious, e.g.&nbsp;<code>cv.Sim().run().plot()</code>.</li>
+<li>Commands should be short, simple, and obvious, e.g.&nbsp;<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim().run().plot()</code></a>.</li>
 <li>Be as flexible as possible with user inputs. If a user could only mean one thing, do that. If the user provides <code>[0, 7, 14]</code> but the function needs an array instead of a list, convert the list to an array automatically (<a href="https://docs.sciris.org/api/sc_utils.html#sciris.sc_utils.toarray" title="0"><code>sc.toarray()</code></a> exists for exactly this reason).</li>
-<li>If there’s a “sensible” default value for something, use it. Users shouldn’t <em>have</em> to think about false positivity rate or influenza-like illness prevalence if they just want to quickly add testing to their simulation via <code>cv.test_prob(0.1)</code>.</li>
-<li>However, hard-code as little as possible. For example, rather than defining a variable at the top of the function, make it a keyword argument with a default value so the user can modify it if needed. As another example, pass keyword arguments where possible – e.g., <code>to_json(..., **kwargs)</code> can pass arbitrary extra arguments via <code>json.dump(**kwargs)</code>.</li>
+<li>If there’s a “sensible” default value for something, use it. Users shouldn’t <em>have</em> to think about false positivity rate or influenza-like illness prevalence if they just want to quickly add testing to their simulation via <a href="./api/interventions.html#covasim.interventions.test_prob" title="0"><code>cv.test_prob(0.1)</code></a>.</li>
+<li>However, hard-code as little as possible. For example, rather than defining a variable at the top of the function, make it a keyword argument with a default value so the user can modify it if needed. As another example, pass keyword arguments where possible – e.g., <code>to_json(..., **kwargs)</code> can pass arbitrary extra arguments via <a href="https://docs.python.org/3/library/json.html#json.dump" title="1"><code>json.dump(**kwargs)</code></a>.</li>
 <li>Ensure the logic, especially the scientific logic, of the code is as clear as possible. If something is “bad” coding style but good science, you should probably do it anyway.</li>
 </ul>
 </section>
@@ -637,14 +637,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="type-annotated-code-gsg221">2.21 Type Annotated Code (<a href="https://google.github.io/styleguide/pyguide.html#221-type-annotated-code">GSG221</a>)</h3>
 <p><strong>Difference</strong>: Do <em>not</em> use type annotations.</p>
 <p><strong>Reason</strong>: Type annotations are useful for ensuring that simple functions do exactly what they’re supposed to as part of a complex whole. They prioritize consistency over convenience, which is the correct priority for low-level library functions, but not for functions and classes that aim to make it as easy as possible for the user.</p>
-<p>For example, in Covasim, dates can be specified as numbers (<code>22</code>), strings (<code>'2022-02-02'</code>), or date objects (<code>datetime.date(2022, 2, 2)</code>), etc. Likewise, many quantities can be specified as a scalar, list, or array. If a function <em>usually</em> only needs a single input but can optionally operate on more than one, it adds burden on the user to require them to provide e.g.&nbsp;<code>np.array([0.3])</code> rather than just <code>0.3</code>. In addition, most functions have default arguments of <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a>, in which case Covasim will use “sensible” defaults.</p>
+<p>For example, in Covasim, dates can be specified as numbers (<code>22</code>), strings (<code>'2022-02-02'</code>), or date objects (<a href="https://docs.python.org/3/library/datetime.html#datetime.date" title="1"><code>datetime.date(2022, 2, 2)</code></a>), etc. Likewise, many quantities can be specified as a scalar, list, or array. If a function <em>usually</em> only needs a single input but can optionally operate on more than one, it adds burden on the user to require them to provide e.g.&nbsp;<a href="https://numpy.org/doc/stable/reference/generated/numpy.array.html#np.array" title="1"><code>np.array([0.3])</code></a> rather than just <code>0.3</code>. In addition, most functions have default arguments of <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a>, in which case Covasim will use “sensible” defaults.</p>
 <p>Attempting to apply type annotations to the flexibility Covasim gives to the user would result in monstrosities like:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> count_days(<span class="va">self</span>, start_day: typing.Union[<span class="va">None</span>, <span class="bu">str</span>, <span class="bu">int</span>, dt.date, dt.datetime],</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">count_days</span>(<span class="va">self</span>, start_day: typing.Union[<span class="va">None</span>, <span class="bu">str</span>, <span class="bu">int</span>, dt.date, dt.datetime],</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>               end_day: typing.Union[<span class="va">None</span>, <span class="bu">str</span>, <span class="bu">int</span>, dt.date, dt.datetime]) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">self</span>.day(end_day) <span class="op">-</span> <span class="va">self</span>.day(start_day)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">self</span>.<span class="fu">day</span>(end_day) <span class="op">-</span> <span class="va">self</span>.<span class="fu">day</span>(start_day)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If your function is written in such a way that type definitions would be helpful, consider if there is a way to rewrite it such that (a) it can accept a wider range of inputs, and/or (b) you can make it clearer what is allowed. For example, <code>values</code> should likely accept a list or array of any numeric type; <code>label</code> should be a single string; <code>labels</code> should be a list of strings.</p>
 <p>Note that you <em>can</em> (and should) use type annotations in your docstrings. For example, the above method could be written as:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> count_days(<span class="va">self</span>, start_day, end_day):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">count_days</span>(<span class="va">self</span>, start_day, end_day):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Count days between start and end relative to "sim time"</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
@@ -658,7 +658,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">        sim.count_days(45, '2022-02-02')</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">self</span>.day(end_day) <span class="op">-</span> <span class="va">self</span>.day(start_day)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">self</span>.<span class="fu">day</span>(end_day) <span class="op">-</span> <span class="va">self</span>.<span class="fu">day</span>(start_day)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="line-length-gsg32" class="level3">
 <h3 class="anchored" data-anchor-id="line-length-gsg32">3.2 Line length (<a href="https://google.github.io/styleguide/pyguide.html#32-line-length">GSG32</a>)</h3>
@@ -667,30 +667,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Line comments are encouraged in Covasim, and these can be as long as needed; they should not be broken over multiple lines to avoid breaking the flow of the code. A 50-character line with a 150 character line comment after it is completely fine. The rationale is that long line comments only need to be read very occasionally; if they are broken up over multiple lines, then they have to be scrolled past <em>every single time</em>. Since scrolling vertically is such a common task, it is important to minimize the amount of effort required (i.e., minimizing lines) while not sacrificing clarity. Vertically compact code also means more will fit on your screen (and thence your brain).</p>
 <p>Examples:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes: it's a bit longer than 80 chars but not too bad</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>foo_bar(<span class="va">self</span>, width, height, color<span class="op">=</span><span class="st">'black'</span>, design<span class="op">=</span><span class="va">None</span>, x<span class="op">=</span><span class="st">'foo'</span>, emphasis<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">foo_bar</span>(<span class="va">self</span>, width, height, <span class="va">color</span><span class="op">=</span><span class="st">'black'</span>, <span class="va">design</span><span class="op">=</span><span class="va">None</span>, <span class="va">x</span><span class="op">=</span><span class="st">'foo'</span>, <span class="va">emphasis</span><span class="op">=</span><span class="va">None</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># No: the cost of breaking the line is too high</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>foo_bar(<span class="va">self</span>, width, height, color<span class="op">=</span><span class="st">'black'</span>, design<span class="op">=</span><span class="va">None</span>, x<span class="op">=</span><span class="st">'foo'</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        emphasis<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">foo_bar</span>(<span class="va">self</span>, width, height, <span class="va">color</span><span class="op">=</span><span class="st">'black'</span>, <span class="va">design</span><span class="op">=</span><span class="va">None</span>, <span class="va">x</span><span class="op">=</span><span class="st">'foo'</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">emphasis</span><span class="op">=</span><span class="va">None</span>)</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># No: line is needlessly long, rename variables to be more concise to avoid the need to break</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>foo_bar(<span class="va">self</span>, object_width, object_height, text_color<span class="op">=</span><span class="st">'black'</span>, text_design<span class="op">=</span><span class="va">None</span>, x<span class="op">=</span><span class="st">'foo'</span>, text_emphasis<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">foo_bar</span>(<span class="va">self</span>, object_width, object_height, <span class="va">text_color</span><span class="op">=</span><span class="st">'black'</span>, <span class="va">text_design</span><span class="op">=</span><span class="va">None</span>, <span class="va">x</span><span class="op">=</span><span class="st">'foo'</span>, <span class="va">text_emphasis</span><span class="op">=</span><span class="va">None</span>)</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># No: line is too long</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>foo_bar(<span class="va">self</span>, width, height, design<span class="op">=</span><span class="va">None</span>, x<span class="op">=</span><span class="st">'foo'</span>, emphasis<span class="op">=</span><span class="va">None</span>, fg_color<span class="op">=</span><span class="st">'black'</span>, bg_color<span class="op">=</span><span class="st">'white'</span>, frame_color<span class="op">=</span><span class="st">'orange'</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">foo_bar</span>(<span class="va">self</span>, width, height, <span class="va">design</span><span class="op">=</span><span class="va">None</span>, <span class="va">x</span><span class="op">=</span><span class="st">'foo'</span>, <span class="va">emphasis</span><span class="op">=</span><span class="va">None</span>, <span class="va">fg_color</span><span class="op">=</span><span class="st">'black'</span>, <span class="va">bg_color</span><span class="op">=</span><span class="st">'white'</span>, <span class="va">frame_color</span><span class="op">=</span><span class="st">'orange'</span>)</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes: if you do need to break a line, try to break at a semantically meaningful point</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>foo_bar(<span class="va">self</span>, width, height, design<span class="op">=</span><span class="va">None</span>, x<span class="op">=</span><span class="st">'foo'</span>, emphasis<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        fg_color<span class="op">=</span><span class="st">'black'</span>, bg_color<span class="op">=</span><span class="st">'white'</span>, frame_color<span class="op">=</span><span class="st">'orange'</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">foo_bar</span>(<span class="va">self</span>, width, height, <span class="va">design</span><span class="op">=</span><span class="va">None</span>, <span class="va">x</span><span class="op">=</span><span class="st">'foo'</span>, <span class="va">emphasis</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">fg_color</span><span class="op">=</span><span class="st">'black'</span>, <span class="va">bg_color</span><span class="op">=</span><span class="st">'white'</span>, <span class="va">frame_color</span><span class="op">=</span><span class="st">'orange'</span>)</span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes: long line comments are ok</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>foo_bar(<span class="va">self</span>, width, height, color<span class="op">=</span><span class="st">'black'</span>, design<span class="op">=</span><span class="va">None</span>, x<span class="op">=</span><span class="st">'foo'</span>) <span class="co"># Note the difference with bar_foo(), which does not perform the opposite operation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">foo_bar</span>(<span class="va">self</span>, width, height, <span class="va">color</span><span class="op">=</span><span class="st">'black'</span>, <span class="va">design</span><span class="op">=</span><span class="va">None</span>, <span class="va">x</span><span class="op">=</span><span class="st">'foo'</span>) <span class="co"># Note the difference with bar_foo(), which does not perform the opposite operation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="blank-lines-gsg35" class="level3">
 <h3 class="anchored" data-anchor-id="blank-lines-gsg35">3.5 Blank Lines (<a href="https://google.github.io/styleguide/pyguide.html#35-blank-lines">GSG35</a>)</h3>
 <p><strong>Difference</strong>: Always use (at least) one extra blank line between levels as within a level.</p>
 <p><strong>Reason</strong>: Google’s recommendation (two blank lines between functions or classes, one blank line between methods) is appropriate for small-to-medium classes and methods. However, for large methods (e.g.&nbsp;&gt;50 lines) with multiple blank lines within them, using only a single blank line can mark it hard to tell where one method stops and the next one starts. Thus, for a method that contains blank lines within itself, use <em>two</em> blank lines between methods (and then do that consistently for the rest of the class). For separating large classes/functions (&gt;500 lines), or classes whose methods are separated by two blank lines, separating them by three blank lines is preferable.</p>
-<p>While not explicitly covered by the Google style guide, <strong>return</strong> statements should be used at the end of each function and method, even if that block returns <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> (in which case use <code>return</code>, not <code>return None</code>). This helps delimit larger methods/functions. However, always ask whether a function/method <em>should</em> return <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a>. Following the pandas convention, many Covasim methods return <code>self</code>, which is what enables “chaining” patterns such as <code>cv.Sim().run().plot()</code>.</p>
+<p>While not explicitly covered by the Google style guide, <strong>return</strong> statements should be used at the end of each function and method, even if that block returns <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a> (in which case use <code>return</code>, not <code>return None</code>). This helps delimit larger methods/functions. However, always ask whether a function/method <em>should</em> return <a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a>. Following the pandas convention, many Covasim methods return <code>self</code>, which is what enables “chaining” patterns such as <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim().run().plot()</code></a>.</p>
 </section>
 <section id="whitespace-gsg36" class="level3">
 <h3 class="anchored" data-anchor-id="whitespace-gsg36">3.6 Whitespace (<a href="https://google.github.io/styleguide/pyguide.html#36-whitespace">GSG36</a>)</h3>
@@ -698,20 +698,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Reason</strong>: This convention, which is a type of <a href="https://gist.github.com/androidfred/66873faf9f0b76f595b5e3ea3537a97c">semantic indenting</a>, can greatly increase readability of the code by drawing attention to the semantic similarities and differences between consecutive lines.</p>
 <p>Consider how hard it is to debug this code:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform updates</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.init_flows()</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_infectious'</span>] <span class="op">+=</span> <span class="va">self</span>.check_infectious()</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_symptomatic'</span>] <span class="op">+=</span> <span class="va">self</span>.check_symptomatic()</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_severe'</span>] <span class="op">+=</span> <span class="va">self</span>.check_symptomatic()</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_critical'</span>] <span class="op">+=</span> <span class="va">self</span>.check_critical()</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_recoveries'</span>] <span class="op">+=</span> <span class="va">self</span>.check_recovery()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.<span class="fu">init_flows</span>()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_infectious'</span>] <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_infectious</span>()</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_symptomatic'</span>] <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_symptomatic</span>()</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_severe'</span>] <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_symptomatic</span>()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_critical'</span>] <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_critical</span>()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_recoveries'</span>] <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_recovery</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>vs.&nbsp;this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform updates</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.init_flows()</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_infectious'</span>]  <span class="op">+=</span> <span class="va">self</span>.check_infectious()</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_symptomatic'</span>] <span class="op">+=</span> <span class="va">self</span>.check_symptomatic()</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_severe'</span>]      <span class="op">+=</span> <span class="va">self</span>.check_symptomatic()</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_critical'</span>]    <span class="op">+=</span> <span class="va">self</span>.check_critical()</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_recoveries'</span>]  <span class="op">+=</span> <span class="va">self</span>.check_recovery()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.<span class="fu">init_flows</span>()</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_infectious'</span>]  <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_infectious</span>()</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_symptomatic'</span>] <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_symptomatic</span>()</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_severe'</span>]      <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_symptomatic</span>()</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_critical'</span>]    <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_critical</span>()</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.flows[<span class="st">'new_recoveries'</span>]  <span class="op">+=</span> <span class="va">self</span>.<span class="fu">check_recovery</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In the second case, the typo (repeated <code>check_symptomatic()</code>) immediately jumps out, whereas in the first case, it requires careful scanning of each line.</p>
 <p>Vertically aligned code blocks also make it easier to edit code using editors that allow multiline editing (e.g., <a href="https://www.sublimetext.com/">Sublime</a>). However, use your judgement – there are cases where it does more harm than good, especially if the block is small, or if egregious amounts of whitespace would need to be used to achieve alignment:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes</span></span>
@@ -721,11 +721,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="dv">0</span> <span class="co"># Start day</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>omicron_vax_prob <span class="op">=</span> <span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.05</span>, high<span class="op">=</span><span class="fl">0.1</span>) <span class="co"># Per-day probability of receiving Omicron vaccine</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>omicron_vax_prob <span class="op">=</span> <span class="bu">dict</span>(<span class="va">low</span><span class="op">=</span><span class="fl">0.05</span>, <span class="va">high</span><span class="op">=</span><span class="fl">0.1</span>) <span class="co"># Per-day probability of receiving Omicron vaccine</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Hell no</span></span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>t                <span class="op">=</span> <span class="dv">0</span>                        <span class="co"># Start day</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>omicron_vax_prob <span class="op">=</span> <span class="bu">dict</span>(low<span class="op">=</span><span class="fl">0.05</span>, high<span class="op">=</span><span class="fl">0.1</span>) <span class="co"># Per-day probability of receiving Omicron vaccine</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>omicron_vax_prob <span class="op">=</span> <span class="bu">dict</span>(<span class="va">low</span><span class="op">=</span><span class="fl">0.05</span>, <span class="va">high</span><span class="op">=</span><span class="fl">0.1</span>) <span class="co"># Per-day probability of receiving Omicron vaccine</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="block-and-inline-comments-gsg385" class="level3">
 <h3 class="anchored" data-anchor-id="block-and-inline-comments-gsg385">3.8.5 Block and Inline Comments (<a href="https://google.github.io/styleguide/pyguide.html#385-block-and-inline-comments">GSG385</a>)</h3>
@@ -757,53 +757,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Difference</strong>: Multiline statements are <em>sometimes</em> OK.</p>
 <p><strong>Reason</strong>: Like with semantic indenting, sometimes it causes additional work to break up a simple block of logic vertically. However, use your judgement, and err on the side of Google’s style guide. For example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> foo: bar(foo)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> foo: <span class="fu">bar</span>(foo)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> foo:</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    bar(foo)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bar</span>(foo)</span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    baz(foo)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">baz</span>(foo)</span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Borderline</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> foo: bar(foo)</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:   baz(foo)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> foo: <span class="fu">bar</span>(foo)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:   <span class="fu">baz</span>(foo)</span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Yes, but maybe rethink your life choices</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>   foo <span class="op">==</span> <span class="dv">0</span>: bar(foo)</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">1</span>: baz(foo)</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">2</span>: bat(foo)</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">3</span>: bam(foo)</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">4</span>: bak(foo)</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:          zzz(foo)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>   foo <span class="op">==</span> <span class="dv">0</span>: <span class="fu">bar</span>(foo)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">1</span>: <span class="fu">baz</span>(foo)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">2</span>: <span class="fu">bat</span>(foo)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">3</span>: <span class="fu">bam</span>(foo)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">4</span>: <span class="fu">bak</span>(foo)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:          <span class="fu">zzz</span>(foo)</span>
 <span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="co"># No: definitely rethink your life choices</span></span>
 <span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> foo <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    bar(foo)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bar</span>(foo)</span>
 <span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">1</span>:</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    baz(foo)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">baz</span>(foo)</span>
 <span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">2</span>:</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    bat(foo)</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bat</span>(foo)</span>
 <span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">3</span>:</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    bam(foo)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bam</span>(foo)</span>
 <span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> foo <span class="op">==</span> <span class="dv">4</span>:</span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    bak(foo)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bak</span>(foo)</span>
 <span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    zzz(foo)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">zzz</span>(foo)</span>
 <span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="co"># OK</span></span>
 <span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    bar(foo)</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bar</span>(foo)</span>
 <span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span>:</span>
 <span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
 <span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a><span class="co"># Also OK</span></span>
-<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:    bar(foo)</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:    <span class="fu">bar</span>(foo)</span>
 <span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span>: <span class="cf">pass</span></span>
 <span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a><span class="co"># No: too much whitespace and logic too hidden</span></span>
-<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:               bar(foo)</span>
-<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span>: baz(foo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:               <span class="fu">bar</span>(foo)</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span>: <span class="fu">baz</span>(foo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="naming-gsg316" class="level3">
 <h3 class="anchored" data-anchor-id="naming-gsg316">3.16 Naming (<a href="https://google.github.io/styleguide/pyguide.html#316-naming">GSG316</a>)</h3>
@@ -956,6 +956,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -972,6 +994,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

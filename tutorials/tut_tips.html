@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -592,8 +592,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>In addition to the docs (yes, you’re reading them as we speak, well done), you can get help within Covasim. You can even search for a string in Covasim’s source code. Curious to know where binomial distributions are used? You can do:</p>
 <div id="afb52551" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>cv.options(jupyter<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>cv.<span class="bu">help</span>(<span class="st">'binomial'</span>, source<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">options</span>(<span class="va">jupyter</span><span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>cv.<span class="bu">help</span>(<span class="st">'binomial'</span>, <span class="va">source</span><span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM
 Found 10 matches for "binomial" among 114 available functions:
@@ -612,7 +612,7 @@ Found 10 matches for "binomial" among 114 available functions:
 </div>
 <p>You can also get a detailed view of the options with <code>cv.options.help(detailed=True)</code>, or more concise ones with <code>cv.options.help()</code> or <code>cv.options.disp()</code>:</p>
 <div id="7d1a53fe" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cv.options.disp()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cv.options.<span class="fu">disp</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
 <pre>Covasim options (see also cv.options.help()):
@@ -651,11 +651,11 @@ Found 10 matches for "binomial" among 114 available functions:
 <p>Covasim contains a number of built-in tools to make it easier to keep track of where results came from. The simplest of these is that if you save an image using <a href="../api/misc.html#covasim.misc.savefig" title="0"><code>cv.savefig()</code></a> instead of <code>pl.savefig()</code>, it will automatically store information about the script and Covasim version that generated it:</p>
 <div id="8ab56e1c" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>cv.options(jupyter<span class="op">=</span><span class="va">True</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">options</span>(<span class="va">jupyter</span><span class="op">=</span><span class="va">True</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim()</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>()</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -666,19 +666,19 @@ Found 10 matches for "binomial" among 114 available functions:
 </div>
 <div id="7e2093c8" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>filename <span class="op">=</span> <span class="st">'my-figure.png'</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cv.savefig(filename) <span class="co"># Save including version information</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cv.get_png_metadata(filename) <span class="co"># Retrieve and print information</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">savefig</span>(filename) <span class="co"># Save including version information</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">get_png_metadata</span>(filename) <span class="co"># Retrieve and print information</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Covasim version: 4.1.0
-Covasim branch: Detached head (no branch)
-Covasim hash: 4d01572
-Covasim date: 2026-12-14T14:22:00-05:00
-Covasim caller branch: Detached head (no branch)
-Covasim caller hash: 4d01572
-Covasim caller date: 2026-12-14T14:22:00-05:00
+Covasim branch: main
+Covasim hash: 8f82755
+Covasim date: 2026-12-18T00:36:54-05:00
+Covasim caller branch: main
+Covasim caller hash: 8f82755
+Covasim caller date: 2026-12-18T00:36:54-05:00
 Covasim caller filename: /home/runner/work/covasim/covasim/covasim/misc.py
-Covasim current time: 2026-Dec-14 19:29:58
-Covasim calling file: /tmp/ipykernel_4655/2013902684.py</code></pre>
+Covasim current time: 2026-Dec-18 05:42:09
+Covasim calling file: /tmp/ipykernel_4427/2013902684.py</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <pre><code>&lt;Figure size 672x480 with 0 Axes&gt;</code></pre>
@@ -691,12 +691,12 @@ Covasim calling file: /tmp/ipykernel_4655/2013902684.py</code></pre>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sim.git_info)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>4.1.0
-{'covasim': {'version': '4.1.0', 'branch': 'Detached head (no branch)', 'hash': '4d01572', 'date': '2026-12-14T14:22:00-05:00'}, 'called_by': {'branch': 'Detached head (no branch)', 'hash': '4d01572', 'date': '2026-12-14T14:22:00-05:00', 'filename': '/home/runner/work/covasim/covasim/covasim/sim.py'}}</code></pre>
+{'covasim': {'version': '4.1.0', 'branch': 'main', 'hash': '8f82755', 'date': '2026-12-18T00:36:54-05:00'}, 'called_by': {'branch': 'main', 'hash': '8f82755', 'date': '2026-12-18T00:36:54-05:00', 'filename': '/home/runner/work/covasim/covasim/covasim/sim.py'}}</code></pre>
 </div>
 </div>
-<p>Finally, the function <a href="../api/misc.html#covasim.misc.check_version" title="0"><code>cv.check_version()</code></a> and <a href="../api/misc.html#covasim.misc.check_save_version" title="0"><code>cv.check_save_version()</code></a> are useful if you want to ensure that users are running the right version of your code. Placing <code>cv.check_save_version('2.0.0')</code> will save a file with the information above to the current folder – again, useful for debugging exactly what changed and when. (You can also provide additional information to it, e.g.&nbsp;to also save the versions of 3rd-party packages you’re importing). <a href="../api/misc.html#covasim.misc.check_version" title="0"><code>cv.check_version()</code></a> by itself can be used to provide a warning or even raise an exception (if <code>die=True</code>) if the version is not what’s expected:</p>
+<p>Finally, the function <a href="../api/misc.html#covasim.misc.check_version" title="0"><code>cv.check_version()</code></a> and <a href="../api/misc.html#covasim.misc.check_save_version" title="0"><code>cv.check_save_version()</code></a> are useful if you want to ensure that users are running the right version of your code. Placing <a href="../api/misc.html#covasim.misc.check_save_version" title="0"><code>cv.check_save_version('2.0.0')</code></a> will save a file with the information above to the current folder – again, useful for debugging exactly what changed and when. (You can also provide additional information to it, e.g.&nbsp;to also save the versions of 3rd-party packages you’re importing). <a href="../api/misc.html#covasim.misc.check_version" title="0"><code>cv.check_version()</code></a> by itself can be used to provide a warning or even raise an exception (if <code>die=True</code>) if the version is not what’s expected:</p>
 <div id="03e1b8d2" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cv.check_version(<span class="st">'1.5.0'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">check_version</span>(<span class="st">'1.5.0'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Note: Covasim is newer than expected (4.1.0 vs. 1.5.0)</code></pre>
 </div>
@@ -709,11 +709,11 @@ Covasim calling file: /tmp/ipykernel_4655/2013902684.py</code></pre>
 <h2 class="anchored" data-anchor-id="working-with-dates">Working with dates</h2>
 <p>Dates can be tricky to work with. Covasim comes with a number of built-in features to work with dates. By default, by convention Covasim works with dates in the format <code>YYYY-MM-DD</code>, e.g.&nbsp;<code>'2020-12-01'</code>. However, it can handle a wide variety of other date and <a href="https://docs.python.org/3/library/datetime.html#module-datetime" title="1"><code>datetime</code></a> objects. In particular, <code>sim</code> objects know when they start and end, and can use this to do quite a bit of date math:</p>
 <div id="f759f244" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(start_day<span class="op">=</span><span class="st">'20201122'</span>, end_day<span class="op">=</span><span class="st">'2020-12-09 02:14:58.727703'</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>sim.initialize() <span class="co"># Date conversion happens on initialization</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">start_day</span><span class="op">=</span><span class="st">'20201122'</span>, <span class="va">end_day</span><span class="op">=</span><span class="st">'2020-12-09 02:14:58.727703'</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">initialize</span>() <span class="co"># Date conversion happens on initialization</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sim[<span class="st">'start_day'</span>])</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sim[<span class="st">'end_day'</span>])</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sim.day(sim[<span class="st">'end_day'</span>])) <span class="co"># Prints the number of days until the end day, i.e. the length of the sim</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sim.<span class="fu">day</span>(sim[<span class="st">'end_day'</span>])) <span class="co"># Prints the number of days until the end day, i.e. the length of the sim</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>2020-11-22
 2020-12-09
@@ -724,10 +724,10 @@ Covasim calling file: /tmp/ipykernel_4655/2013902684.py</code></pre>
 <div id="16ff9fe9" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cv.daydiff(<span class="st">'2020-06-01'</span>, <span class="st">'2020-07-01'</span>, <span class="st">'2020-08-01'</span>))</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> cv.date_range(<span class="st">'2020-04-04'</span>, <span class="st">'2020-04-12'</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cv.<span class="fu">daydiff</span>(<span class="st">'2020-06-01'</span>, <span class="st">'2020-07-01'</span>, <span class="st">'2020-08-01'</span>))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> cv.<span class="fu">date_range</span>(<span class="st">'2020-04-04'</span>, <span class="st">'2020-04-12'</span>)</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dates)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sc.readdate(dates))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sc.<span class="fu">readdate</span>(dates))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[30, 31]
 ['2020-04-04', '2020-04-05', '2020-04-06', '2020-04-07', '2020-04-08', '2020-04-09', '2020-04-10', '2020-04-11', '2020-04-12']
@@ -735,7 +735,7 @@ Covasim calling file: /tmp/ipykernel_4655/2013902684.py</code></pre>
 </div>
 </div>
 <p>Finally, one gotcha is that when loading Excel spreadsheets in pandas, dates are loaded in pandas’ internal <code>Timestamp[ns64]</code> format, which nothing else seems to be able to read. If this happens to you, the solution (as far as Covasim is concerned) is to convert to a <a href="https://docs.python.org/3/library/datetime.html#datetime.date" title="1"><code>datetime.date</code></a>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.read_excel(filename)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.<span class="fu">read_excel</span>(filename)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>data[<span class="st">'date'</span>] <span class="op">=</span> data[<span class="st">'date'</span>].dt.date</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="working-with-dictionaries" class="level2">
@@ -744,10 +744,10 @@ Covasim calling file: /tmp/ipykernel_4655/2013902684.py</code></pre>
 <p>Covasim is built on Sciris, which includes containers <code>odict</code> and <code>objdict</code>. While these are <a href="https://sciris.readthedocs.io/en/latest/_autosummary/sciris.sc_odict.odict.html#sciris.sc_odict.odict">documented elsewhere</a>, a couple examples will serve to illustrate how they work.</p>
 <p>An <code>odict</code> is just an ordered dict that you can refer to by <em>position</em> as well as by key. For example:</p>
 <div id="fa2d6d6c" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>mydict <span class="op">=</span> sc.odict(foo<span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], bar<span class="op">=</span>[<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>]) <span class="co"># Assignment is the same as ordinary dictionaries</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>mydict <span class="op">=</span> sc.<span class="fu">odict</span>(<span class="va">foo</span><span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], <span class="va">bar</span><span class="op">=</span>[<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>]) <span class="co"># Assignment is the same as ordinary dictionaries</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Entry foo:'</span>, mydict[<span class="st">'foo'</span>])</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Entry 0:'</span>,    mydict[<span class="dv">0</span>]) <span class="co"># Access by key or by index</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,key,value <span class="kw">in</span> mydict.enumitems(): <span class="co"># Additional methods for iteration</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,key,value <span class="kw">in</span> mydict.<span class="fu">enumitems</span>(): <span class="co"># Additional methods for iteration</span></span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Item </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss"> is named </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss"> and has value </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Entry foo: [1, 2, 3]
@@ -758,7 +758,7 @@ Item 1 is named bar and has value [4, 5, 6]</code></pre>
 </div>
 <p>An <code>objdict</code> is exactly the same as an odict except it lets you reference keys as if they were attributes:</p>
 <div id="8de8d5a9" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>myobjdict <span class="op">=</span> sc.objdict(foo<span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], bar<span class="op">=</span>[<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>])</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>myobjdict <span class="op">=</span> sc.<span class="fu">objdict</span>(<span class="va">foo</span><span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], <span class="va">bar</span><span class="op">=</span>[<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>])</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Entry foo:'</span>, myobjdict[<span class="st">'foo'</span>])</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Entry 0:'</span>,    myobjdict[<span class="dv">0</span>]) <span class="co"># Access by key or by index</span></span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'"Attribute" foo:'</span>, myobjdict.foo)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -772,22 +772,22 @@ Entry 0: [1, 2, 3]
 <div id="e49bfa33" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>total_pop <span class="op">=</span> <span class="dv">44_483</span> <span class="co"># This many total people</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>pars<span class="op">=</span> sc.objdict(</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    pop_type <span class="op">=</span> <span class="st">'hybrid'</span>,</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    pop_size <span class="op">=</span> <span class="fl">10e3</span>,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>pars<span class="op">=</span> sc.<span class="fu">objdict</span>(</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_type</span> <span class="op">=</span> <span class="st">'hybrid'</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">pop_size</span> <span class="op">=</span> <span class="fl">10e3</span>,</span>
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>pars.pop_scale <span class="op">=</span> total_pop<span class="op">/</span>pars.pop_size <span class="co"># Instead of pars['pop_scale'] = total_pop/pars['pop_size'] </span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(<span class="op">**</span>pars) <span class="co"># It's still a dict, so you can treat it as one!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="op">**</span>pars) <span class="co"># It's still a dict, so you can treat it as one!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>For example, the <code>results</code> object is an <code>objdict</code>. This means that although you can use e.g.&nbsp;<code>sim.results['new_infections']</code>, you can also use <code>sim.results.new_infections</code>.</p>
 <p>Finally, Sciris also contains a function called <code>mergedicts</code>. This acts very similarly to <a href="https://docs.python.org/3/builtins/stdtypes.html#dict.update" title="1"><code>dict.update()</code></a>, with the main difference being that it returns the result of merging the two dictionaries. This is especially useful for handling keyword arguments in functions:</p>
 <div id="3431c78c" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> myfunc(args<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs):</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    defaults <span class="op">=</span> <span class="bu">dict</span>(foo<span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], bar<span class="op">=</span>[<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>])</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    merged_args <span class="op">=</span> sc.mergedicts(defaults, args, kwargs)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">myfunc</span>(<span class="va">args</span><span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs):</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    defaults <span class="op">=</span> <span class="bu">dict</span>(<span class="va">foo</span><span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], <span class="va">bar</span><span class="op">=</span>[<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>])</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    merged_args <span class="op">=</span> sc.<span class="fu">mergedicts</span>(defaults, args, kwargs)</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(merged_args)</span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>myfunc(args<span class="op">=</span><span class="bu">dict</span>(bar<span class="op">=</span><span class="dv">18</span>), other_args<span class="op">=</span><span class="st">'can be anything'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">myfunc</span>(<span class="va">args</span><span class="op">=</span><span class="bu">dict</span>(<span class="va">bar</span><span class="op">=</span><span class="dv">18</span>), <span class="va">other_args</span><span class="op">=</span><span class="st">'can be anything'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{'foo': [1, 2, 3], 'bar': 18, 'other_args': 'can be anything'}</code></pre>
 </div>
@@ -920,6 +920,28 @@ Entry 0: [1, 2, 3]
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -936,6 +958,9 @@ Entry 0: [1, 2, 3]
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -599,22 +599,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pylab <span class="im">as</span> pl</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cv.options(jupyter<span class="op">=</span><span class="va">True</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">options</span>(<span class="va">jupyter</span><span class="op">=</span><span class="va">True</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Create sims with and without waning immunity</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sim_nowaning <span class="op">=</span> cv.Sim(n_days<span class="op">=</span><span class="dv">120</span>, use_waning<span class="op">=</span><span class="va">False</span>, label<span class="op">=</span><span class="st">'No waning immunity'</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>sim_waning   <span class="op">=</span> cv.Sim(n_days<span class="op">=</span><span class="dv">120</span>, label<span class="op">=</span><span class="st">'Waning immunity'</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sim_nowaning <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">n_days</span><span class="op">=</span><span class="dv">120</span>, <span class="va">use_waning</span><span class="op">=</span><span class="va">False</span>, <span class="va">label</span><span class="op">=</span><span class="st">'No waning immunity'</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>sim_waning   <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">n_days</span><span class="op">=</span><span class="dv">120</span>, <span class="va">label</span><span class="op">=</span><span class="st">'Waning immunity'</span>)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Now create an alternative sim with faster decay for neutralizing antibodies</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sim_fasterwaning <span class="op">=</span> cv.Sim(</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">'Faster waning immunity'</span>,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    n_days<span class="op">=</span><span class="dv">120</span>,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    nab_decay<span class="op">=</span><span class="bu">dict</span>(form<span class="op">=</span><span class="st">'nab_growth_decay'</span>, growth_time<span class="op">=</span><span class="dv">21</span>, decay_rate1<span class="op">=</span><span class="fl">0.07</span>, decay_time1<span class="op">=</span><span class="dv">47</span>, decay_rate2<span class="op">=</span><span class="fl">0.02</span>, decay_time2<span class="op">=</span><span class="dv">106</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sim_fasterwaning <span class="op">=</span> cv.<span class="fu">Sim</span>(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">label</span><span class="op">=</span><span class="st">'Faster waning immunity'</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_days</span><span class="op">=</span><span class="dv">120</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="va">nab_decay</span><span class="op">=</span><span class="bu">dict</span>(<span class="va">form</span><span class="op">=</span><span class="st">'nab_growth_decay'</span>, <span class="va">growth_time</span><span class="op">=</span><span class="dv">21</span>, <span class="va">decay_rate1</span><span class="op">=</span><span class="fl">0.07</span>, <span class="va">decay_time1</span><span class="op">=</span><span class="dv">47</span>, <span class="va">decay_rate2</span><span class="op">=</span><span class="fl">0.02</span>, <span class="va">decay_time2</span><span class="op">=</span><span class="dv">106</span>)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a multisim, run, and plot results</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.parallel(sim_nowaning, sim_waning, sim_fasterwaning)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>msim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.<span class="fu">parallel</span>(sim_nowaning, sim_waning, sim_fasterwaning)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Covasim 4.1.0 (2026-12-14) — © 2020-2026 by IDM</code></pre>
 </div>
@@ -632,16 +632,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The next examples show how to introduce new variants into a simulation. These can either be known variants of concern, or custom new variants. New variants may have differing levels of transmissibility, symptomaticity, severity, and mortality. When introducing new variants, <code>use_waning</code> must be set to <a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a>. The model includes known information about the levels of cross-immunity between different variants. Cross-immunity can also be manually adjusted.</p>
 <div id="b8c5e441" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define three new variants: B117, B1351, and a custom-defined variant</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>alpha  <span class="op">=</span> cv.variant(<span class="st">'alpha'</span>, days<span class="op">=</span><span class="dv">0</span>, n_imports<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>beta   <span class="op">=</span> cv.variant(<span class="st">'beta'</span>, days<span class="op">=</span><span class="dv">0</span>, n_imports<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>custom <span class="op">=</span> cv.variant(label<span class="op">=</span><span class="st">'3x more transmissible'</span>, variant<span class="op">=</span>{<span class="st">'rel_beta'</span>: <span class="fl">3.0</span>}, days<span class="op">=</span><span class="dv">7</span>, n_imports<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>alpha  <span class="op">=</span> cv.<span class="fu">variant</span>(<span class="st">'alpha'</span>, <span class="va">days</span><span class="op">=</span><span class="dv">0</span>, <span class="va">n_imports</span><span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>beta   <span class="op">=</span> cv.<span class="fu">variant</span>(<span class="st">'beta'</span>, <span class="va">days</span><span class="op">=</span><span class="dv">0</span>, <span class="va">n_imports</span><span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>custom <span class="op">=</span> cv.<span class="fu">variant</span>(<span class="va">label</span><span class="op">=</span><span class="st">'3x more transmissible'</span>, <span class="va">variant</span><span class="op">=</span>{<span class="st">'rel_beta'</span>: <span class="fl">3.0</span>}, <span class="va">days</span><span class="op">=</span><span class="dv">7</span>, <span class="va">n_imports</span><span class="op">=</span><span class="dv">10</span>)</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the simulation</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(variants<span class="op">=</span>[alpha, beta, custom], pop_infected<span class="op">=</span><span class="dv">10</span>, n_days<span class="op">=</span><span class="dv">32</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">variants</span><span class="op">=</span>[alpha, beta, custom], <span class="va">pop_infected</span><span class="op">=</span><span class="dv">10</span>, <span class="va">n_days</span><span class="op">=</span><span class="dv">32</span>)</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Run and plot</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>sim.plot(<span class="st">'variant'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>(<span class="st">'variant'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -665,17 +665,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="6976af0d" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create some base parameters</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    beta   <span class="op">=</span> <span class="fl">0.015</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    n_days <span class="op">=</span> <span class="dv">90</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">beta</span>   <span class="op">=</span> <span class="fl">0.015</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_days</span> <span class="op">=</span> <span class="dv">90</span>,</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Define probability based vaccination</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>pfizer <span class="op">=</span> cv.vaccinate_prob(vaccine<span class="op">=</span><span class="st">'pfizer'</span>, days<span class="op">=</span><span class="dv">20</span>, prob<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>pfizer <span class="op">=</span> cv.<span class="fu">vaccinate_prob</span>(<span class="va">vaccine</span><span class="op">=</span><span class="st">'pfizer'</span>, <span class="va">days</span><span class="op">=</span><span class="dv">20</span>, <span class="va">prob</span><span class="op">=</span><span class="fl">0.8</span>)</span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Create and run the sim</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(pars<span class="op">=</span>pars, interventions<span class="op">=</span>pfizer)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>sim.plot([<span class="st">'new_infections'</span>, <span class="st">'cum_infections'</span>, <span class="st">'new_doses'</span>, <span class="st">'cum_doses'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">pars</span><span class="op">=</span>pars, <span class="va">interventions</span><span class="op">=</span>pfizer)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>([<span class="st">'new_infections'</span>, <span class="st">'cum_infections'</span>, <span class="st">'new_doses'</span>, <span class="st">'cum_doses'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -689,8 +689,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="sequence-based-vaccination">Sequence-based vaccination</h3>
 <p>To use <a href="../api/interventions.html#covasim.interventions.vaccinate_num" title="0"><code>cv.vaccinate_num</code></a>, it is necessary to specify the vaccine prioritization - for example, this may involve defining priority groups like 1A, 1B etc. depending on the setting. The vaccine prioritization is specified as an ordered sequence of people to vaccinate, so in almost all cases, a function can be defined that takes in a <a href="../api/people.html#covasim.people.People" title="0"><code>cv.People</code></a> instance, and returns an array of indices specifying the order in which people get vaccinated. This function could also incorporate steps such as randomizing the order of people within priority groups, or removing some people from the sequence to account for vaccine hesitancy and peak coverage not reaching 100%. A simple example of a prioritization function would be to simply sort by age in descending order i.e.</p>
 <div id="40af71f5" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prioritize_by_age(people):</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.argsort(<span class="op">-</span>people.age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">prioritize_by_age</span>(people):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.<span class="fu">argsort</span>(<span class="op">-</span>people.age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="alert alert-info">
 <p><strong>Note:</strong> Because age prioritization is so commonly used, you can use the shortcut <code>sequence='age'</code> rather than specify this function.</p>
@@ -704,20 +704,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> []</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Define sequence based vaccination</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>pfizer <span class="op">=</span> cv.vaccinate_num(vaccine<span class="op">=</span><span class="st">'pfizer'</span>, sequence<span class="op">=</span>prioritize_by_age, num_doses<span class="op">=</span><span class="dv">100</span>)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span>pars,</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    interventions<span class="op">=</span>pfizer,</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    analyzers<span class="op">=</span><span class="kw">lambda</span> sim: n_doses.append(sim.people.doses.raw.copy()) <span class="co"># .raw includes people who have died, so the length is constant</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>pfizer <span class="op">=</span> cv.<span class="fu">vaccinate_num</span>(<span class="va">vaccine</span><span class="op">=</span><span class="st">'pfizer'</span>, <span class="va">sequence</span><span class="op">=</span>prioritize_by_age, <span class="va">num_doses</span><span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">pars</span><span class="op">=</span>pars,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span><span class="op">=</span>pfizer,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">analyzers</span><span class="op">=</span><span class="kw">lambda</span> sim: n_doses.<span class="fu">append</span>(sim.people.doses.raw.<span class="fu">copy</span>()) <span class="co"># .raw includes people who have died, so the length is constant</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>pl.figure()</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> np.array(n_doses)  <span class="co"># n_doses is an array with shape of [n_days x num_agents] </span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>fully_vaccinated <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="co"># this line calculates how many we agents had 2 doses on a given day</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>first_dose <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="co"># this line calculates how many we agents had 1 dose on a given day</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>pl.stackplot(sim.tvec, first_dose, fully_vaccinated)</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>pl.legend([<span class="st">'First dose'</span>, <span class="st">'Fully vaccinated'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">figure</span>()</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> np.<span class="fu">array</span>(n_doses)  <span class="co"># n_doses is an array with shape of [n_days x num_agents] </span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>fully_vaccinated <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">2</span>).<span class="bu">sum</span>(<span class="va">axis</span><span class="op">=</span><span class="dv">1</span>) <span class="co"># this line calculates how many we agents had 2 doses on a given day</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>first_dose <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>(<span class="va">axis</span><span class="op">=</span><span class="dv">1</span>) <span class="co"># this line calculates how many we agents had 1 dose on a given day</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">stackplot</span>(sim.tvec, first_dose, fully_vaccinated)</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">legend</span>([<span class="st">'First dose'</span>, <span class="st">'Fully vaccinated'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -728,7 +728,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Notice how second doses are prioritized, so after 21 days, there is a backlog of people requiring second doses, so the first doses are suspended until all of the second doses have been delivered. In reality, the pace of vaccination typically increases following the commencement of vaccination, so capacity increases over time. The <code>num_doses</code> argument allows this increase to be captured. There are several ways to specify a time-varying number of doses, including a date-based dictionary to facilitate calibration when the number of doses each day is known. A simple option is to use a function that returns the number of doses to distribute based on the <a href="../api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim</code></a> - for example:</p>
 <div id="17f04fd0" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> num_doses(sim):</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">num_doses</span>(sim):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sim.ti <span class="op">&lt;</span> <span class="dv">50</span>:</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> sim.ti<span class="op">*</span><span class="dv">10</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
@@ -737,20 +737,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This function corresponds to the vaccination rate increasing linearly for the first 50 days, before then stabilizing. The function can be passed directly into the <a href="../api/interventions.html#covasim.interventions.vaccinate_num" title="0"><code>cv.vaccinate_num</code></a> intervention:</p>
 <div id="a44378ae" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> []</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>pfizer <span class="op">=</span> cv.vaccinate_num(vaccine<span class="op">=</span><span class="st">'pfizer'</span>, sequence<span class="op">=</span>prioritize_by_age, num_doses<span class="op">=</span>num_doses)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    pars<span class="op">=</span>pars,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    interventions<span class="op">=</span>pfizer,</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    analyzers<span class="op">=</span><span class="kw">lambda</span> sim: n_doses.append(sim.people.doses.raw.copy()) <span class="co"># .raw includes people who have died, so the length is constant</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>pfizer <span class="op">=</span> cv.<span class="fu">vaccinate_num</span>(<span class="va">vaccine</span><span class="op">=</span><span class="st">'pfizer'</span>, <span class="va">sequence</span><span class="op">=</span>prioritize_by_age, <span class="va">num_doses</span><span class="op">=</span>num_doses)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">pars</span><span class="op">=</span>pars,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span><span class="op">=</span>pfizer,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">analyzers</span><span class="op">=</span><span class="kw">lambda</span> sim: n_doses.<span class="fu">append</span>(sim.people.doses.raw.<span class="fu">copy</span>()) <span class="co"># .raw includes people who have died, so the length is constant</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>pl.figure()</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> np.array(n_doses)</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>fully_vaccinated <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>first_dose <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>pl.stackplot(sim.tvec, first_dose, fully_vaccinated)</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>pl.legend([<span class="st">'First dose'</span>, <span class="st">'Fully vaccinated'</span>])<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">figure</span>()</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> np.<span class="fu">array</span>(n_doses)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>fully_vaccinated <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">2</span>).<span class="bu">sum</span>(<span class="va">axis</span><span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>first_dose <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>(<span class="va">axis</span><span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">stackplot</span>(sim.tvec, first_dose, fully_vaccinated)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">legend</span>([<span class="st">'First dose'</span>, <span class="st">'Fully vaccinated'</span>])<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -766,40 +766,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>By default, the vaccination interventions in Covasim are targeted towards unvaccinated people. If you want to include boosters in your simulation, you can use the <code>booster=True</code> argument when calling <a href="../api/interventions.html#covasim.interventions.vaccinate" title="0"><code>cv.vaccinate</code></a>. You also need to use the <code>subtarget</code> argument so that we know who is going to receive a booster shot:</p>
 <div id="cd178947" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;pycharm&quot;,&quot;value&quot;:{&quot;name&quot;:&quot;#%%\n&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the number of boosters</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> num_boosters(sim):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">num_boosters</span>(sim):</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sim.ti <span class="op">&lt;</span> <span class="dv">50</span>: <span class="co"># None over the first 50 days</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">0</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">50</span> <span class="co"># Then 100/day thereafter</span></span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Only give boosters to people who have had 2 doses</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>booster_target  <span class="op">=</span> {<span class="st">'inds'</span>: <span class="kw">lambda</span> sim: cv.true(sim.people.doses <span class="op">!=</span> <span class="dv">2</span>), <span class="st">'vals'</span>: <span class="dv">0</span>}</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>booster <span class="op">=</span> cv.vaccinate_num(vaccine<span class="op">=</span><span class="st">'pfizer'</span>, sequence<span class="op">=</span>prioritize_by_age, subtarget<span class="op">=</span>booster_target, booster<span class="op">=</span><span class="va">True</span>, num_doses<span class="op">=</span>num_boosters)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>booster_target  <span class="op">=</span> {<span class="st">'inds'</span>: <span class="kw">lambda</span> sim: cv.<span class="fu">true</span>(sim.people.doses <span class="op">!=</span> <span class="dv">2</span>), <span class="st">'vals'</span>: <span class="dv">0</span>}</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>booster <span class="op">=</span> cv.<span class="fu">vaccinate_num</span>(<span class="va">vaccine</span><span class="op">=</span><span class="st">'pfizer'</span>, <span class="va">sequence</span><span class="op">=</span>prioritize_by_age, <span class="va">subtarget</span><span class="op">=</span>booster_target, <span class="va">booster</span><span class="op">=</span><span class="va">True</span>, <span class="va">num_doses</span><span class="op">=</span>num_boosters)</span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Track doses</span></span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> []</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>n_doses_boosters <span class="op">=</span> []</span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a sim with boosters</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>sim_booster <span class="op">=</span> cv.Sim(</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    pars          <span class="op">=</span> pars,</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    interventions <span class="op">=</span> [pfizer, booster],</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    label         <span class="op">=</span> <span class="st">'With booster'</span>,</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    analyzers     <span class="op">=</span> <span class="kw">lambda</span> sim: n_doses_boosters.append(sim.people.doses.raw.copy()) <span class="co"># .raw includes people who have died, so the length is constant</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>sim_booster <span class="op">=</span> cv.<span class="fu">Sim</span>(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="va">pars</span>          <span class="op">=</span> pars,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span> <span class="op">=</span> [pfizer, booster],</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="va">label</span>         <span class="op">=</span> <span class="st">'With booster'</span>,</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="va">analyzers</span>     <span class="op">=</span> <span class="kw">lambda</span> sim: n_doses_boosters.<span class="fu">append</span>(sim.people.doses.raw.<span class="fu">copy</span>()) <span class="co"># .raw includes people who have died, so the length is constant</span></span>
 <span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>sim_booster.run()</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>sim_booster.<span class="fu">run</span>()</span>
 <span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the sims with and without boosters together</span></span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>cv.MultiSim([sim, sim_booster]).plot([<span class="st">'cum_infections'</span>, <span class="st">'cum_severe'</span>, <span class="st">'cum_deaths'</span>,<span class="st">'pop_nabs'</span>])</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">MultiSim</span>([sim, sim_booster]).<span class="fu">plot</span>([<span class="st">'cum_infections'</span>, <span class="st">'cum_severe'</span>, <span class="st">'cum_deaths'</span>,<span class="st">'pop_nabs'</span>])</span>
 <span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot doses again</span></span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>pl.figure()</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> np.array(n_doses_boosters)</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>fully_vaccinated <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>first_dose <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>boosted <span class="op">=</span> (n_doses <span class="op">&gt;</span> <span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>pl.stackplot(sim.tvec, first_dose, fully_vaccinated, boosted)</span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>pl.legend([<span class="st">'First dose'</span>, <span class="st">'Fully vaccinated'</span>, <span class="st">'Boosted'</span>], loc<span class="op">=</span><span class="st">'upper left'</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">figure</span>()</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>n_doses <span class="op">=</span> np.<span class="fu">array</span>(n_doses_boosters)</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>fully_vaccinated <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">2</span>).<span class="bu">sum</span>(<span class="va">axis</span><span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>first_dose <span class="op">=</span> (n_doses <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>(<span class="va">axis</span><span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>boosted <span class="op">=</span> (n_doses <span class="op">&gt;</span> <span class="dv">2</span>).<span class="bu">sum</span>(<span class="va">axis</span><span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">stackplot</span>(sim.tvec, first_dose, fully_vaccinated, boosted)</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>pl.<span class="fu">legend</span>([<span class="st">'First dose'</span>, <span class="st">'Fully vaccinated'</span>, <span class="st">'Boosted'</span>], <span class="va">loc</span><span class="op">=</span><span class="st">'upper left'</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -821,15 +821,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="prior-immunity-methods">Prior immunity methods</h3>
 <p>The longer that the COVID-19 pandemic persists, the less feasible/desirable it becomes to simulate the entire ~2 year history of the epidemic. However, starting simulations 1-2 years into the pandemic is also not ideal, as this will fail to capture the pre-existing immunity profile of the population. A good alternative is to use the <a href="../api/interventions.html#covasim.interventions.prior_immunity" title="0"><code>cv.prior_immunity</code></a> method. The following example starts a simulation in which 50% of the population are assumed to be vaccinated with the Pfizer vaccine 360 days before the simulation begins:</p>
 <div id="da95f319" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;pycharm&quot;,&quot;value&quot;:{&quot;name&quot;:&quot;#%%\n&quot;}}" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pfizer <span class="op">=</span> cv.historical_vaccinate_prob(vaccine<span class="op">=</span><span class="st">'pfizer'</span>, days<span class="op">=</span>[<span class="op">-</span><span class="dv">360</span>], prob<span class="op">=</span><span class="fl">0.5</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    n_days<span class="op">=</span><span class="dv">1</span>, </span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    interventions<span class="op">=</span>pfizer,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    analyzers<span class="op">=</span>cv.nab_histogram(days<span class="op">=</span>[<span class="dv">0</span>], edges<span class="op">=</span>np.linspace(<span class="op">-</span><span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">12</span><span class="op">+</span><span class="dv">1</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pfizer <span class="op">=</span> cv.<span class="fu">historical_vaccinate_prob</span>(<span class="va">vaccine</span><span class="op">=</span><span class="st">'pfizer'</span>, <span class="va">days</span><span class="op">=</span>[<span class="op">-</span><span class="dv">360</span>], <span class="va">prob</span><span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_days</span><span class="op">=</span><span class="dv">1</span>, </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span><span class="op">=</span>pfizer,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">analyzers</span><span class="op">=</span>cv.<span class="fu">nab_histogram</span>(<span class="va">days</span><span class="op">=</span>[<span class="dv">0</span>], <span class="va">edges</span><span class="op">=</span>np.<span class="fu">linspace</span>(<span class="op">-</span><span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">12</span><span class="op">+</span><span class="dv">1</span>))</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>sim.get_analyzer().plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">get_analyzer</span>().<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -841,8 +841,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The histogram of neutralizing antibody levels after 1 day of simulation shows that there are already significant levels of immunity in the population.</p>
 <p>This next example will initialize the population with immunity levels corresponding to a prior wave of infections peaking 120 days before the simulation starts, with 5% of the population having been infected:</p>
 <div id="ea9322d0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;pycharm&quot;,&quot;value&quot;:{&quot;name&quot;:&quot;#%%\n&quot;}}" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>intv <span class="op">=</span> cv.prior_immunity(<span class="dv">120</span>, <span class="fl">0.05</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>cv.Sim(interventions<span class="op">=</span>intv).run().plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>intv <span class="op">=</span> cv.<span class="fu">prior_immunity</span>(<span class="dv">120</span>, <span class="fl">0.05</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">Sim</span>(<span class="va">interventions</span><span class="op">=</span>intv).<span class="fu">run</span>().<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -979,6 +979,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -995,6 +1017,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

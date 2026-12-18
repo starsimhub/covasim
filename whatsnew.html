@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -782,7 +782,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="version-4.1.0-2026-12-14">Version 4.1.0 (2026-12-14)</h3>
 <p>Covasim now runs on Starsim 4 (it previously required Starsim 3.7). The Covasim API is unchanged, apart from the points below. Results are statistically the same as the previous Covasim release, but random numbers have changed. Runs are 1.5–2x faster.</p>
 <ul>
-<li><em>Regression information</em>: time point 0 of the results is the start of the sim, before the first day’s step, and the results at index <code>d</code> are those at the start of day <code>d</code> (the end of day <code>d-1</code>); there is one step fewer than there are time points, so a sim of <code>n_days</code> days takes <code>n_days</code> steps (v4.0 took <code>n_days + 1</code>). Days given to interventions and variants (e.g.&nbsp;<code>cv.change_beta(days=30, ...)</code>, <code>cv.variant(days=10)</code>, <code>start_day=</code>) are the step that starts on that day, as before; the people’s dates (e.g.&nbsp;<code>people.date_diagnosed</code>) and the transmission log are dated by the step, as the results are, so an event on day <code>d</code> is dated <code>d+1</code>. Days given to analyzers (e.g.&nbsp;<code>cv.snapshot('2020-04-04')</code>) are the time point, so a snapshot matches the results on its day.</li>
+<li><em>Regression information</em>: time point 0 of the results is the start of the sim, before the first day’s step, and the results at index <code>d</code> are those at the start of day <code>d</code> (the end of day <code>d-1</code>); there is one step fewer than there are time points, so a sim of <code>n_days</code> days takes <code>n_days</code> steps (v4.0 took <code>n_days + 1</code>). Days given to interventions and variants (e.g.&nbsp;<a href="./api/interventions.html#covasim.interventions.change_beta" title="0"><code>cv.change_beta(days=30, ...)</code></a>, <a href="./api/immunity.html#covasim.immunity.variant" title="0"><code>cv.variant(days=10)</code></a>, <code>start_day=</code>) are the step that starts on that day, as before; the people’s dates (e.g.&nbsp;<code>people.date_diagnosed</code>) and the transmission log are dated by the step, as the results are, so an event on day <code>d</code> is dated <code>d+1</code>. Days given to analyzers (e.g.&nbsp;<a href="./api/analysis.html#covasim.analysis.snapshot" title="0"><code>cv.snapshot('2020-04-04')</code></a>) are the time point, so a snapshot matches the results on its day.</li>
 <li>In custom interventions, <code>self.today</code> is the day the step starts on (<code>self.ti - 1</code>), for comparing with days; a function intervention can compare dates, e.g.&nbsp;<code>if sim.now == '2020-04-01':</code>. Custom analyzers’ <code>self.today</code> is <code>self.ti</code>.</li>
 <li><code>sim.run()</code> on a sim that has finished runs it again from the start, rather than raising an error.</li>
 <li><em>Regression information</em>: <code>sim.compute_fit()</code> returns the <a href="./api/analysis.html#covasim.analysis.Fit" title="0"><code>cv.Fit</code></a> without storing it as <code>sim.fit</code>, which is now Starsim’s <code>sim.fit()</code> (calibration); use <code>fit = sim.compute_fit()</code>. <a href="./api/analysis.html#covasim.analysis.Calibration" title="0"><code>cv.Calibration</code></a> keeps the fits of the sims before and after calibration as <code>calib.before_fit</code> and <code>calib.after_fit</code>.</li>
@@ -792,12 +792,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>verbose=-1</code> (or <code>'brief'</code>) is removed; use <code>verbose=0</code>, and <code>sim.brief()</code> for a one-line summary.</li>
 <li>The results by variant no longer count the seed infections at time point 0 twice (once in <code>new_infections_by_variant</code> and once more in <code>cum_infections_by_variant</code>), so they add up to the totals.</li>
 <li><code>cv.options.set('defaults')</code> no longer fails (the thousands separator <code>sep</code> is Covasim’s own).</li>
-<li>The number of contacts (<code>contacts</code>) can be a Starsim distribution instead of a number, for all layers or per layer, e.g.&nbsp;<code>cv.Sim(contacts=dict(c=ss.nbinom(mean=20, n=0.5)))</code> for overdispersed contacts with a mean of 20 and a dispersion of 0.5; a number is still the mean of a Poisson distribution. <code>sim['contacts']</code> gives the distribution for such a layer, rather than None. Previously, this failed with an error from the random number generator.</li>
-<li>New parameter <code>clustered</code>: <code>cv.Sim(pop_type='hybrid', clustered=True)</code> makes schools and workplaces clusters, whose members all know each other, rather than random networks. The mean number of contacts is the same. The default is <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a>, which matches v3; with <a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a>, epidemics grow more slowly, and contact tracing averts more infections.</li>
+<li>The number of contacts (<code>contacts</code>) can be a Starsim distribution instead of a number, for all layers or per layer, e.g.&nbsp;<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(contacts=dict(c=ss.nbinom(mean=20, n=0.5)))</code></a> for overdispersed contacts with a mean of 20 and a dispersion of 0.5; a number is still the mean of a Poisson distribution. <code>sim['contacts']</code> gives the distribution for such a layer, rather than None. Previously, this failed with an error from the random number generator.</li>
+<li>New parameter <code>clustered</code>: <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(pop_type='hybrid', clustered=True)</code></a> makes schools and workplaces clusters, whose members all know each other, rather than random networks. The mean number of contacts is the same. The default is <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a>, which matches v3; with <a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a>, epidemics grow more slowly, and contact tracing averts more infections.</li>
 <li><code>sim.people.viral_load</code> and <code>sim.people.viral_shedding</code> give each person’s current viral load, without and with the differences in transmissibility between people (<code>beta_dist</code>); both are zero for people who aren’t infectious. To record them over time, use an analyzer. (Thanks to <a href="https://github.com/mariaelf97">Maryam Ahmadi</a> for suggesting this.)</li>
 <li><em>Regression information</em>: a vaccine’s own <code>nab_eff</code>, if given, is now used to convert its <code>target_eff</code> to antibody levels, rather than the sim’s <code>nab_eff</code>.</li>
 <li><em>Regression information</em>: antibody waning with <code>form='exp_decay'</code> (not the default) now starts from <code>init_val</code>. Previously, people had no antibodies at all without a <code>delay</code>, and a late, sudden rise with one.</li>
-<li>The weight of each contact in a layer is now <code>weight</code> rather than <code>beta</code>, so custom layers that update their contacts need <code>self.edges.weight = ...</code>; <code>cv.Layer(beta=...)</code> still works.</li>
+<li>The weight of each contact in a layer is now <code>weight</code> rather than <code>beta</code>, so custom layers that update their contacts need <code>self.edges.weight = ...</code>; <a href="./api/base.html#covasim.base.Layer" title="0"><code>cv.Layer(beta=...)</code></a> still works.</li>
 <li>The <code>precision</code> option (<code>cv.options.set(precision=64)</code>) is removed, since Starsim no longer has it.</li>
 <li><em>GitHub info</em>: PRs <a href="https://github.com/starsimhub/covasim/pull/446">446</a>, <a href="https://github.com/starsimhub/covasim/pull/462">462</a>, <a href="https://github.com/starsimhub/covasim/pull/472">472</a>, <a href="https://github.com/starsimhub/covasim/pull/476">476</a></li>
 </ul>
@@ -811,7 +811,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="version-4.0.1-2026-10-16" class="level3">
 <h3 class="anchored" data-anchor-id="version-4.0.1-2026-10-16">Version 4.0.1 (2026-10-16)</h3>
 <ul>
-<li>Fixed <a href="./api/interventions.html#covasim.interventions.change_beta" title="0"><code>cv.change_beta()</code></a> and <a href="./api/interventions.html#covasim.interventions.clip_edges" title="0"><code>cv.clip_edges()</code></a> raising an error when the days are given as an array (e.g.&nbsp;<code>np.arange(180)</code>).</li>
+<li>Fixed <a href="./api/interventions.html#covasim.interventions.change_beta" title="0"><code>cv.change_beta()</code></a> and <a href="./api/interventions.html#covasim.interventions.clip_edges" title="0"><code>cv.clip_edges()</code></a> raising an error when the days are given as an array (e.g.&nbsp;<a href="https://numpy.org/doc/stable/reference/generated/numpy.arange.html#np.arange" title="1"><code>np.arange(180)</code></a>).</li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/starsimhub/covasim/pull/468">468</a></li>
 </ul>
 </section>
@@ -831,7 +831,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="preserved-features" class="level4">
 <h4 class="anchored" data-anchor-id="preserved-features">Preserved features</h4>
 <ul>
-<li>Sims can be created with either a parameters dict (<code>cv.Sim(pars)</code>, including the full dict from <a href="./api/parameters.html#covasim.parameters.make_pars" title="0"><code>cv.make_pars()</code></a>) or keywords, and <code>sim['key']</code> gets and sets the v3 parameters (e.g.&nbsp;<code>sim['n_days'] = 10</code>).</li>
+<li>Sims can be created with either a parameters dict (<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(pars)</code></a>, including the full dict from <a href="./api/parameters.html#covasim.parameters.make_pars" title="0"><code>cv.make_pars()</code></a>) or keywords, and <code>sim['key']</code> gets and sets the v3 parameters (e.g.&nbsp;<code>sim['n_days'] = 10</code>).</li>
 <li>All built-in interventions (testing, tracing, vaccination, <a href="./api/interventions.html#covasim.interventions.change_beta" title="0"><code>cv.change_beta()</code></a>, <a href="./api/interventions.html#covasim.interventions.clip_edges" title="0"><code>cv.clip_edges()</code></a>, <a href="./api/interventions.html#covasim.interventions.dynamic_pars" title="0"><code>cv.dynamic_pars()</code></a>, <a href="./api/interventions.html#covasim.interventions.sequence" title="0"><code>cv.sequence()</code></a>, and the historical immunity interventions) and analyzers (<a href="./api/analysis.html#covasim.analysis.snapshot" title="0"><code>cv.snapshot()</code></a>, <a href="./api/analysis.html#covasim.analysis.age_histogram" title="0"><code>cv.age_histogram()</code></a>, <a href="./api/analysis.html#covasim.analysis.daily_age_stats" title="0"><code>cv.daily_age_stats()</code></a>, <a href="./api/analysis.html#covasim.analysis.daily_stats" title="0"><code>cv.daily_stats()</code></a>, <a href="./api/analysis.html#covasim.analysis.nab_histogram" title="0"><code>cv.nab_histogram()</code></a>, <a href="./api/analysis.html#covasim.analysis.TransTree" title="0"><code>cv.TransTree()</code></a>) keep their v3 arguments.</li>
 <li>Custom interventions and analyzers can still define the v3 methods <code>initialize(sim)</code>, <code>apply(sim)</code> and <code>finalize(sim)</code>.</li>
 <li><a href="./api/run.html#covasim.run.MultiSim" title="0"><code>cv.MultiSim</code></a>, <a href="./api/run.html#covasim.run.Scenarios" title="0"><code>cv.Scenarios</code></a>, <a href="./api/run.html#covasim.run.parallel" title="0"><code>cv.parallel()</code></a>, <a href="./api/analysis.html#covasim.analysis.Fit" title="0"><code>cv.Fit</code></a> and <a href="./api/analysis.html#covasim.analysis.Calibration" title="0"><code>cv.Calibration</code></a> keep the v3 API and result structure.</li>
@@ -849,7 +849,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Custom interventions and analyzers can’t set the attributes that Starsim reserves (<code>t</code>, <code>pars</code>, <code>sim</code>, <code>dists</code>, <code>results</code>), and module names must be unique.</li>
 <li>Sims are saved with their people by default; use <code>sim.save(keep_people=False)</code> to remove them.</li>
 <li>Each random process now has its own random number stream (common random numbers), so <code>sim.set_seed()</code> and <code>sim.run(reset_seed=True)</code> part-way through a run have no effect; results only depend on <code>rand_seed</code>.</li>
-<li><code>sim.summarize()</code> returns the summary rather than printing it; use <code>print(sim.summary)</code>.</li>
+<li><code>sim.summarize()</code> returns the summary rather than printing it; use <a href="https://docs.python.org/3/builtins/functions.html#print" title="1"><code>print(sim.summary)</code></a>.</li>
 <li>Supplying COVID parameters (e.g.&nbsp;<code>pop_infected</code>) together with <code>diseases=</code> raises an error.</li>
 <li>The <code>numba_parallel</code> option has been removed, since Covasim no longer has multithreaded Numba functions.</li>
 <li>New: <code>cv.v3_dist()</code> converts a v3 distribution dict to a Starsim distribution; layer parameters can be a single number for all layers (e.g.&nbsp;<code>beta_layer=0.5</code>); <code>cv.data.show_locations(location, output=True)</code> returns whether the data are available.</li>
@@ -874,7 +874,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="./api/analysis.html#covasim.analysis.snapshot" title="0"><code>cv.snapshot()</code></a> stores <a href="./api/analysis.html#covasim.analysis.PeopleSnapshot" title="0"><code>cv.PeopleSnapshot</code></a> objects rather than copies of the people.</li>
 <li>Plot titles use shorter result labels (e.g.&nbsp;“New infections” rather than “Number of new infections”).</li>
 <li><a href="./api/analysis.html#covasim.analysis.PeopleSnapshot" title="0"><code>cv.PeopleSnapshot</code></a> does not include <code>known_dead</code>, <code>date_known_dead</code>, <code>date_known_contact</code>, <code>n_infections</code> or the durations (<code>dur_*</code>).</li>
-<li>Fixed v3 bugs in plotting and options: <code>grid=False</code>, <code>ax=</code>, <code>legend=False</code> in <code>scens.plot()</code>, <code>to_plot</code> dicts of strings, <code>TransTree.animate()</code> markers, the <code>style</code> option, the <code>COVASIM_*</code> environment variables (<code>COVASIM_FONT_SIZE</code> is now <code>COVASIM_FONTSIZE</code>), and nested <code>cv.options.context()</code>. Also fixed <a href="./api/misc.html#covasim.misc.load_data" title="0"><code>cv.load_data()</code></a>, <a href="./api/misc.html#covasim.misc.savefig" title="0"><code>cv.savefig()</code></a> metadata, <code>cv.help(flags=...)</code>, <a href="./api/misc.html#covasim.misc.get_doubling_time" title="0"><code>cv.get_doubling_time()</code></a>, <a href="./api/utils.html#covasim.utils.sample" title="0"><code>cv.sample()</code></a>, <code>cv.make_pars(version=...)</code> and <code>Scenarios.compare()</code>.</li>
+<li>Fixed v3 bugs in plotting and options: <code>grid=False</code>, <code>ax=</code>, <code>legend=False</code> in <code>scens.plot()</code>, <code>to_plot</code> dicts of strings, <code>TransTree.animate()</code> markers, the <code>style</code> option, the <code>COVASIM_*</code> environment variables (<code>COVASIM_FONT_SIZE</code> is now <code>COVASIM_FONTSIZE</code>), and nested <code>cv.options.context()</code>. Also fixed <a href="./api/misc.html#covasim.misc.load_data" title="0"><code>cv.load_data()</code></a>, <a href="./api/misc.html#covasim.misc.savefig" title="0"><code>cv.savefig()</code></a> metadata, <a href="./api/misc.html#covasim.misc.help" title="0"><code>cv.help(flags=...)</code></a>, <a href="./api/misc.html#covasim.misc.get_doubling_time" title="0"><code>cv.get_doubling_time()</code></a>, <a href="./api/utils.html#covasim.utils.sample" title="0"><code>cv.sample()</code></a>, <a href="./api/parameters.html#covasim.parameters.make_pars" title="0"><code>cv.make_pars(version=...)</code></a> and <code>Scenarios.compare()</code>.</li>
 <li><em>Regression information</em>: Three v3 bugs in the results have been fixed. <code>new_symptomatic_by_variant</code> and <code>new_severe_by_variant</code> are counted on the day they happen (v3 counted them on the day of infection). <code>prevalence_by_variant</code> is the number infected with each variant divided by the number alive (v3 used the number of new infections). With <a href="./api/interventions.html#covasim.interventions.historical_wave" title="0"><code>cv.historical_wave()</code></a>, the seed infections are not part of the wave (v3 included them and then infected them again, which counted them twice in <code>cum_infections</code> and in the transmission log).</li>
 </ul>
 </section>
@@ -884,9 +884,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>SynthPops populations (<code>pop_type='synthpops'</code>), population files (<code>popfile</code>), and <code>cv.make_people()</code>, <code>cv.make_randpop()</code> and <code>cv.make_synthpop()</code> have been removed; let <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim</code></a> create the population instead.</li>
 <li>The v3 base classes <code>cv.ParsObj</code>, <code>cv.BaseSim</code>, <code>cv.BasePeople</code> and <code>cv.Person</code> no longer exist; <code>cv.Result</code> is now <a href="https://docs.starsim.org/api/results.html#starsim.results.Result" title="0"><code>ss.Result</code></a>.</li>
 <li>Sims saved with v3 can be loaded with <a href="./api/misc.html#covasim.misc.load" title="0"><code>cv.load()</code></a> and their results and parameters read, but they can’t be rerun or plotted.</li>
-<li>Parameters from Covasim versions before 2.1.0 (<code>cv.Sim(version=...)</code>) are not supported.</li>
+<li>Parameters from Covasim versions before 2.1.0 (<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(version=...)</code></a>) are not supported.</li>
 <li><a href="./api/analysis.html#covasim.analysis.Fit" title="0"><code>cv.Fit</code></a> is no longer an analyzer, and has no <code>to_json()</code>.</li>
-<li>Layers can’t be removed from a sim (<code>contacts.pop_layer()</code> raises an error); create the sim with the layers you want, e.g.&nbsp;<code>cv.Sim(networks=...)</code>.</li>
+<li>Layers can’t be removed from a sim (<code>contacts.pop_layer()</code> raises an error); create the sim with the layers you want, e.g.&nbsp;<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(networks=...)</code></a>.</li>
 <li>The per-person <code>vaccination_dates</code> list has been removed; use <code>people.date_vaccinated</code>.</li>
 <li>The unused <code>cv.utils.find_contacts()</code>, and the v3 <code>PeopleMeta</code> and <code>result_*</code> definitions in <a href="./api/defaults.html#covasim.defaults" title="0"><code>cv.defaults</code></a>, have been removed.</li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/starsimhub/covasim/pull/445">445</a></li>
@@ -991,7 +991,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="plotting" class="level4">
 <h4 class="anchored" data-anchor-id="plotting">Plotting</h4>
 <ul>
-<li>Default plotting styles have been updated. Run e.g.&nbsp;<code>cv.Sim(n_days=365).run().plot()</code> to see most of the changes. Major changes include: a new date formatter, grid lines à la Seaborn, new bundled fonts (<a href="https://fonts.google.com/specimen/Mulish">Mulish</a> and <a href="https://fonts.google.com/specimen/Rosario">Rosario</a>), finer control of style options, and better defaults for Jupyter.</li>
+<li>Default plotting styles have been updated. Run e.g.&nbsp;<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(n_days=365).run().plot()</code></a> to see most of the changes. Major changes include: a new date formatter, grid lines à la Seaborn, new bundled fonts (<a href="https://fonts.google.com/specimen/Mulish">Mulish</a> and <a href="https://fonts.google.com/specimen/Rosario">Rosario</a>), finer control of style options, and better defaults for Jupyter.</li>
 <li>Changing styles is now much easier, e.g.&nbsp;<code>sim.plot(style='seaborn-whitegrid')</code> will use the named Matplotlib style. See <code>cv.options.help()</code> for more information.</li>
 <li>Covasim now uses Sciris’ default date formatter, which is similar to Plotly’s. You can change this using the <code>dateformat</code> argument, e.g.&nbsp;<code>sim.plot(dateformat='sciris')</code> vs.&nbsp;<code>sim.plot(dateformat='concise')</code>.</li>
 <li><a href="./api/misc.html#covasim.misc.savefig" title="0"><code>cv.savefig()</code></a> can now save multiple figures simultaneously via the (new) <code>fig</code> argument.</li>
@@ -1005,7 +1005,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>The <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim()</code></a> now has arguments <code>popfile</code> and <code>people</code>, rather than <code>popfile</code>, <code>loadpop</code>, and <code>savepop</code>. Populations are now automatically loaded if <code>popfile</code> is provided. You can now also pass a <code>People</code> object directly in.</li>
 <li><code>People</code> objects now have <code>save()</code> and <code>load()</code> methods to replace doing this from within the sim. It is now an error by default to save a partially-run <code>People</code> object.</li>
-<li>To create a population inside a sim for later use, create it with <code>sim = cv.Sim().init_people()</code>, then save it with <code>sim.people.save('people.ppl')</code>, then load with <code>cv.Sim(popfile='people.ppl')</code>.</li>
+<li>To create a population inside a sim for later use, create it with <code>sim = cv.Sim().init_people()</code>, then save it with <code>sim.people.save('people.ppl')</code>, then load with <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(popfile='people.ppl')</code></a>.</li>
 <li>Contacts can be added more easily and flexibly. For example, contacts created with <a href="./api/population.html#covasim.population.make_random_contacts" title="0"><code>cv.make_random_contacts()</code></a> can now be added directly with <code>people.add_contacts()</code>.</li>
 <li>Previously, infections were always initialized as part of <code>sim.init_people()</code>, but now it is a separate method (<code>sim.init_infections()</code>).</li>
 <li>The methods <code>people.to_people()</code> and <code>people.from_people()</code> have been renamed <code>people.to_list()</code> and <code>people.from_list()</code>.</li>
@@ -1017,7 +1017,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>Added <a href="./api/misc.html#covasim.misc.help" title="0"><code>cv.help()</code></a>, which will search docstrings (or full source code) for matches to search phrases.</li>
 <li>Printed warning messages have been converted to actual warnings: use <code>cv.options(warnings='print')</code> to restore previous behavior.</li>
-<li>Parameters for individual variants can now be retrieved more easily, e.g.&nbsp;<code>cv.get_variant_pars(variant='delta')</code>.</li>
+<li>Parameters for individual variants can now be retrieved more easily, e.g.&nbsp;<a href="./api/parameters.html#covasim.parameters.get_variant_pars" title="0"><code>cv.get_variant_pars(variant='delta')</code></a>.</li>
 <li>MultiSim objects now automatically add labels to any sims that are missing labels.</li>
 <li>When old objects are loaded, their versions numbers are no longer changed, allowing for multiple migrations to occur.</li>
 </ul>
@@ -1057,7 +1057,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="other-updates" class="level4">
 <h4 class="anchored" data-anchor-id="other-updates">Other updates</h4>
 <ul>
-<li>A new convenience function has been added: <code>cv.parallel(sim1, sim2)</code> is equivalent to <code>cv.MultiSim([sim1, sim2]).run()</code>.</li>
+<li>A new convenience function has been added: <a href="./api/run.html#covasim.run.parallel" title="0"><code>cv.parallel(sim1, sim2)</code></a> is equivalent to <a href="./api/run.html#covasim.run.MultiSim" title="0"><code>cv.MultiSim([sim1, sim2]).run()</code></a>.</li>
 <li>Calibrations now have multiple new analysis and plotting features, including <code>calib.plot_trend()</code>, <code>calib.plot_best()</code>, <code>calib.to_json()</code>, etc. <code>calib.plot()</code> has been renamed to <code>calib.plot_sims()</code>.</li>
 <li>By default, calibrations now keep going if a sim encounters an exception; to restore the previous behavior, use <code>sim.calibrate(die=True)</code>. A calibration run with a single worker now does not use <code>multiprocess</code>, to simplify debugging.</li>
 <li>There is a new option for changing the thousands separator (e.g.&nbsp;to use European formatting), via e.g.&nbsp;<code>cv.options.set(sep='.')</code>. This does not yet apply to plots, but will in a future version.</li>
@@ -1065,7 +1065,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Population generation functions <code>make_random_contacts()</code> and <code>make_microstructured_contacts()</code> were updated to generate edgelists rather than lists-of-dicts.</li>
 <li><code>cv.poisson_test()</code> was removed as as it was no longer being used.</li>
 <li>Tutorials, examples, and the FAQ have all been updated. In particular, all tutorials are now available to be run interactively with Binder via <a href="http://tutorials.covasim.org" class="uri">http://tutorials.covasim.org</a>.</li>
-<li><em>Regression information</em>: The new infection calculation method is mathematically identical but draws differently from the random number stream, giving stochastically different results than before. To revert to the previous (slower) calculation method, set <code>sim._legacy_trans = True</code> after initialization. This legacy option is automatically enabled if running with an earlier version of parameters, e.g.&nbsp;<code>cv.Sim(version='3.1.0')</code>. Calls to <code>calib.plot()</code> should be replaced with <code>calib.plot_sims()</code>. If you were using <code>cv.poisson_test()</code>, you’re on your own now, but are invited to copy it from an older version of Covasim.</li>
+<li><em>Regression information</em>: The new infection calculation method is mathematically identical but draws differently from the random number stream, giving stochastically different results than before. To revert to the previous (slower) calculation method, set <code>sim._legacy_trans = True</code> after initialization. This legacy option is automatically enabled if running with an earlier version of parameters, e.g.&nbsp;<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(version='3.1.0')</code></a>. Calls to <code>calib.plot()</code> should be replaced with <code>calib.plot_sims()</code>. If you were using <code>cv.poisson_test()</code>, you’re on your own now, but are invited to copy it from an older version of Covasim.</li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/amath-idm/covasim/pull/1249">1249</a></li>
 </ul>
 </section>
@@ -1182,7 +1182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="version-3.0.5-2021-05-26" class="level3">
 <h3 class="anchored" data-anchor-id="version-3.0.5-2021-05-26">Version 3.0.5 (2021-05-26)</h3>
 <ul>
-<li>Changed all reference to variants from <code>strain</code> to <code>variant</code>. For example, <code>cv.strain()</code> is now <a href="./api/immunity.html#covasim.immunity.variant" title="0"><code>cv.variant()</code></a>, <code>cv.Sim(strains=...)</code> is now <code>cv.Sim(variants=...)</code>, etc. See <a href="https://www.forbes.com/sites/jvchamary/2021/02/28/coronavirus-covid-variant-mutant-strain/?sh=4459cbc82241">this article</a> for the rationale behind the change.</li>
+<li>Changed all reference to variants from <code>strain</code> to <code>variant</code>. For example, <code>cv.strain()</code> is now <a href="./api/immunity.html#covasim.immunity.variant" title="0"><code>cv.variant()</code></a>, <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(strains=...)</code></a> is now <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(variants=...)</code></a>, etc. See <a href="https://www.forbes.com/sites/jvchamary/2021/02/28/coronavirus-covid-variant-mutant-strain/?sh=4459cbc82241">this article</a> for the rationale behind the change.</li>
 <li>Changed the <code>nab_to_efficacy</code> function based on a joint estimation of the marginal vaccine efficacies and inferred conditional efficacies.</li>
 <li>Changed the parameters provided to <code>nab_to_efficacy</code> function.</li>
 <li>Updated some strain parameters to be based on studies and not modeled inferences.</li>
@@ -1236,11 +1236,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="version-3.0.1-2021-04-16">Version 3.0.1 (2021-04-16)</h3>
 <ul>
 <li>Immunity and vaccine parameters have been updated.</li>
-<li>The <code>People</code> class has been updated to remove parameters that were copied into attributes; thus there is no longer both <code>people.pars['pop_size']</code> and <code>people.pop_size</code>; only the former. Recommended practice is to use <code>len(people)</code> to get the number of people.</li>
+<li>The <code>People</code> class has been updated to remove parameters that were copied into attributes; thus there is no longer both <code>people.pars['pop_size']</code> and <code>people.pop_size</code>; only the former. Recommended practice is to use <a href="https://docs.python.org/3/builtins/functions.html#len" title="1"><code>len(people)</code></a> to get the number of people.</li>
 <li>Loaded population files can now be used with more than one strain; arrays will be resized automatically. If there is a mismatch in the number of people, this will <em>not</em> be automatically resized.</li>
 <li>A bug was fixed with the <code>rescale</code> argument to <code>cv.strain()</code> not having any effect.</li>
 <li>Dead people are no longer eligible to be vaccinated.</li>
-<li><em>Regression information</em>: Any user scripts that call <code>sim.people.pop_size</code> should be updated to call <code>len(sim.people)</code> (preferred), or <code>sim.n</code>, <code>sim['pop_size']</code>, or <code>sim.people.pars['pop_size']</code>.</li>
+<li><em>Regression information</em>: Any user scripts that call <code>sim.people.pop_size</code> should be updated to call <a href="https://docs.python.org/3/builtins/functions.html#len" title="1"><code>len(sim.people)</code></a> (preferred), or <code>sim.n</code>, <code>sim['pop_size']</code>, or <code>sim.people.pars['pop_size']</code>.</li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/amath-idm/covasim/pull/999">999</a></li>
 </ul>
 </section>
@@ -1253,21 +1253,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Model structure</strong>: The model now follows an “SEIS”-type structure, instead of the previous “SEIR” structure. This means that after recovering from an infection, agents return to the “susceptible” compartment. Each agent in the simulation has properties <code>sus_imm</code>, <code>trans_imm</code> and <code>prog_imm</code>, which respectively determine their immunity to acquiring an infection, transmitting an infection, or developing a more severe case of COVID-19. All these immunity levels are initially zero. They can be boosted by either natural infection or vaccination, and thereafter they can wane over time or remain permanently elevated.</li>
 <li><strong>Multi-strain modeling</strong>: Model functionality has been extended to allow for modeling of multiple different co-circulating strains with different properties. This means you can now do e.g.&nbsp;<code>b117 = cv.strain('b117', days=1, n_imports=20)</code> followed by <code>sim = cv.Sim(strains=b117)</code> to import strain B117. Further examples are contained in <code>tests/test_immunity.py</code> and in Tutorial 8.</li>
 <li><strong>New methods for vaccine modeling</strong>: A new <a href="./api/interventions.html#covasim.interventions.vaccinate" title="0"><code>cv.vaccinate()</code></a> intervention has been added, which allows more flexible modeling of vaccinations. Vaccines, like natural infections, are assumed to boost agents’ immunity.</li>
-<li><strong>Consistency</strong>: By default, results from Covasim 3.0.0 should exactly match Covasim 2.1.2. To use the new features, you will need to manually specify <code>cv.Sim(use_waning=True)</code>.</li>
+<li><strong>Consistency</strong>: By default, results from Covasim 3.0.0 should exactly match Covasim 2.1.2. To use the new features, you will need to manually specify <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(use_waning=True)</code></a>.</li>
 <li><strong>Still TLDR?</strong> Here’s a quick showcase of the new features:</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    use_waning    <span class="op">=</span> <span class="va">True</span>,  <span class="co"># Use the new immunity features</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    n_days        <span class="op">=</span> <span class="dv">180</span>,   <span class="co"># Set the days, as before</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    n_agents      <span class="op">=</span> <span class="fl">50e3</span>,  <span class="co"># New alias for pop_size</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    scaled_pop    <span class="op">=</span> <span class="fl">200e3</span>, <span class="co"># New alternative to specifying pop_scale</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    strains       <span class="op">=</span> cv.strain(<span class="st">'b117'</span>, days<span class="op">=</span><span class="dv">20</span>, n_imports<span class="op">=</span><span class="dv">20</span>), <span class="co"># Introduce B117</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    interventions <span class="op">=</span> cv.vaccinate(<span class="st">'astrazeneca'</span>, days<span class="op">=</span><span class="dv">80</span>), <span class="co"># Create a vaccine</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">use_waning</span>    <span class="op">=</span> <span class="va">True</span>,  <span class="co"># Use the new immunity features</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_days</span>        <span class="op">=</span> <span class="dv">180</span>,   <span class="co"># Set the days, as before</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span>      <span class="op">=</span> <span class="fl">50e3</span>,  <span class="co"># New alias for pop_size</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">scaled_pop</span>    <span class="op">=</span> <span class="fl">200e3</span>, <span class="co"># New alternative to specifying pop_scale</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">strains</span>       <span class="op">=</span> cv.<span class="fu">strain</span>(<span class="st">'b117'</span>, <span class="va">days</span><span class="op">=</span><span class="dv">20</span>, <span class="va">n_imports</span><span class="op">=</span><span class="dv">20</span>), <span class="co"># Introduce B117</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">interventions</span> <span class="op">=</span> cv.<span class="fu">vaccinate</span>(<span class="st">'astrazeneca'</span>, <span class="va">days</span><span class="op">=</span><span class="dv">80</span>), <span class="co"># Create a vaccine</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>cv.Sim(pars).run().plot(<span class="st">'strain'</span>) <span class="co"># Create, run, and plot strain results</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>cv.<span class="fu">Sim</span>(pars).<span class="fu">run</span>().<span class="fu">plot</span>(<span class="st">'strain'</span>) <span class="co"># Create, run, and plot strain results</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="immunity-related-parameter-changes-1" class="level4">
 <h4 class="anchored" data-anchor-id="immunity-related-parameter-changes-1">Immunity-related parameter changes</h4>
@@ -1292,7 +1292,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h4 class="anchored" data-anchor-id="other-parameter-changes">Other parameter changes</h4>
 <ul>
 <li>The parameter <code>frac_susceptible</code> will initialize the simulation with less than 100% of the population to be susceptible to COVID (to represent, for example, a baseline level of population immunity). Note that this is intended for quick explorations only, since people are selected at random, whereas in reality higher-risk people will typically be infected first and preferentially be immune. This is primarily designed for use with <code>use_waning=False</code>.</li>
-<li>The parameter <code>scaled_pop</code>, if supplied, can be used in place of <code>pop_scale</code> or <code>pop_size</code>. For example, if you specify <code>cv.Sim(pop_size=100e3, scaled_pop=550e3)</code>, it will automatically calculate <code>pop_scale=5.5</code>.</li>
+<li>The parameter <code>scaled_pop</code>, if supplied, can be used in place of <code>pop_scale</code> or <code>pop_size</code>. For example, if you specify <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(pop_size=100e3, scaled_pop=550e3)</code></a>, it will automatically calculate <code>pop_scale=5.5</code>.</li>
 <li>Aliases have been added for several parameters: <code>pop_size</code> can also be supplied as <code>n_agents</code>, and <code>pop_infected</code> can also be supplied as <code>init_infected</code>. This only applies when creating a sim; otherwise, the default names will be used for these parameters.</li>
 </ul>
 </section>
@@ -1310,7 +1310,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>A new <a href="./api/interventions.html#covasim.interventions.vaccinate" title="0"><code>cv.vaccinate()</code></a> intervention has been added. Compared to the previous <code>vaccine</code> intervention (now renamed <a href="./api/interventions.html#covasim.interventions.simple_vaccine" title="0"><code>cv.simple_vaccine()</code></a>), this new intervention allows vaccination to boost agents’ immunity against infection, transmission, and progression.</li>
 <li>There is a new <code>sim.people.make_nonnaive()</code> method, as the opposite of <code>sim.people.make_naive()</code>.</li>
 <li>New functions <a href="./api/utils.html#covasim.utils.iundefined" title="0"><code>cv.iundefined()</code></a> and <a href="./api/utils.html#covasim.utils.iundefinedi" title="0"><code>cv.iundefinedi()</code></a> have been added for completeness.</li>
-<li>A new function <a href="./api/sim.html#covasim.sim.demo" title="0"><code>cv.demo()</code></a> has been added as a shortcut to <code>cv.Sim().run().plot()</code>.</li>
+<li>A new function <a href="./api/sim.html#covasim.sim.demo" title="0"><code>cv.demo()</code></a> has been added as a shortcut to <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim().run().plot()</code></a>.</li>
 <li>There are now additional shortcut plotting methods, including <code>sim.plot('strain')</code> and <code>sim.plot('all')</code>.</li>
 </ul>
 </section>
@@ -1318,7 +1318,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h4 class="anchored" data-anchor-id="renamed-functions-and-methods">Renamed functions and methods</h4>
 <ul>
 <li><code>cv.vaccine()</code> is now called <a href="./api/interventions.html#covasim.interventions.simple_vaccine" title="0"><code>cv.simple_vaccine()</code></a>.</li>
-<li><code>cv.get_sim_plots()</code> is now called <a href="./api/defaults.html#covasim.defaults.get_default_plots" title="0"><code>cv.get_default_plots()</code></a>; <code>cv.get_scen_plots()</code> is now <code>cv.get_default_plots(kind='scen')</code>.</li>
+<li><code>cv.get_sim_plots()</code> is now called <a href="./api/defaults.html#covasim.defaults.get_default_plots" title="0"><code>cv.get_default_plots()</code></a>; <code>cv.get_scen_plots()</code> is now <a href="./api/defaults.html#covasim.defaults.get_default_plots" title="0"><code>cv.get_default_plots(kind='scen')</code></a>.</li>
 <li><code>sim.people.make_susceptible()</code> is now called <code>sim.people.make_naive()</code>.</li>
 </ul>
 </section>
@@ -1333,7 +1333,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="regression-information-2" class="level4">
 <h4 class="anchored" data-anchor-id="regression-information-2">Regression information</h4>
 <ul>
-<li>As noted above, with <code>cv.Sim(use_waning=False)</code> (the default), results should be the same as Covasim 2.1.2, except for new results keys mentioned above (which will mostly be zeros, since they are only populated with immunity turned on).</li>
+<li>As noted above, with <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(use_waning=False)</code></a> (the default), results should be the same as Covasim 2.1.2, except for new results keys mentioned above (which will mostly be zeros, since they are only populated with immunity turned on).</li>
 <li>Scripts using <code>cv.vaccine()</code> should be updated to use <a href="./api/interventions.html#covasim.interventions.simple_vaccine" title="0"><code>cv.simple_vaccine()</code></a>.</li>
 <li>Scripts calling <code>sim.people.make_susceptible()</code> should now call <code>sim.people.make_naive()</code>.</li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/amath-idm/covasim/pull/927">927</a></li>
@@ -1378,7 +1378,7 @@ crit2die: μ =  6.2 → 10.7, σ = 1.7 → 4.8</code></pre></li>
 <h4 class="anchored" data-anchor-id="highlights-4">Highlights</h4>
 <ul>
 <li><strong>Updated lognormal distributions</strong>: Lognormal distributions had been inadvertently using the variance instead of the standard deviation as the second parameter, resulting in too small variance. This has been fixed. This has a small but nonzero impact on the results (e.g.&nbsp;with default parameters, the time to peak infections is about 5-10% sooner now).</li>
-<li><strong>Expanded plotting features</strong>: You now have much more flexibility with passing arguments to <code>sim.plot()</code> and other plotting functions, such as to temporarily set global Matplotlib options (such as DPI), modify axis styles and limits, etc. For example, you can now do things like this: <code>cv.Sim().run().plot(dpi=150, rotation=30, start_day='2020-03-01', end_day=55, interval=7)</code>.</li>
+<li><strong>Expanded plotting features</strong>: You now have much more flexibility with passing arguments to <code>sim.plot()</code> and other plotting functions, such as to temporarily set global Matplotlib options (such as DPI), modify axis styles and limits, etc. For example, you can now do things like this: <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim().run().plot(dpi=150, rotation=30, start_day='2020-03-01', end_day=55, interval=7)</code></a>.</li>
 <li><strong>Improved analyzers</strong>: Transmission trees can be computed 20 times faster, Fit objects are more forgiving for data problems, and analyzers can now be exported to JSON.</li>
 </ul>
 </section>
@@ -1434,7 +1434,7 @@ crit2die: μ =  6.2 → 10.7, σ = 1.7 → 4.8</code></pre></li>
 <ul>
 <li>Added a new analyzer, <a href="./api/analysis.html#covasim.analysis.daily_age_stats" title="0"><code>cv.daily_age_stats()</code></a>, which will compute statistics by age for each day of the simulation (compared to <a href="./api/analysis.html#covasim.analysis.age_histogram" title="0"><code>cv.age_histogram()</code></a>, which only looks at particular points in time).</li>
 <li>Added a new function, <code>cv.date_formatter()</code>, which may be useful in quickly formatting axes using dates.</li>
-<li>Removed the need for <code>self._store_args()</code> in interventions; now custom interventions only need to implement <code>super().__init__(**kwargs)</code> rather than both.</li>
+<li>Removed the need for <code>self._store_args()</code> in interventions; now custom interventions only need to implement <a href="https://docs.python.org/3/builtins/functions.html#super" title="1"><code>super().__init__(**kwargs)</code></a> rather than both.</li>
 <li>Changed how custom interventions print out by default (a short representation rather than the jsonified version used by built-in interventions).</li>
 <li>Added an <code>update()</code> method to <code>Layer</code>, to allow greater flexibility for dynamic updating.</li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/amath-idm/covasim/pull/854">854</a></li>
@@ -1443,7 +1443,7 @@ crit2die: μ =  6.2 → 10.7, σ = 1.7 → 4.8</code></pre></li>
 <section id="version-2.0.3-2021-03-11" class="level3">
 <h3 class="anchored" data-anchor-id="version-2.0.3-2021-03-11">Version 2.0.3 (2021-03-11)</h3>
 <ul>
-<li>Previously, the way a sim was printed (e.g.&nbsp;<code>print(sim)</code>) depended on what the global <code>verbose</code> parameter was set to (e.g.&nbsp;<code>cv.options.set(verbose=0.1)</code>), which used <code>sim.brief()</code> if verbosity was 0, or <code>sim.disp()</code> otherwise. This has been changed to always use the <code>sim.brief()</code> representation regardless of verbosity. To restore the previous behavior, use <code>sim.disp()</code> instead of <code>print(sim)</code>.</li>
+<li>Previously, the way a sim was printed (e.g.&nbsp;<a href="https://docs.python.org/3/builtins/functions.html#print" title="1"><code>print(sim)</code></a>) depended on what the global <code>verbose</code> parameter was set to (e.g.&nbsp;<code>cv.options.set(verbose=0.1)</code>), which used <code>sim.brief()</code> if verbosity was 0, or <code>sim.disp()</code> otherwise. This has been changed to always use the <code>sim.brief()</code> representation regardless of verbosity. To restore the previous behavior, use <code>sim.disp()</code> instead of <a href="https://docs.python.org/3/builtins/functions.html#print" title="1"><code>print(sim)</code></a>.</li>
 <li><code>sim.run()</code> now returns a pointer to the sim object rather than either nothing (the current default) or the <code>sim.results</code> object. This means you can now do e.g.&nbsp;<code>sim.run().plot()</code> or <code>sim.run().results</code> rather than <code>sim.run(do_plot=True)</code> or <code>sim.run(output=True)</code>.</li>
 <li><code>sim.get_interventions()</code> and <code>sim.get_analyzers()</code> have been changed to return all interventions/analyzers if no arguments are supplied. Previously, they would return only the last intervention. To restore the previous behavior, call <code>sim.get_intervention()</code> or <code>sim.get_analyzer()</code> instead.</li>
 <li>The <code>Fit</code> object (and <a href="./api/misc.html#covasim.misc.compute_gof" title="0"><code>cv.compute_gof()</code></a>) have been updated to allow a custom goodness-of-fit estimator to be supplied.</li>
@@ -1476,7 +1476,7 @@ crit2die: μ =  6.2 → 10.7, σ = 1.7 → 4.8</code></pre></li>
 <ul>
 <li>Pinned <code>xlrd</code> version to 1.2.0 due to a bug introduced in the <code>2.0.1</code> version of <code>xlrd</code> (see <a href="https://stackoverflow.com/questions/65250207/pandas-cannot-open-an-excel-xlsx-file">here</a> for details).</li>
 <li>Fixed a bug that prevented a function from being supplied as <code>subtarget</code> for <a href="./api/interventions.html#covasim.interventions.test_prob" title="0"><code>cv.test_prob()</code></a>.</li>
-<li>Fixed a bug that prevented regression parameters (e.g.&nbsp;<code>cv.Sim(version='1.7.5')</code>) from working when Covasim was installed via <code>pip</code>.</li>
+<li>Fixed a bug that prevented regression parameters (e.g.&nbsp;<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(version='1.7.5')</code></a>) from working when Covasim was installed via <code>pip</code>.</li>
 <li>Fixed typos in docstrings and tutorials.</li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/amath-idm/covasim/pull/775">775</a></li>
 </ul>
@@ -1499,7 +1499,7 @@ crit2die: μ =  6.2 → 10.7, σ = 1.7 → 4.8</code></pre></li>
 <ul>
 <li>The infection fatality rate rate has been updated to use O’Driscoll et al.&nbsp;(<a href="https://www.nature.com/articles/s41586-020-2918-0" class="uri">https://www.nature.com/articles/s41586-020-2918-0</a>). We also validated against other estimates, most notably Brazeau et al.&nbsp;(<a href="https://www.imperial.ac.uk/mrc-global-infectious-disease-analysis/covid-19/report-34-ifr" class="uri">https://www.imperial.ac.uk/mrc-global-infectious-disease-analysis/covid-19/report-34-ifr</a>). The new estimates have similar estimates for older ages, but tend to be lower for younger ages, especially the 60–70 age category.</li>
 <li>While we have not made any updates to the hospitalization rate, viral load distribution, or infectious durations at this time, we are currently reviewing the literature on these parameters and may be making updates relatively soon.</li>
-<li>A new <code>version</code> option has been added to sims, to use an earlier version of parameters if desired. For example, you can use Covasim version 2.0 but with default parameters from the previous version (1.7.6) via <code>sim = cv.Sim(version='1.7.6')</code>. If you wish to load and inspect parameters without making a sim, you can use e.g.&nbsp;<code>cv.get_version_pars('1.7.6')</code>.</li>
+<li>A new <code>version</code> option has been added to sims, to use an earlier version of parameters if desired. For example, you can use Covasim version 2.0 but with default parameters from the previous version (1.7.6) via <code>sim = cv.Sim(version='1.7.6')</code>. If you wish to load and inspect parameters without making a sim, you can use e.g.&nbsp;<a href="./api/misc.html#covasim.misc.get_version_pars" title="0"><code>cv.get_version_pars('1.7.6')</code></a>.</li>
 <li>A <code>cv.migration()</code> function has also been added. Covasim sims and multisims are “migrated” (updated to have the right structure) automatically if loading old versions. However, you may wish to call this function explicitly if you’re migrating a custom saved object (e.g., a list of sims).</li>
 </ul>
 </section>
@@ -1552,7 +1552,7 @@ crit2die: μ =  6.2 → 10.7, σ = 1.7 → 4.8</code></pre></li>
 <section id="other-changes-3" class="level4">
 <h4 class="anchored" data-anchor-id="other-changes-3">Other changes</h4>
 <ul>
-<li>There is a new verbose option for sims: <code>cv.Sim(verbose='brief').run()</code> will print a single line of output when the sim finishes (namely, <code>sim.brief()</code>).</li>
+<li>There is a new verbose option for sims: <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(verbose='brief').run()</code></a> will print a single line of output when the sim finishes (namely, <code>sim.brief()</code>).</li>
 <li>The argument <code>n_cpus</code> can now be supplied directly to <code>cv.multirun()</code> and <code>msim.run()</code>.</li>
 <li>The types <code>cv.default_float</code> and <code>cv.default_int</code> are now available at the top level (previously they had to be accessed by e.g.&nbsp;<code>cv.defaults.default_float</code>).</li>
 <li>Transmission trees now contain additional output; after <code>tt = sim.make_transtree()</code>, a dataframe of key results is contained in <code>tt.df</code>.</li>
@@ -1648,7 +1648,7 @@ crit2die: μ =  6.2 → 10.7, σ = 1.7 → 4.8</code></pre></li>
 <li>Two new results have been added: <code>n_alive</code> (total number of people minus deaths) and <code>rel_test_yield</code> (the proportion of tests that are positive relative to a random sample from the population). In addition, the <code>n_susceptible</code> calculation has been updated for simulations with dynamic rescaling to reflect the number of people rather than the number of agents.</li>
 <li>There are additional options for the quarantine policy in the <code>test_prob</code> intervention. For example, you can now test people on entry and 5 days into quarantine by specifing <code>quar_policy=[0,5]</code>.</li>
 <li>A new method <code>cv.randround()</code> has been introduced which will probabilistically round a float to an integer – for example, 3.2 will be rounded up 20% of the time and rounded down 80% of the time. This is used to ensure accurate mean values for small numbers.</li>
-<li><a href="./api/misc.html#covasim.misc.check_version" title="0"><code>cv.check_version()</code></a> can now take a comparison, e.g.&nbsp;<code>cv.check_version('&gt;=1.7.0')</code>.</li>
+<li><a href="./api/misc.html#covasim.misc.check_version" title="0"><code>cv.check_version()</code></a> can now take a comparison, e.g.&nbsp;<a href="./api/misc.html#covasim.misc.check_version" title="0"><code>cv.check_version('&gt;=1.7.0')</code></a>.</li>
 <li>A <code>People</code> object can now be created with a single number, representing the number of people. However, to be fully initialized, it still needs the other model parameters. This change lets the people and their connections be created first, and then inserted into a sim later.</li>
 <li>Additional checking is performed on interventions to ensure they are in the correct order (i.e., testing before tracing).</li>
 <li>The <code>Result</code> object used to have several scaling options, but now it simply has <a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a> (corresponding to the previous <code>'dynamic'</code>) and <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a>. The <code>static</code> scaling option has been removed since it is no longer used by any result types.</li>
@@ -1734,7 +1734,7 @@ crit2die: μ =  6.2 → 10.7, σ = 1.7 → 4.8</code></pre></li>
 <li><p>Subtargeting of testing interventions is now more flexible: values can now be specified per person.</p></li>
 <li><p>Issues with specifying DPI and for saving calling function information via <a href="./api/misc.html#covasim.misc.savefig" title="0"><code>cv.savefig()</code></a> have been addressed.</p></li>
 <li><p>Several minor plotting bugs were fixed.</p></li>
-<li><p>A new function, <a href="./api/utils.html#covasim.utils.undefined" title="0"><code>cv.undefined()</code></a>, can be used to find indices for which a quantity is <em>not</em> defined (e.g., <code>cv.undefined(sim.people.date_diagnosed)</code> returns the indices of everyone who has never been diagnosed).</p></li>
+<li><p>A new function, <a href="./api/utils.html#covasim.utils.undefined" title="0"><code>cv.undefined()</code></a>, can be used to find indices for which a quantity is <em>not</em> defined (e.g., <a href="./api/utils.html#covasim.utils.undefined" title="0"><code>cv.undefined(sim.people.date_diagnosed)</code></a> returns the indices of everyone who has never been diagnosed).</p></li>
 <li><p><em>Regression information</em>: To restore previous behavior, use the following parameter changes:</p>
 <pre><code>pars['beta_dist'] = {'dist':'lognormal','par1':0.84, 'par2':0.3}
 pars['beta_layer'] = dict(h=7.0, s=0.7, w=0.7, c=0.14)
@@ -1814,7 +1814,7 @@ pars['quar_factor'] = dict(h=0.8, s=0.0, w=0.0, c=0.3)</code></pre></li>
 <ul>
 <li>Replace <code>cv.check_save_info()</code> with <a href="./api/misc.html#covasim.misc.check_save_version" title="0"><code>cv.check_save_version()</code></a>.</li>
 <li>If you used a non-integer number of contacts, round down to the nearest integer (e.g., change 2.7 to 2.0).</li>
-<li>If you loaded a household size distribution (e.g.&nbsp;<code>cv.Sim(location='nigeria')</code>), add one to the number of household contacts (but then round down).</li>
+<li>If you loaded a household size distribution (e.g.&nbsp;<a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(location='nigeria')</code></a>), add one to the number of household contacts (but then round down).</li>
 </ul></li>
 <li><em>GitHub info</em>: PR <a href="https://github.com/amath-idm/covasim/pull/577">577</a>, head <code>5569b88a</code></li>
 </ul>
@@ -1823,7 +1823,7 @@ pars['quar_factor'] = dict(h=0.8, s=0.0, w=0.0, c=0.3)</code></pre></li>
 <h3 class="anchored" data-anchor-id="version-1.4.1-2020-05-29">Version 1.4.1 (2020-05-29)</h3>
 <ul>
 <li>Added <code>sim.people.plot()</code>, which shows the age distribution, and distribution of contacts by age and layer.</li>
-<li>Added <code>sim.make_age_histogram()</code>, as well as the ability to call <code>cv.age_histogram(sim)</code>, as an alternative to adding these as analyzers to a sim.</li>
+<li>Added <code>sim.make_age_histogram()</code>, as well as the ability to call <a href="./api/analysis.html#covasim.analysis.age_histogram" title="0"><code>cv.age_histogram(sim)</code></a>, as an alternative to adding these as analyzers to a sim.</li>
 <li>Updated <code>cv.make_synthpop()</code> to pass a random seed to SynthPops (note: requires SynthPops version 0.7.1 or later).</li>
 <li><a href="./api/utils.html#covasim.utils.set_seed" title="0"><code>cv.set_seed()</code></a> now also resets <a href="https://docs.python.org/3/library/random.html#random.seed" title="1"><code>random.seed()</code></a>, to ensure reproducibility among functions that use this (e.g., NetworkX).</li>
 <li>Corrected <code>sim.run()</code> so <code>sim.t</code> is left at the last timestep (instead of one more).</li>
@@ -1883,11 +1883,11 @@ pars['quar_factor'] = dict(h=0.8, s=0.0, w=0.0, c=0.3)</code></pre></li>
 <li><em>Regression information</em>: To migrate an old parameter set <code>pars</code> to this version and to restore previous behavior, use:</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'analyzers'</span>] <span class="op">=</span> <span class="va">None</span> <span class="co"># Add the new parameter key</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>interv_func <span class="op">=</span> pars.pop(<span class="st">'interv_func'</span>, <span class="va">None</span>) <span class="co"># Remove the deprecated key</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>interv_func <span class="op">=</span> pars.<span class="fu">pop</span>(<span class="st">'interv_func'</span>, <span class="va">None</span>) <span class="co"># Remove the deprecated key</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> interv_func:</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    pars[<span class="st">'interventions'</span>] <span class="op">=</span> interv_func <span class="co"># If no interventions</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    pars[<span class="st">'interventions'</span>].append(interv_func) <span class="co"># If other interventions are present</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'rescale'</span>] <span class="op">=</span> pars.pop(<span class="st">'rescale'</span>, <span class="va">False</span>) <span class="co"># Change default to False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    pars[<span class="st">'interventions'</span>].<span class="fu">append</span>(interv_func) <span class="co"># If other interventions are present</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'rescale'</span>] <span class="op">=</span> pars.<span class="fu">pop</span>(<span class="st">'rescale'</span>, <span class="va">False</span>) <span class="co"># Change default to False</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><em>GitHub info</em>: PR <a href="https://github.com/amath-idm/covasim/pull/569">569</a>, head <code>2dcf6ad8</code></li>
 </ul>
@@ -1967,7 +1967,7 @@ pars['quar_factor'] = dict(h=0.8, s=0.0, w=0.0, c=0.3)</code></pre></li>
 <section id="version-1.2.2-2020-05-22" class="level3">
 <h3 class="anchored" data-anchor-id="version-1.2.2-2020-05-22">Version 1.2.2 (2020-05-22)</h3>
 <ul>
-<li>Changed the syntax of <a href="./api/interventions.html#covasim.interventions.clip_edges" title="0"><code>cv.clip_edges()</code></a> to match <a href="./api/interventions.html#covasim.interventions.change_beta" title="0"><code>cv.change_beta()</code></a>. The old format of intervention <code>cv.clip_edges(start_day=d1, end_day=d2, change=c)</code> should now be written as <code>cv.clip_edges(days=[d1, d2], changes=[c, 1.0])</code>.</li>
+<li>Changed the syntax of <a href="./api/interventions.html#covasim.interventions.clip_edges" title="0"><code>cv.clip_edges()</code></a> to match <a href="./api/interventions.html#covasim.interventions.change_beta" title="0"><code>cv.change_beta()</code></a>. The old format of intervention <a href="./api/interventions.html#covasim.interventions.clip_edges" title="0"><code>cv.clip_edges(start_day=d1, end_day=d2, change=c)</code></a> should now be written as <a href="./api/interventions.html#covasim.interventions.clip_edges" title="0"><code>cv.clip_edges(days=[d1, d2], changes=[c, 1.0])</code></a>.</li>
 <li>Changed the syntax for the transmission tree: it now takes the <code>Sim</code> object rather than the <code>People</code> object, and typical usage is now <code>tt = sim.make_transtree()</code>.</li>
 <li>Plots now default to a maximum of 4 rows; this can be overridden using the <code>n_cols</code> argument, e.g.&nbsp;<code>sim.plot(to_plot='overview', n_cols=2)</code>.</li>
 <li>Various bugs with <code>MultiSim</code> plotting were fixed.</li>
@@ -2033,8 +2033,8 @@ pars['quar_factor'] = dict(h=0.8, s=0.0, w=0.0, c=0.3)</code></pre></li>
 <ul>
 <li>Added a new hospital bed capacity constraint and renamed health system capacity parameters. To migrate an older set of parameters to this version, set:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'no_icu_factor'</span>]  <span class="op">=</span> pars.pop(<span class="st">'OR_no_treat'</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'n_beds_icu'</span>]     <span class="op">=</span> pars.pop(<span class="st">'n_beds'</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'no_icu_factor'</span>]  <span class="op">=</span> pars.<span class="fu">pop</span>(<span class="st">'OR_no_treat'</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'n_beds_icu'</span>]     <span class="op">=</span> pars.<span class="fu">pop</span>(<span class="st">'n_beds'</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'no_hosp_factor'</span>] <span class="op">=</span> <span class="fl">1.0</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>pars[<span class="st">'n_beds_hosp'</span>]    <span class="op">=</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
@@ -2426,6 +2426,28 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -2442,6 +2464,9 @@ crit_probs   = np.array([0.00004, 0.00011, 0.00050, 0.00123, 0.00214, 0.00800, 0
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

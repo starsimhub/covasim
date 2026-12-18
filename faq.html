@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-052ae952b39b0ac3a629f88b6a26f28c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-9830c2b469b00e2ea2bde16ad1d13742.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f795b06af6d14c6812cb0852406fab81.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d86034366e7f8d45765091a9121f08c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -611,7 +611,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="what-method-is-best-for-saving-simulation-objects" class="level3">
 <h3 class="anchored" data-anchor-id="what-method-is-best-for-saving-simulation-objects">What method is best for saving simulation objects?</h3>
 <p>The recommended way to save a simulation is simply via <code>sim.save(filename)</code>. By default, this does <em>not</em> save the people (<code>sim.people</code>), since they are very large (i.e., 7 KB without people vs.&nbsp;7 MB with people for 100,000 agents). However, if you really want to save the people, pass <code>keep_people=True</code>.</p>
-<p>To load, you can use <code>cv.load(filename)</code> or <code>cv.Sim.load(filename)</code> (they are identical except for type checking). Under the hood, Covasim uses <code>sc.saveobj()</code> from <a href="http://sciris.org">Sciris</a>, which in turn is a gzipped pickle. If you need a more “portable” format, you can use <code>sim.to_json()</code>, but note that this will only save the results and the parameters, not the full sim object.</p>
+<p>To load, you can use <a href="./api/misc.html#covasim.misc.load" title="0"><code>cv.load(filename)</code></a> or <a href="./api/sim.html#covasim.sim.Sim.load" title="0"><code>cv.Sim.load(filename)</code></a> (they are identical except for type checking). Under the hood, Covasim uses <code>sc.saveobj()</code> from <a href="http://sciris.org">Sciris</a>, which in turn is a gzipped pickle. If you need a more “portable” format, you can use <code>sim.to_json()</code>, but note that this will only save the results and the parameters, not the full sim object.</p>
 </section>
 <section id="does-covasim-support-time-dependent-parameters" class="level3">
 <h3 class="anchored" data-anchor-id="does-covasim-support-time-dependent-parameters">Does Covasim support time-dependent parameters?</h3>
@@ -619,33 +619,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="how-can-you-introduce-new-infections-into-a-simulation" class="level3">
 <h3 class="anchored" data-anchor-id="how-can-you-introduce-new-infections-into-a-simulation">How can you introduce new infections into a simulation?</h3>
-<p>These are referred to as <em>importations</em>. You can set the <code>n_imports</code> parameter for a fixed number of importations each day (or make it time-varying with <a href="./api/interventions.html#covasim.interventions.dynamic_pars" title="0"><code>cv.dynamic_pars()</code></a>, as described above). Alternatively, you can infect people directly using <code>sim.people.infect()</code>. Since version 3.0, you can also import specific strains on a given day: e.g., <code>cv.Sim(strains=cv.strain('b117', days=50, n_imports=10)</code>.</p>
+<p>These are referred to as <em>importations</em>. You can set the <code>n_imports</code> parameter for a fixed number of importations each day (or make it time-varying with <a href="./api/interventions.html#covasim.interventions.dynamic_pars" title="0"><code>cv.dynamic_pars()</code></a>, as described above). Alternatively, you can infect people directly using <code>sim.people.infect()</code>. Since version 3.0, you can also import specific strains on a given day: e.g., <a href="./api/sim.html#covasim.sim.Sim" title="0"><code>cv.Sim(strains=cv.strain('b117', days=50, n_imports=10)</code></a>.</p>
 </section>
 <section id="how-can-i-find-out-what-happened-to-a-particular-individual-during-the-simulation" class="level3">
 <h3 class="anchored" data-anchor-id="how-can-i-find-out-what-happened-to-a-particular-individual-during-the-simulation">How can I find out what happened to a particular individual during the simulation?</h3>
 <p>This can be done using the <code>story</code> method after the simulation has been run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim()</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim.people.story(<span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>()</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim.people.<span class="fu">story</span>(<span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="how-do-you-set-custom-prognoses-parameters-mortality-rate-susceptibility-etc." class="level3">
 <h3 class="anchored" data-anchor-id="how-do-you-set-custom-prognoses-parameters-mortality-rate-susceptibility-etc.">How do you set custom prognoses parameters (mortality rate, susceptibility etc.)?</h3>
 <p>Most parameters can be set quite simply, e.g.:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(beta<span class="op">=</span><span class="fl">0.008</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">beta</span><span class="op">=</span><span class="fl">0.008</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(beta<span class="op">=</span><span class="fl">0.008</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(pars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pars <span class="op">=</span> <span class="bu">dict</span>(<span class="va">beta</span><span class="op">=</span><span class="fl">0.008</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(pars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>However, prognoses parameters are a bit different since they’re a dictionary of dictionaries of arrays. Usually the easiest solution is to create the simulation first, and then modify these parameters before initializing the sim:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>sim[<span class="st">'prognoses'</span>][<span class="st">'death_probs'</span>][<span class="op">-</span><span class="dv">1</span>] <span class="op">*=</span> <span class="dv">2</span> <span class="co"># Double the risk of death in the oldest age group</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Another option is to create the parameters first, then modify them and provide them to the sim:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>prognoses <span class="op">=</span> cv.get_prognoses()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>prognoses <span class="op">=</span> cv.<span class="fu">get_prognoses</span>()</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>prognoses[<span class="st">'death_probs'</span>][<span class="op">-</span><span class="dv">1</span>] <span class="op">*=</span> <span class="dv">2</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(prognoses<span class="op">=</span>prognoses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">prognoses</span><span class="op">=</span>prognoses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>One thing to be careful of is that since the prognoses are used when the population properties are set, you must make any changes to them <em>before</em> you initialize the sim (i.e.&nbsp;<code>sim.initialize()</code>). If you want to change prognoses for an already-created simulation, it is best to call <code>sim.init_people()</code> to ensure the sim parameters (<code>sim.pars</code>) are synchronized with the people parameters (<code>sim.people.pars</code>).</p>
 </section>
 <section id="i-want-to-generate-a-contact-network-for-insert-location-here.-how-do-i-do-this" class="level3">
@@ -684,25 +684,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This example illustrates the three different ways to simulation a population of 100,000 people:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> cv.Sim(n_days<span class="op">=</span><span class="dv">120</span>, pop_size<span class="op">=</span><span class="fl">200e3</span>, pop_infected<span class="op">=</span><span class="dv">50</span>, pop_scale<span class="op">=</span><span class="dv">1</span>,  rescale<span class="op">=</span><span class="va">True</span>,  label<span class="op">=</span><span class="st">'Full population'</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> cv.Sim(n_days<span class="op">=</span><span class="dv">120</span>, pop_size<span class="op">=</span><span class="fl">20e3</span>,  pop_infected<span class="op">=</span><span class="dv">50</span>, pop_scale<span class="op">=</span><span class="dv">10</span>, rescale<span class="op">=</span><span class="va">True</span>,  label<span class="op">=</span><span class="st">'Dynamic rescaling'</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>s3 <span class="op">=</span> cv.Sim(n_days<span class="op">=</span><span class="dv">120</span>, pop_size<span class="op">=</span><span class="fl">20e3</span>,  pop_infected<span class="op">=</span><span class="dv">5</span>,  pop_scale<span class="op">=</span><span class="dv">10</span>, rescale<span class="op">=</span><span class="va">False</span>, label<span class="op">=</span><span class="st">'Static rescaling'</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">n_days</span><span class="op">=</span><span class="dv">120</span>, <span class="va">pop_size</span><span class="op">=</span><span class="fl">200e3</span>, <span class="va">pop_infected</span><span class="op">=</span><span class="dv">50</span>, <span class="va">pop_scale</span><span class="op">=</span><span class="dv">1</span>,  <span class="va">rescale</span><span class="op">=</span><span class="va">True</span>,  <span class="va">label</span><span class="op">=</span><span class="st">'Full population'</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">n_days</span><span class="op">=</span><span class="dv">120</span>, <span class="va">pop_size</span><span class="op">=</span><span class="fl">20e3</span>,  <span class="va">pop_infected</span><span class="op">=</span><span class="dv">50</span>, <span class="va">pop_scale</span><span class="op">=</span><span class="dv">10</span>, <span class="va">rescale</span><span class="op">=</span><span class="va">True</span>,  <span class="va">label</span><span class="op">=</span><span class="st">'Dynamic rescaling'</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>s3 <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">n_days</span><span class="op">=</span><span class="dv">120</span>, <span class="va">pop_size</span><span class="op">=</span><span class="fl">20e3</span>,  <span class="va">pop_infected</span><span class="op">=</span><span class="dv">5</span>,  <span class="va">pop_scale</span><span class="op">=</span><span class="dv">10</span>, <span class="va">rescale</span><span class="op">=</span><span class="va">False</span>, <span class="va">label</span><span class="op">=</span><span class="st">'Static rescaling'</span>)</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.MultiSim([s1, s2, s3])</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>msim.run(verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>msim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.<span class="fu">MultiSim</span>([s1, s2, s3])</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">run</span>(<span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note that using the full population and using dynamic rescaling give virtually identical results, whereas static scaling gives slightly different results.</p>
 </section>
 <section id="are-test-results-counted-from-swab-date-or-result-date" class="level3">
 <h3 class="anchored" data-anchor-id="are-test-results-counted-from-swab-date-or-result-date">Are test results counted from swab date or result date?</h3>
 <p>The results are reported for the date of the test which came back positive, not the the date of diagnosis. This reason for this is that in most places, this is how the data are reported – if they do 100 tests on August 1st, say, and there is a 2-4 day test delay so 5 of these tests come back positive on each of August 2nd, 3rd, 4th, then in most places, this would be reported as 100 tests on August 1st, 15 diagnoses on August 1st (even though the lab work was done over August 2-4), and 85 negative tests on August 1st. The reason for doing it this way – both in real world reporting and in the model – is because otherwise you have a situation where if there is a big change in the number of tests from day to day, you could have more diagnoses on that day than tests. However, in terms of the model, the test delay is still being correctly taken into account. Specifically, <code>sim.people.date_pos_test</code> is used to (temporarily) store the date of the positive test, which is what’s shown in the plots, but sim.people.date_diagnosed has the correct (true) diagnosis date for each person. For example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>tn <span class="op">=</span> cv.test_num(daily_tests<span class="op">=</span><span class="dv">100</span>, start_day<span class="op">=</span><span class="dv">10</span>, test_delay<span class="op">=</span><span class="dv">10</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.Sim(interventions<span class="op">=</span>tn)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>sim.plot(to_plot<span class="op">=</span>[<span class="st">'new_infections'</span>, <span class="st">'new_tests'</span>, <span class="st">'new_diagnoses'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>tn <span class="op">=</span> cv.<span class="fu">test_num</span>(<span class="va">daily_tests</span><span class="op">=</span><span class="dv">100</span>, <span class="va">start_day</span><span class="op">=</span><span class="dv">10</span>, <span class="va">test_delay</span><span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> cv.<span class="fu">Sim</span>(<span class="va">interventions</span><span class="op">=</span>tn)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>(<span class="va">to_plot</span><span class="op">=</span>[<span class="st">'new_infections'</span>, <span class="st">'new_tests'</span>, <span class="st">'new_diagnoses'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>shows that positive tests start coming back on day 10 (the start day of the intervention), but:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> np.nanmin(sim.people.date_diagnosed)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> np.<span class="fu">nanmin</span>(sim.people.date_diagnosed)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fl">20.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>shows that the earliest date a person is actually diagnosed is on day 20 (the start day of the intervention plus the test delay).</p>
 </section>
@@ -1554,9 +1554,9 @@ vaccinated
 <h2 class="anchored" data-anchor-id="common-problems">Common problems</h2>
 <section id="im-getting-different-results-to-someone-else-or-to-what-i-got-previously-with-the-same-parameters.-why" class="level3">
 <h3 class="anchored" data-anchor-id="im-getting-different-results-to-someone-else-or-to-what-i-got-previously-with-the-same-parameters.-why">I’m getting different results to someone else, or to what I got previously, with the same parameters. Why?</h3>
-<p>One of the trickiest aspects of working with agent-based models is getting the random number stream right. Covasim uses both <a href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="1"><code>numpy</code></a> and <code>numba</code> random number streams. These are usually initialized automatically when a simulation is created/run (via <code>cv.set_seed(seed)</code>, which you can call directly as well), but anything that disrupts the random number stream will result in differences between two simulation runs. This is also why seemingly trivial changes (e.g., adding an intervention that doesn’t actually do anything) can cause simulation trajectories to diverge.</p>
+<p>One of the trickiest aspects of working with agent-based models is getting the random number stream right. Covasim uses both <a href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="1"><code>numpy</code></a> and <code>numba</code> random number streams. These are usually initialized automatically when a simulation is created/run (via <a href="./api/utils.html#covasim.utils.set_seed" title="0"><code>cv.set_seed(seed)</code></a>, which you can call directly as well), but anything that disrupts the random number stream will result in differences between two simulation runs. This is also why seemingly trivial changes (e.g., adding an intervention that doesn’t actually do anything) can cause simulation trajectories to diverge.</p>
 <p>In addition, random number streams sometimes change with different library versions. For example, due to a bugfix, random number streams changed between <code>numba</code> 0.48 and 0.49. Therefore, simulation run with <code>numba</code> 0.48 or earlier won’t (exactly) match simulations run with <code>numba</code> 0.49 or later.</p>
-<p>If you’re having trouble reproducing results between simulations that should be the same, check: (a) the Covasim version, (b) the <a href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="1"><code>numpy</code></a> version, (c) the <code>numba</code> version, and (d) the SynthPops version (if using). If all these match but results still differ, then a useful debugging strategy can be to insert <code>print(np.random.rand())</code> at various points throughout the code to see at what point the two versions diverge.</p>
+<p>If you’re having trouble reproducing results between simulations that should be the same, check: (a) the Covasim version, (b) the <a href="https://numpy.org/doc/stable/reference/index.html#module-numpy" title="1"><code>numpy</code></a> version, (c) the <code>numba</code> version, and (d) the SynthPops version (if using). If all these match but results still differ, then a useful debugging strategy can be to insert <a href="https://docs.python.org/3/builtins/functions.html#print" title="1"><code>print(np.random.rand())</code></a> at various points throughout the code to see at what point the two versions diverge.</p>
 </section>
 <section id="why-doesnt-the-webapp-accept-long-durations-or-large-population-sizes" class="level3">
 <h3 class="anchored" data-anchor-id="why-doesnt-the-webapp-accept-long-durations-or-large-population-sizes">Why doesn’t the webapp accept long durations or large population sizes?</h3>
@@ -1566,18 +1566,18 @@ vaccinated
 <h3 class="anchored" data-anchor-id="why-do-parallel-simulations-fail-on-windows-or-in-jupyter-notebooks">Why do parallel simulations fail on Windows or in Jupyter notebooks?</h3>
 <p>If you are running on Windows, because of the way Python’s <a href="https://docs.python.org/3/library/multiprocessing.html#module-multiprocessing" title="1"><code>multiprocessing</code></a> library is implemented, you must start the run from inside a <a href="https://docs.python.org/3/library/__main__.html#module-__main__" title="1"><code>__main__</code></a> block (see discussion <a href="https://stackoverflow.com/questions/20222534/python-multiprocessing-on-windows-if-name-main">here</a>). For example, instead of this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sims <span class="op">=</span> [cv.Sim(pop_infected<span class="op">=</span><span class="dv">100</span>, beta<span class="op">=</span><span class="fl">0.005</span><span class="op">*</span>i, label<span class="op">=</span><span class="ss">f'Beta factor </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">'</span>) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>)]</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.MultiSim(sims)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>msim.run()</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>msim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sims <span class="op">=</span> [cv.<span class="fu">Sim</span>(<span class="va">pop_infected</span><span class="op">=</span><span class="dv">100</span>, <span class="va">beta</span><span class="op">=</span><span class="fl">0.005</span><span class="op">*</span>i, <span class="va">label</span><span class="op">=</span><span class="ss">f'Beta factor </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">'</span>) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>)]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.<span class="fu">MultiSim</span>(sims)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">run</span>()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>do this:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> covasim <span class="im">as</span> cv</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>sims <span class="op">=</span> [cv.Sim(pop_infected<span class="op">=</span><span class="dv">100</span>, beta<span class="op">=</span><span class="fl">0.005</span><span class="op">*</span>i, label<span class="op">=</span><span class="ss">f'Beta factor </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">'</span>) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>)]</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.MultiSim(sims)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>sims <span class="op">=</span> [cv.<span class="fu">Sim</span>(<span class="va">pop_infected</span><span class="op">=</span><span class="dv">100</span>, <span class="va">beta</span><span class="op">=</span><span class="fl">0.005</span><span class="op">*</span>i, <span class="va">label</span><span class="op">=</span><span class="ss">f'Beta factor </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">'</span>) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>)]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> cv.<span class="fu">MultiSim</span>(sims)</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">'__main__'</span>:</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    msim.run()</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    msim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    msim.<span class="fu">run</span>()</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    msim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>When parallelizing inside Jupyter notebooks, sometimes a “Duplicate signature” error will be encountered. This is because of how multiprocessing conflicts with Jupyter’s internal threading (see discussion <a href="https://stackoverflow.com/a/23641560/4613606">here</a>). One solution is to move <code>msim.run()</code> (or other parallel command) to a separate <code>.py</code> file, and not have it be part of the notebook itself. This problem should be fixed in version 2.0 though, so if you’re using an older version, consider upgrading.</p>
 
 
@@ -1708,6 +1708,28 @@ vaccinated
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1724,6 +1746,9 @@ vaccinated
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };
