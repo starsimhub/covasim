@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# --- Settings for this repo. The rest of this file is the same in every Starsim model, so change it in all of them or none
+name=Covasim # As it appears in messages
+repo=starsimhub/covasim
+installers=() # Files to attach to the GitHub release, e.g. (install/install.bat install/install.sh)
+# --- End of settings
+
+# Release the current version (from the package): check that it can be released, say what will happen, and ask before doing it.
+# Usage: docs/release          # Asks you to type the version to confirm
+#        docs/release --auto   # For release.yaml when started by a merge: no question, and nothing happens (without an error) if the version is not a release version or is already tagged
+set -euo pipefail # Fail fast if needed
+
+cd "$(dirname "$0")/.."
+fail() { echo "Not released: $1" >&2; exit 1; }
+skip() { echo "Not releasing: $1"; exit 0; }
+auto=false; [ "${1:-}" = --auto ] && auto=true
+
+# Get the package's name and version from pyproject.toml (either "version = ..." or a dynamic version from __version__ in a module)
+read -r package version < <(python3 - <<'END'
+import ast, pathlib, tomllib
+project = tomllib.load(open('pyproject.toml', 'rb'))
+version = project['project'].get('version')
+if version is None:
+    module, attr = project['tool']['setuptools']['dynamic']['version']['attr'].rsplit('.', 1)
+    tree = ast.parse(pathlib.Path(module.replace('.', '/') + '.py').read_text())
+    version = next(node.value.value for node in tree.body if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == attr for t in node.targets))
+print(project['project']['name'], version)
+END
+) || fail "could not read the version from pyproject.toml"
+tag="v$version"
+if $auto; then
+  [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || skip "$version is not a release version"
+  [ -z "$(git ls-remote --tags "https://github.com/$repo" "refs/tags/$tag")" ] || skip "$tag is already tagged"
+fi
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "'$version' is not a release version (e.g. 1.0.1)"
+
+# Get its section of the changelog for the release notes, e.g. "## Version 1.0.1 (2026-12-15)" or "## [1.0.1] - 2026-12-15"
+notes=$(python3 - "$version" <<'END'
+import re, sys
+version, level, lines = sys.argv[1], None, []
+for line in open('CHANGELOG.md'):
+    heading = re.match(r'(#+) ', line)
+    if heading and level and len(heading[1]) <= level:
+        break
+    if heading and not level and re.match(r'#+ +(Version +)?\[?v?' + re.escape(version) + r'\]?(\s|$)', line):
+        level = len(heading[1])
+    elif level:
+        lines.append(line)
+print(''.join(lines).strip())
+END
+)
+[ -n "$notes" ] || fail "CHANGELOG.md has no section for version $version"
+
+# Check that this is main, with nothing uncommitted, and the same as on GitHub (which is what gets released)
+branch=$(git branch --show-current)
+[ "$branch" = main ] || fail "on branch '$branch', not main"
+[ -z "$(git status --porcelain)" ] || fail "there are uncommitted or untracked files (see git status)"
+git fetch --quiet "https://github.com/$repo" main
+commit=$(git rev-parse HEAD)
+[ "$commit" = "$(git rev-parse FETCH_HEAD)" ] || fail "main is not the same as main on GitHub; pull or push first"
+
+# Check that the version is new
+[ -z "$(git tag --list "$tag")" ] || fail "the tag $tag already exists locally"
+[ -z "$(git ls-remote --tags "https://github.com/$repo" "refs/tags/$tag")" ] || fail "the tag $tag already exists on GitHub"
+pypi_workflow=$(cd .github/workflows && ls pypi_release.y*ml 2>/dev/null || true)
+if [ -n "$pypi_workflow" ]; then
+  status=$(curl --silent --output /dev/null --write-out '%{http_code}' "https://pypi.org/pypi/$package/$version/json") || fail "could not reach PyPI"
+  [ "$status" != 200 ] || fail "version $version is already on PyPI"
+  [ "$status" = 404 ] || fail "could not check PyPI (HTTP status $status)"
+fi
+
+# Check that the tests (and docs, if published) passed on GitHub on this commit, waiting for them if they're still running
+needs_pass() {
+  local workflow=$1 waited=0 state
+  while true; do
+    state=$(gh run list --repo "$repo" --workflow "$workflow" --commit "$commit" --json status,conclusion --jq '
+      if any(.[]; .conclusion == "success") then "passed"
+      elif any(.[]; .status != "completed") then "running"
+      elif length == 0 then "none"
+      else "failed" end') || fail "could not check $workflow on GitHub"
+    case $state in
+      passed) echo "$workflow passed on this commit."; return;;
+      failed) fail "$workflow did not pass on this commit (see https://github.com/$repo/actions/workflows/$workflow)";;
+      none) [ $waited -lt 300 ] || fail "$workflow has not run on this commit";; # Give a run started by the same merge time to appear
+    esac
+    [ $waited -lt 3600 ] || fail "$workflow was still running after an hour"
+    [ $waited -gt 0 ] || echo "Waiting for $workflow to finish on this commit..."
+    sleep 30
+    waited=$((waited + 30))
+  done
+}
+needs_pass "$(cd .github/workflows && ls tests.y*ml)"
+docs_workflow=$(cd .github/workflows && ls publish_docs.y*ml 2>/dev/null || true)
+[ -z "$docs_workflow" ] || needs_pass "$docs_workflow"
+
+# Say what will happen
+cat <<END
+Ready to release $name $version, from $(git log -1 --format='%h "%s"').
+
+This will create, on GitHub:
+  1. The git tag $tag
+  2. The release $tag, with these notes from CHANGELOG.md:
+
+$(sed 's/^/       /' <<< "$notes")
+END
+if [ ${#installers[@]} -gt 0 ]; then
+  echo "     and these files attached: ${installers[*]}"
+fi
+if [ -n "$pypi_workflow" ]; then
+  echo
+  echo "The tag then starts $pypi_workflow (https://github.com/$repo/actions), which builds the wheel and sdist, tests the wheel, and if that passes, publishes them to PyPI (which can't be undone)."
+fi
+echo
+
+# Ask, unless started by a merge
+if ! $auto; then
+  read -r -p "Release $tag? Type the version to confirm: " answer
+  [ "$answer" = "$version" ] || fail "not confirmed"
+fi
+
+# Do the release! This also creates the tag
+gh release create "$tag" "${installers[@]}" --repo "$repo" --target "$commit" --title "$tag" --notes "$notes"
+
+# A tag created by a workflow (release.yaml) doesn't start other workflows, so start pypi_release here; from the command line, the tag starts it
+if [ -n "$pypi_workflow" ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
+  gh workflow run "$pypi_workflow" --repo "$repo" --ref "$tag"
+  echo "Started $pypi_workflow on $tag: see https://github.com/$repo/actions/workflows/$pypi_workflow"
+fi

@@ -1,0 +1,51 @@
+# --- Settings for this repo. The rest of this file is the same in every Starsim model, so change it in all of them or none
+name: Release Covasim
+on:
+  workflow_dispatch: # Run by hand from main
+    inputs:
+      version:
+        description: Version to release, to confirm (e.g. 1.0.1); must match the package's version on main
+        required: true
+  # To also release on every merge to main that changes the version (as STIsim does), add:
+  # push:
+  #   branches: [main]
+  #   paths: [model/version.py]
+# --- End of settings
+
+# Releases the package's version with the same script as from the command line (docs/release), so with the same checks:
+# the version matches the package, has a section in CHANGELOG.md, and has no tag (or PyPI release) yet, and the tests and docs passed on GitHub on that commit
+# (waiting for them if they're still running). It then creates the tag and the GitHub release.
+# If the repo has pypi_release.yaml (or .yml), the script starts it on the new tag, since a tag created by a workflow doesn't start other workflows.
+# When started by a merge, it does nothing if the version is not a release version (e.g. 1.1.0.dev0) or is already tagged.
+# The docs are published by publish_docs.yaml, on every merge to main.
+
+permissions:
+  contents: write # To create the tag and the release
+  actions: write # To see the tests and docs runs, and start pypi_release
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 75 # Up to an hour waiting for the tests and docs
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }} # Empty when started by a merge
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Check and release
+        run: |
+          if [ -n "$VERSION" ]; then
+            docs/release <<< "$VERSION"
+          else
+            docs/release --auto
+          fi
+
+# --- Extra jobs for this repo (none). Anything below this line is ignored when checking the file against the others

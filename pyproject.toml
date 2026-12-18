@@ -57,7 +57,7 @@ test = [
     "optuna",
 ]
 docs = [
-    "quartodoc",
+    "quartopydoc",
     "sphobjinv",
     "jupyter",
     "jupyter-cache",

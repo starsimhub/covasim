@@ -1,0 +1,64 @@
+# --- Settings for this repo. The rest of this file is the same in every Starsim model on PyPI, so change it in all of them or none
+name: Publish Covasim to PyPI
+env:
+  PYTHON: "3.13"
+  PACKAGE: covasim # Import name and folder of the package
+  TEST_INSTALL: pip install "$(ls dist/*.whl)[test]" # What the tests need, besides the package
+  TESTS: cd tests && pytest test_*.py -n auto # Run from the repo root, against the installed wheel
+# --- End of settings
+
+# For a version tag: builds the wheel and sdist, tests the wheel, and publishes them to PyPI if that passes. This is the only workflow that publishes to PyPI.
+# release.yaml starts it on the tag it creates. Run by hand from a branch, it only builds and tests.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON }}
+      - name: Build the wheel and sdist
+        run: |
+          pip install build
+          python -m build
+      - name: Install the wheel and run the tests against it
+        env:
+          SCIRIS_BACKEND: agg # No plot windows
+        run: |
+          pip install dist/*.whl
+          ${{ env.TEST_INSTALL }}
+          mv "$PACKAGE" "${PACKAGE}_source" # So the tests import the installed wheel, not the checkout
+          python -c "import $PACKAGE; print($PACKAGE.__file__, $PACKAGE.__version__)"
+          ${{ env.TESTS }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') # If run by hand from a branch, only build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi # The trusted publisher on PyPI names this environment and this file
+    permissions:
+      id-token: write # For PyPI's trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+# --- Extra jobs for this repo (none). Anything below this line is ignored when checking the file against the others

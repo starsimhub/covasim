@@ -1,0 +1,40 @@
+# --- Settings for this repo. The rest of this file is the same in every Starsim model, so change it in all of them or none
+name: Test Covasim docs
+env:
+  PYTHON: "3.14"
+  PACKAGE: covasim # Import name, imported once before rendering so font caches etc. don't end up in notebook output
+  INSTALL: pip install -e .[full,docs] # Install the package and what the docs need
+# --- End of settings
+
+# Builds the docs for every PR, without publishing them; publish_docs.yaml publishes them on every merge to main
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency: # A new push to a PR cancels its earlier run
+  group: test-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON }}
+      - name: Install
+        run: ${{ env.INSTALL }}
+      - name: Import the package once
+        run: python -c "import $PACKAGE"
+      - uses: sciris/quarto-cli/.github/actions/setup@main # Sciris's Quarto, which renders in parallel (--jobs), as Starsim's docs do
+      - name: Add quartopydoc's Quarto extensions (interlinks, authorship)
+        working-directory: docs
+        run: quarto add sciris/quartopydoc --no-prompt
+      - name: Build the docs
+        working-directory: docs
+        run: ./render --jobs 4
+
+# --- Extra jobs for this repo (none). Anything below this line is ignored when checking the file against the others
