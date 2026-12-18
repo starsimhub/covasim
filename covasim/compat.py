@@ -763,7 +763,7 @@ class V3People:
         if len(uids):
             covid.exposed_variant[uids] = int(variant) # The variant they are infected with, read by set_prognoses()
             if source is not None: # Logged with their sources, which infect() doesn't know
-                covid.infection_log.add_entries(uids, source)
+                covid.log_infections(uids, source)
             covid.infect(uids, log=source is None)
             if layer is not None or source is None:
                 covid.infection_log.add_data(uids, network=layer if layer is not None else 'importation')
