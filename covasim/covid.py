@@ -614,10 +614,17 @@ class COVID(ss.AgentDisease):
             return ss.uids()
         new_cases, sources, networks, variants = engine.first_infections(pairs)
         if len(new_cases):
-            self.infection_log.add_entries(new_cases, sources)
-            self.infection_log.add_data(new_cases, network=networks) # Not in add_entries(), since the network of the other infections is a name (e.g. 'importation'), which to_df() can't put in a column of numbers
             self.exposed_variant[new_cases] = variants
+            self.log_infections(new_cases, sources)
+            self.infection_log.add_data(new_cases, network=networks) # Not in add_entries(), since the network of the other infections is a name (e.g. 'importation'), which to_df() can't put in a column of numbers
         return new_cases
+
+    def log_infections(self, uids, sources=-1, **data):
+        """Record new infections in the infection log, each with the label of its variant as ``strain`` (e.g. for ``ssl.Genomes(founders=...)`` and the samplers)."""
+        variant = np.nan_to_num(self.exposed_variant[uids]).astype(int) # The wild variant (0) if not set
+        labels = np.array([self.variant_map[i] for i in range(self.nv)], dtype=object)
+        super().log_infections(uids, sources, strain=labels[variant], **data)
+        return
 
     def import_variant(self, uids, variant):
         """Seed an external introduction of ``variant`` (int index) into ``uids`` (the v3 importation).

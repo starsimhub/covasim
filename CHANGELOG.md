@@ -8,6 +8,10 @@ There are no further major releases planned. If there is a specific bugfix or fe
 
 ## Latest versions (4.x)
 
+### Version 4.1.1 (in progress)
+
+- The transmission log records each infection's variant by its label as `strain` (e.g. `'wild'`), so Starsim's genomes start each variant from its own founding genome (`ssl.Genomes(founders=dict(alpha=...))`), and its samplers (`ssl.CaseSampler`, `ssl.EnvironmentalSampler`) give the variant of each sample. Requires Starsim 4.0.5.
+
 ### Version 4.1.0 (2026-12-14)
 
 Covasim now runs on Starsim 4 (it previously required Starsim 3.7). The Covasim API is unchanged, apart from the points below. Results are statistically the same as the previous Covasim release, but random numbers have changed. Runs are 1.5–2x faster.
