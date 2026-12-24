@@ -644,7 +644,7 @@ def get_doubling_time(sim, series=None, interval=None, start_day=None, end_day=N
             if np.any(series[start_day:end_day]): # Deal with zero values if possible
                 nonzero = np.nonzero(series[start_day:end_day])[0]
                 if len(nonzero) >= 2:
-                    exog  = sm.add_constant(np.arange(len(nonzero)))
+                    exog  = sm.add_constant(nonzero) # Use the days themselves, since there may be gaps where the zeros were
                     endog = np.log2((series[start_day:end_day])[nonzero])
                     model = sm.OLS(endog, exog)
                     doubling_rate = model.fit().params[1]
