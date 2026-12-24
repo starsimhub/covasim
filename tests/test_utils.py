@@ -229,6 +229,12 @@ def test_doubling_time():
     with pytest.raises(ValueError):
         d.t7 = cv.get_doubling_time(sim, start_day=3, end_day=20, moving_window=4, series="cum_deaths") # Should fail, no growth in deaths
 
+    # Days with zeros are skipped, but should not change the spacing of the other days
+    series = np.power(2.0, np.arange(40)/4) # Doubles every 4 days
+    series[1::2] = 0
+    d.t8 = cv.get_doubling_time(sim, series=series)
+    assert np.isclose(d.t8, 4.0)
+
     print('NOTE: this test prints some warnings; these are intended.')
     return d
 
